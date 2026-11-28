@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>quarto-inputc37d9d07061014f6 – Анализ I</title>
+<title>8&nbsp; Төгсгөлгүй олонлогууд – Анализ I</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -81,6 +81,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="custom.css">
 </head>
@@ -264,7 +293,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./8.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">8.html</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./8.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Төгсгөлгүй олонлогууд</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -343,7 +372,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./8.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">8.html</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Төгсгөлгүй олонлогууд</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -357,18 +386,393 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#тоологдох-чанар" id="toc-тоологдох-чанар" class="nav-link active" data-scroll-target="#тоологдох-чанар"><span class="header-section-number">8.1</span> Тоологдох чанар</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-8.1" id="toc-дасгалууд-8.1" class="nav-link" data-scroll-target="#дасгалууд-8.1">Дасгалууд — 8.1</a></li>
+  </ul></li>
+  <li><a href="#төгсгөлгүй-олонлог-дээрх-нийлбэр" id="toc-төгсгөлгүй-олонлог-дээрх-нийлбэр" class="nav-link" data-scroll-target="#төгсгөлгүй-олонлог-дээрх-нийлбэр"><span class="header-section-number">8.2</span> Төгсгөлгүй олонлог дээрх нийлбэр</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Төгсгөлгүй олонлогууд</span></h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
 
 
+</header>
 
 
+<p>Бид одоо 3.6-р хэсэгт эхлүүлсэн сэдэв болох олонлогийн онолын судалгаа руу, ялангуяа төгсгөлгүй олонлогуудын (өөрөөр хэлбэл, ямар ч натурал тоо <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(n\)</span> чадалтай биш олонлогуудын) чадлыг судлах асуудал руу эргэн орж байна.</p>
+<hr>
+<section id="тоологдох-чанар" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="тоологдох-чанар"><span class="header-section-number">8.1</span> Тоологдох чанар</h2>
+<p>Хэрэв <span class="math inline">\(X\)</span> нь төгсгөлөг олонлог бөгөөд <span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span>-ийн жинхэнэ дэд олонлог бол <span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span>-тэй ижил чадалтай байж чадахгүй гэдгийг бид Өгүүлбэр 3.6.14в-ээс мэднэ. Гэсэн хэдий ч төгсгөлгүй олонлогуудын хувьд ийм биш байдаг. Жишээлбэл, Теорем 3.6.12-оос натурал тоонуудын <span class="math inline">\(\mathbf{N}\)</span> олонлог төгсгөлгүй гэдгийг бид мэднэ. <span class="math inline">\(\mathbf{N} \setminus \{0\}\)</span> олонлог нь мөн Өгүүлбэр 3.6.14а-ийн ачаар төгсгөлгүй (яагаад?) бөгөөд <span class="math inline">\(\mathbf{N}\)</span>-ийн жинхэнэ дэд олонлог юм. Гэсэн хэдий ч <span class="math inline">\(\mathbf{N} \setminus \{0\}\)</span> олонлог нь <span class="math inline">\(\mathbf{N}\)</span>-ээс “жижиг” хэдий ч <span class="math inline">\(\mathbf{N}\)</span>-тэй ижил чадалтай хэвээр байна, учир нь <span class="math inline">\(f(n) := n + 1\)</span>-ээр тодорхойлогдсон <span class="math inline">\(f : \mathbf{N} \to \mathbf{N} \setminus \{0\}\)</span> функц нь <span class="math inline">\(\mathbf{N}\)</span>-ээс <span class="math inline">\(\mathbf{N} \setminus \{0\}\)</span> рүү буулгах биекц болно. (Яагаад?) Энэ бол төгсгөлгүй олонлогуудын нэг онцлог шинж чанар юм; Дасгал 8.1.1-ийг үзнэ үү.</p>
+<p>Одоо бид төгсгөлгүй олонлогуудыг хоёр төрөлд ялгая: <strong>тоологдох олонлогууд</strong> (countable sets) болон <strong>тоологдохгүй олонлогууд</strong> (uncountable sets).</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.1.1 (Тоологдох олонлогууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> олонлог нь натурал тоонуудын <span class="math inline">\(\mathbf{N}\)</span> олонлогтой ижил чадалтай байх үед л түүнийг <strong>тоологдох төгсгөлгүй</strong> (countably infinite — эсвэл зүгээр л <strong>тоологдох</strong> — countable) гэнэ. Тоологдох эсвэл төгсгөлөг байх үед л <span class="math inline">\(X\)</span> олонлогийг <strong>хамгийн ихдээ тоологдох</strong> (at most countable) гэнэ. Төгсгөлгүй боловч тоологдох биш байх үед олонлогийг <strong>тоологдохгүй</strong> (uncountable) гэнэ.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.1.2.</strong> Тоологдох төгсгөлгүй олонлогуудыг мөн <strong>дугаарлагдах олонлогууд</strong> (denumerable sets) гэж нэрлэдэг.</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 8.1.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Өмнөх хэлэлцүүлгээс харахад <span class="math inline">\(\mathbf{N}\)</span> нь тоологдох бөгөөд <span class="math inline">\(\mathbf{N} \setminus \{0\}\)</span> ч мөн адил. Тоологдох олонлогийн өөр нэг жишээ бол тэгш натурал тоонуудын <span class="math inline">\(\{2n : n \in \mathbf{N}\}\)</span> олонлог юм, учир нь <span class="math inline">\(f(n) := 2n\)</span> функц нь <span class="math inline">\(\mathbf{N}\)</span> болон тэгш натурал тоонуудын хооронд биекц үүсгэнэ (яагаад?).</p>
+</div>
+</div>
+<p><span class="math inline">\(X\)</span> нь тоологдох олонлог байг. Тэгвэл тодорхойлолт ёсоор <span class="math inline">\(f : \mathbf{N} \to X\)</span> биекц оршдог гэдгийг бид мэднэ. Иймд <span class="math inline">\(X\)</span>-ийн элемент бүр натурал тоо <span class="math inline">\(n\)</span>-ийн яг нэг утгын хувьд <span class="math inline">\(f(n)\)</span> хэлбэртэй бичигдэж болно. Албан бусаар бид ингэж бичнэ: <span class="math display">\[X = \{f(0), f(1), f(2), f(3), \dots\}.\]</span></p>
+<p>Тиймээс тоологдох олонлог нь дараалал болгон байрлуулж болох бөгөөд ингэснээр бид тэгдүгээр элемент <span class="math inline">\(f(0)\)</span>, түүний дараа нэгдүгээр элемент <span class="math inline">\(f(1)\)</span>, хоёрдугаар элемент <span class="math inline">\(f(2)\)</span> гэх мэтээр бүх <span class="math inline">\(f(0), f(1), f(2), \dots\)</span> элемент нь ялгаатай бөгөөд нийлээд <span class="math inline">\(X\)</span>-ийг бүхэлд нь дүүргэхээр байрлуулж чадна. <em>(Энэ олонлогуудыг <strong>тоологдох</strong> гэж нэрлэдэгийн шалтгаан нь энэ юм: бид тэдгээрийг <span class="math inline">\(f(0)\)</span>-ээс эхлээд, дараа нь <span class="math inline">\(f(1)\)</span> гэх мэтээр шууд утгаараа нэг нэгээр нь тоолж чадна.)</em></p>
+<p>Ийм байдлаар авч үзвэл натурал тоонууд <span class="math display">\[\mathbf{N} = \{0, 1, 2, 3, \dots\},\]</span> эерэг бүхэл тоонууд <span class="math display">\[\mathbf{N} - \{0\} = \{1, 2, 3, \dots\},\]</span> болон тэгш натурал тоонууд <span class="math display">\[\{0, 2, 4, 6, 8, \dots\}\]</span> яагаад тоологдох болох нь тодорхой харагдаж байна. Гэвч бүхэл тоонууд <span class="math display">\[\mathbf{Z} = \{\dots, -3, -2, -1, 0, 1, 2, 3, \dots\}\]</span> эсвэл рационал тоонууд <span class="math display">\[\mathbf{Q} = \{0, 1/4, -2/3, \dots\}\]</span> эсвэл бодит тоонууд <span class="math display">\[\mathbf{R} = \{0, \sqrt{2}, -\pi, 2.5, \dots\}\]</span> тоологдох эсэх нь тийм ч илэрхий биш юм; жишээлбэл, бодит тоонуудыг <span class="math inline">\(f(0), f(1), f(2), \dots\)</span> дараалал болгон байрлуулж чадах эсэх нь хараахан тодорхойгүй байна. Бид эдгээр асуултад удахгүй хариулах болно.</p>
+<p>Өгүүлбэр 3.6.4 болон Теорем 3.6.12-оос тоологдох олонлогууд төгсгөлгүй гэдгийг бид мэднэ; гэвч бүх төгсгөлгүй олонлог тоологдох байдаг эсэх нь тийм ч тодорхой биш юм. Дахин хэлэхэд бид эдгээр асуултад удахгүй хариулна. Эхлээд бидэнд дараах чухал зарчим хэрэгтэй байна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 8.1.4 (Сайн эрэмбийн зарчим)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь натурал тоонуудын <span class="math inline">\(\mathbf{N}\)</span> олонлогийн хоосон биш дэд олонлог байг. Тэгвэл бүх <span class="math inline">\(m \in X\)</span>-ийн хувьд <span class="math inline">\(n \le m\)</span> байх яг нэг <span class="math inline">\(n \in X\)</span> элемент оршино. Өөрөөр хэлбэл, натурал тоонуудын хоосон биш олонлог бүр хамгийн бага элементтэй байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.1.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Бид сайн эрэмбийн зарчмаар өгөгдсөн <span class="math inline">\(n\)</span> элементийг <span class="math inline">\(X\)</span>-ийн <strong>минимум</strong> гэж нэрлээд <span class="math inline">\(\min(X)\)</span> гэж бичнэ. Ийнхүү жишээлбэл <span class="math inline">\(\{2, 4, 6, 8, \dots\}\)</span> олонлогийн минимум нь <span class="math inline">\(2\)</span> байна. Энэ минимум нь Тодорхойлолт 5.5.10-т тодорхойлсон <span class="math inline">\(X\)</span>-ийн инфимумтай ижил болох нь тодорхой (яагаад?).</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 8.1.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь натурал тоонуудын <span class="math inline">\(\mathbf{N}\)</span> олонлогийн төгсгөлгүй дэд олонлог байг. Тэгвэл бүх <span class="math inline">\(n \in \mathbf{N}\)</span>-ийн хувьд <span class="math inline">\(f(n + 1) &gt; f(n)\)</span> байх утгаар өсөх цор ганц <span class="math inline">\(f : \mathbf{N} \to X\)</span> биекц оршино. Тухайлбал, <span class="math inline">\(X\)</span> нь <span class="math inline">\(\mathbf{N}\)</span>-тэй ижил чадалтай тул тоологдох байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Бид зарим завсрыг асуултын тэмдгээр <code>(?)</code> тэмдэглэсэн баталгааны бүрэн бус тоймыг өгье; эдгээр завсрыг Дасгал 8.1.3-т нөхөж гүйцээнэ.</p>
+<p>Бид одоо натурал тоонуудын <span class="math inline">\(a_0, a_1, a_2, \dots\)</span> дарааллыг <span class="math display">\[a_n := \min\{x \in X : x \neq a_m \text{ бүх } m &lt; n\text{-ийн хувьд}\}\]</span> томьёогоор рекурсивээр тодорхойлъё.</p>
+<p>Зөн совингоор хэлбэл, <span class="math inline">\(a_0\)</span> нь <span class="math inline">\(X\)</span>-ийн хамгийн бага элемент; <span class="math inline">\(a_1\)</span> нь <span class="math inline">\(X\)</span>-ийн хоёр дахь хамгийн бага элемент буюу <span class="math inline">\(a_0\)</span>-ийг хассаны дараах <span class="math inline">\(X\)</span>-ийн хамгийн бага элемент; <span class="math inline">\(a_2\)</span> нь гурав дахь хамгийн бага элемент гэх мэт байна. <span class="math inline">\(a_n\)</span>-ийг тодорхойлохын тулд зөвхөн <span class="math inline">\(m &lt; n\)</span> байх <span class="math inline">\(a_m\)</span>-ийн утгуудыг л мэдэхэд хангалттай тул энэ тодорхойлолт рекурсив болохыг ажиглаарай. Мөн <span class="math inline">\(X\)</span> нь төгсгөлгүй тул <span class="math inline">\(\{x \in X : x \neq a_m \text{ бүх } m &lt; n\text{-ийн хувьд}\}\)</span> олонлог төгсгөлгүй (яагаад?), иймд хоосон биш байна. Тиймээс сайн эрэмбийн зарчмаар <span class="math inline">\(\min\{x \in X : x \neq a_m \text{ бүх } m &lt; n\text{-ийн хувьд}\}\)</span> минимум үргэлж зөв тодорхойлогдсон байна.</p>
+<p><span class="math inline">\(a_n\)</span> нь өсөх дараалал болохыг, өөрөөр хэлбэл <span class="math display">\[a_0 &lt; a_1 &lt; a_2 &lt; \dots\]</span> болохыг харуулж болно (яагаад?), мөн тухайлбал <span class="math inline">\(n \neq m\)</span> байх бүх <span class="math inline">\(n, m\)</span>-ийн хувьд <span class="math inline">\(a_n \neq a_m\)</span> болохыг (яагаад?) харуулна. Мөн натурал тоо <span class="math inline">\(n\)</span> бүрийн хувьд бидэнд <span class="math inline">\(a_n \in X\)</span> байна (яагаад?).</p>
+<p>Одоо <span class="math inline">\(f : \mathbf{N} \to X\)</span> функцийг <span class="math inline">\(f(n) := a_n\)</span> гэж тодорхойлъё. Өмнөх догол мөрөөс бид <span class="math inline">\(f\)</span>-ийг инъектив гэдгийг мэднэ. Одоо бид <span class="math inline">\(f\)</span>-ийг сюръектив болохыг харуулъя. Өөрөөр хэлбэл, <span class="math inline">\(x \in X\)</span> бүрийн хувьд <span class="math inline">\(a_n = x\)</span> байх <span class="math inline">\(n\)</span> оршино гэж бид баталж байна.</p>
+<p><span class="math inline">\(x \in X\)</span> байг. Зөрчилд хүрэхийн тулд бүх натурал тоо <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(a_n \neq x\)</span> гэж үзье. Тэгвэл энэ нь бүх <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(x\)</span> нь <span class="math inline">\(\{x' \in X : x' \neq a_m \text{ бүх } m &lt; n\text{-ийн хувьд}\}\)</span> олонлогийн элемент болно гэдгийг мөрдлөг болгоно (яагаад?). <span class="math inline">\(a_n\)</span>-ийн тодорхойлолтоор энэ нь бүх натурал тоо <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(x \ge a_n\)</span> гэсэн үг юм. Гэсэн хэдий ч <span class="math inline">\(a_n\)</span> нь өсөх дараалал тул бидэнд <span class="math inline">\(a_n \ge n\)</span> байна (яагаад?), улмаар бүх натурал тоо <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(x \ge n\)</span> болно. Тухайлбал бидэнд <span class="math inline">\(x \ge x + 1\)</span> байх бөгөөд энэ нь зөрчил юм. Иймд ямар нэгэн натурал тоо <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(a_n = x\)</span> байх ёстой бөгөөд иймд <span class="math inline">\(f\)</span> нь сюръектив байна.</p>
+<p><span class="math inline">\(f : \mathbf{N} \to X\)</span> нь инъектив бөгөөд сюръектив тул биекц юм. Ийнхүү бид <span class="math inline">\(\mathbf{N}\)</span>-ээс <span class="math inline">\(X\)</span> рүү буулгах өсөх биекц <span class="math inline">\(f\)</span>-ийг дор хаяж нэгийг олсон. Одоо зөрчилд хүрэхийн тулд <span class="math inline">\(\mathbf{N}\)</span>-ээс <span class="math inline">\(X\)</span> рүү буулгах бөгөөд <span class="math inline">\(f\)</span>-тэй тэнцүү биш өөр нэг өсөх биекц <span class="math inline">\(g\)</span> дор хаяж нэг байсан гэж үзье. Тэгвэл <span class="math inline">\(\{n \in \mathbf{N} : g(n) \neq f(n)\}\)</span> олонлог хоосон биш болох ба бид <span class="math display">\[m := \min\{n \in \mathbf{N} : g(n) \neq f(n)\}\]</span> гэж тодорхойлж чадна; тухайлбал <span class="math inline">\(g(m) \neq f(m) = a_m\)</span> бөгөөд бүх <span class="math inline">\(n &lt; m\)</span>-ийн хувьд <span class="math inline">\(g(n) = f(n) = a_n\)</span> байна. Гэвч тэгвэл бидэнд заавал <span class="math display">\[g(m) = \min\{x \in X : x \neq a_t \text{ бүх } t &lt; m\text{-ийн хувьд}\} = a_m\]</span> байх ёстой (яагаад?) — энэ нь зөрчил юм. Иймд <span class="math inline">\(\mathbf{N}\)</span>-ээс <span class="math inline">\(X\)</span> рүү буулгах өсөх биекц <span class="math inline">\(f\)</span>-ээс өөр ямар ч биекц байхгүй. <span class="math inline">\(\square\)</span></p>
+<p>Төгсгөлөг олонлогууд тодорхойлолт ёсоор хамгийн ихдээ тоологдох тул бидэнд дараах мөрдөлгөөнүүд гарна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 8.1.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Натурал тоонуудын бүх дэд олонлог хамгийн ихдээ тоологдох байна.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 8.1.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(X\)</span> нь хамгийн ихдээ тоологдох олонлог бөгөөд <span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог бол <span class="math inline">\(Y\)</span> нь мөн хамгийн ихдээ тоологдох байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Хэрэв <span class="math inline">\(X\)</span> нь төгсгөлөг бол энэ нь Өгүүлбэр 3.6.14в-ээс мөрдөн гарах тул <span class="math inline">\(X\)</span>-ийг тоологдох гэж үзье. Тэгвэл <span class="math inline">\(X\)</span> болон <span class="math inline">\(\mathbf{N}\)</span>-ийн хооронд <span class="math inline">\(f : X \to \mathbf{N}\)</span> биекц оршино. <span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог бөгөөд <span class="math inline">\(f\)</span> нь <span class="math inline">\(X\)</span> ба <span class="math inline">\(\mathbf{N}\)</span>-ийн хоорондох биекц тул <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(Y\)</span> дээр хязгаарлахад бид <span class="math inline">\(Y\)</span> болон <span class="math inline">\(f(Y)\)</span> хоёрын хооронд биекц гарган авна. <em>(Энэ яагаад биекц болж байна вэ?)</em> Иймд <span class="math inline">\(f(Y)\)</span> нь <span class="math inline">\(Y\)</span>-тэй ижил чадалтай байна. Гэвч <span class="math inline">\(f(Y)\)</span> нь <span class="math inline">\(\mathbf{N}\)</span>-ийн дэд олонлог тул Мөрдөлгөө 8.1.6 ёсоор хамгийн ихдээ тоологдох байна. Иймд <span class="math inline">\(Y\)</span> нь мөн хамгийн ихдээ тоологдох байна. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 8.1.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(Y\)</span> нь олонлог байг ба <span class="math inline">\(f : \mathbf{N} \to Y\)</span> нь функц байг. Тэгвэл <span class="math inline">\(f(\mathbf{N})\)</span> нь хамгийн ихдээ тоологдох байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.1.4-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 8.1.9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь тоологдох олонлог байг ба <span class="math inline">\(f : X \to Y\)</span> нь функц байг. Тэгвэл <span class="math inline">\(f(X)\)</span> нь хамгийн ихдээ тоологдох байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.1.5-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 8.1.10
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь тоологдох олонлог байг ба <span class="math inline">\(Y\)</span> нь тоологдох олонлог байг. Тэгвэл <span class="math inline">\(X \cup Y\)</span> нь тоологдох олонлог байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.1.7-г үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Дүгнэж хэлбэл, тоологдох олонлогийн аливаа дэд олонлог эсвэл дүр нь хамгийн ихдээ тоологдох байх ба тоологдох олонлогуудын аливаа төгсгөлөг нэгдэл тоологдох хэвээр байна. Одоо бид бүхэл тоонуудын тоологдох чанарыг тогтоож чадна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 8.1.11
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бүхэл тоонуудын <span class="math inline">\(\mathbf{Z}\)</span> олонлог нь тоологдох байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Натурал тоонуудын <span class="math inline">\(\mathbf{N} = \{0, 1, 2, 3, \dots\}\)</span> олонлог тоологдох гэдгийг бид аль хэдийн мэднэ. <span class="math display">\[-\mathbf{N} := \{-n : n \in \mathbf{N}\} = \{0, -1, -2, -3, \dots\}\]</span> гэж тодорхойлогдсон <span class="math inline">\(-\mathbf{N}\)</span> олонлог нь мөн тоологдох, учир нь <span class="math inline">\(f(n) := -n\)</span> буулгалт нь <span class="math inline">\(\mathbf{N}\)</span> болон энэ олонлогийн хоорондох биекц болно. Бүхэл тоонууд нь <span class="math inline">\(\mathbf{N}\)</span> ба <span class="math inline">\(-\mathbf{N}\)</span>-ийн нэгдэл тул батлах зүйл Өгүүлбэр 8.1.10-аас мөрдөн гарна. <span class="math inline">\(\square\)</span></p>
+<p>Рационал тоонуудын тоологдох чанарыг тогтоохын тулд бид тоологдох чанарыг Декартын үржвэртэй холбох хэрэгтэй. Тухайлбал, бид <span class="math inline">\(\mathbf{N} \times \mathbf{N}\)</span> олонлог тоологдох болохыг харуулах шаардлагатай. Эхлээд бидэнд нэг урьдчилсан лемм хэрэгтэй:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.1.12
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[A := \{(n, m) \in \mathbf{N} \times \mathbf{N} : 0 \le m \le n\}\]</span> олонлог нь тоологдох байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(a_0, a_1, a_2, \dots\)</span> дарааллыг бүх натурал тоо <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(a_0 := 0\)</span> ба <span class="math inline">\(a_{n+1} := a_n + n + 1\)</span> гэж тавьснаар рекурсивээр тодорхойлъё. Ийнхүү <span class="math display">\[a_0 = 0; \quad a_1 = 0 + 1; \quad a_2 = 0 + 1 + 2; \quad a_3 = 0 + 1 + 2 + 3; \dots.\]</span> Индукцээр <span class="math inline">\(a_n\)</span> нь өсөх дараалал болохыг, өөрөөр хэлбэл <span class="math inline">\(n &gt; m\)</span> байх бүрд <span class="math inline">\(a_n &gt; a_m\)</span> болохыг харуулж болно (яагаад?).</p>
+<p>Одоо <span class="math inline">\(f : A \to \mathbf{N}\)</span> функцийг <span class="math display">\[f(n, m) := a_n + m\]</span> гэж тодорхойлъё.</p>
+<p>Бид <span class="math inline">\(f\)</span>-ийг инъектив гэж баталж байна. Өөрөөр хэлбэл, хэрэв <span class="math inline">\((n, m)\)</span> ба <span class="math inline">\((n', m')\)</span> нь <span class="math inline">\(A\)</span>-ийн дурын хоёр ялгаатай элемент бол бид <span class="math inline">\(f(n, m) \neq f(n', m')\)</span> гэж баталж байна.</p>
+<p>Энэ батламжийг батлахын тулд <span class="math inline">\((n, m)\)</span> ба <span class="math inline">\((n', m')\)</span>-ийг <span class="math inline">\(A\)</span>-ийн хоёр ялгаатай элемент гэе. <span class="math inline">\(n' = n\)</span>, <span class="math inline">\(n' &gt; n\)</span>, ба <span class="math inline">\(n' &lt; n\)</span> гэсэн гурван тохиолдол бий. Эхлээд <span class="math inline">\(n' = n\)</span> гэж үзье. Тэгвэл бидэнд заавал <span class="math inline">\(m \neq m'\)</span> байх ёстой, эсрэг тохиолдолд <span class="math inline">\((n, m)\)</span> ба <span class="math inline">\((n', m')\)</span> нь ялгаатай биш байх байсан. Иймд <span class="math inline">\(a_n + m \neq a_n + m'\)</span>, улмаар хүссэн ёсоор <span class="math inline">\(f(n, m) \neq f(n', m')\)</span> болно.</p>
+<p>Одоо <span class="math inline">\(n' &gt; n\)</span> гэж үзье. Тэгвэл <span class="math inline">\(n' \ge n + 1\)</span> болох ба иймд <span class="math display">\[f(n', m') = a_{n'} + m' \ge a_{n'} \ge a_{n+1} = a_n + n + 1.\]</span> Гэвч <span class="math inline">\((n, m) \in A\)</span> тул бидэнд <span class="math inline">\(m \le n &lt; n + 1\)</span> байх ба иймд <span class="math display">\[f(n', m') \ge a_n + n + 1 &gt; a_n + m = f(n, m),\]</span> улмаар <span class="math inline">\(f(n', m') \neq f(n, m)\)</span> болно.</p>
+<p><span class="math inline">\(n' &lt; n\)</span> тохиолдол нь өмнөх үндэслэлд <span class="math inline">\(n\)</span> ба <span class="math inline">\(n'\)</span>-ийн үүргийг сольсноор үүнтэй төстэйгөөр батлагдана. Ийнхүү бид <span class="math inline">\(f\)</span>-ийг инъектив болохыг харууллаа. Тиймээс <span class="math inline">\(f\)</span> нь <span class="math inline">\(A\)</span>-аас <span class="math inline">\(f(A)\)</span> рүү буулгах биекц болох тул <span class="math inline">\(A\)</span> нь <span class="math inline">\(f(A)\)</span>-тай ижил чадалтай байна. Гэвч <span class="math inline">\(f(A)\)</span> нь <span class="math inline">\(\mathbf{N}\)</span>-ийн дэд олонлог тул Мөрдөлгөө 8.1.6 ёсоор <span class="math inline">\(f(A)\)</span> нь хамгийн ихдээ тоологдох байна. Тиймээс <span class="math inline">\(A\)</span> нь хамгийн ихдээ тоологдох байна. Гэвч <span class="math inline">\(A\)</span> нь төгсгөлөг биш гэдэг нь тодорхой. <em>(Яагаад? Зөвлөмж: хэрэв <span class="math inline">\(A\)</span> төгсгөлөг байсан бол <span class="math inline">\(A\)</span>-ийн дэд олонлог бүр төгсгөлөг байх ба тухайлбал <span class="math inline">\(\{(n, 0) : n \in \mathbf{N}\}\)</span> төгсгөлөг байх байсан боловч энэ нь тоологдох төгсгөлгүй гэдэг нь тодорхой тул зөрчил үүснэ.)</em> Иймд <span class="math inline">\(A\)</span> нь заавал тоологдох байх ёстой. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 8.1.13
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathbf{N} \times \mathbf{N}\)</span> олонлог нь тоологдох байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math display">\[A := \{(n, m) \in \mathbf{N} \times \mathbf{N} : 0 \le m \le n\}\]</span> олонлог тоологдох гэдгийг бид аль хэдийн мэднэ. Энэ нь <span class="math display">\[B := \{(n, m) \in \mathbf{N} \times \mathbf{N} : 0 \le n \le m\}\]</span> олонлог мөн тоологдох болохыг мөрдлөг болгоно, учир нь <span class="math inline">\(f(n, m) := (m, n)\)</span>-ээр өгөгдөх <span class="math inline">\(f : A \to B\)</span> буулгалт нь <span class="math inline">\(A\)</span>-аас <span class="math inline">\(B\)</span> рүү буулгах биекц болно (яагаад?). Гэвч <span class="math inline">\(\mathbf{N} \times \mathbf{N}\)</span> нь <span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span>-ийн нэгдэл тул (яагаад?) батлах зүйл Өгүүлбэр 8.1.10-аас мөрдөн гарна. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 8.1.14
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> нь тоологдох бол <span class="math inline">\(X \times Y\)</span> нь тоологдох байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.1.8-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 8.1.15
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Рационал тоонуудын <span class="math inline">\(\mathbf{Q}\)</span> олонлог нь тоологдох байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Бүхэл тоонууд <span class="math inline">\(\mathbf{Z}\)</span> тоологдох гэдгийг бид аль хэдийн мэднэ, энэ нь тэг биш бүхэл тоонууд <span class="math inline">\(\mathbf{Z} - \{0\}\)</span> тоологдох болохыг мөрдлөг болгоно (яагаад?). Мөрдөлгөө 8.1.14 ёсоор иймд <span class="math display">\[\mathbf{Z} \times (\mathbf{Z} - \{0\}) = \{(a, b) : a, b \in \mathbf{Z}, \, b \neq 0\}\]</span> олонлог тоологдох байна. Хэрэв бид <span class="math inline">\(f : \mathbf{Z} \times (\mathbf{Z} - \{0\}) \to \mathbf{Q}\)</span> функцийг <span class="math inline">\(f(a, b) := a/b\)</span> гэж авбал (<span class="math inline">\(b\)</span>-г тэгтэй тэнцүү байхыг хориглосон тул <span class="math inline">\(f\)</span> зөв тодорхойлогдсон болохыг анхаарна уу) Мөрдөлгөө 8.1.9-өөс <span class="math inline">\(f(\mathbf{Z} \times (\mathbf{Z} - \{0\}))\)</span> нь хамгийн ихдээ тоологдох болохыг харна. Гэвч бидэнд <span class="math display">\[f(\mathbf{Z} \times (\mathbf{Z} - \{0\})) = \mathbf{Q}\]</span> байна (яагаад? Энэ нь үндсэндээ рационал тоонуудын <span class="math inline">\(\mathbf{Q}\)</span> тодорхойлолт юм). Иймд <span class="math inline">\(\mathbf{Q}\)</span> нь хамгийн ихдээ тоологдох байна. Гэвч <span class="math inline">\(\mathbf{Q}\)</span> нь төгсгөлгүй <span class="math inline">\(\mathbf{N}\)</span> олонлогийг агуулдаг тул төгсгөлөг байж чадахгүй. Тиймээс <span class="math inline">\(\mathbf{Q}\)</span> нь тоологдох байна. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.1.16.</strong> Рационал тоонууд тоологдох тул бид зарчмын хувьд рационал тоонуудыг: <span class="math display">\[\mathbf{Q} = \{a_0, a_1, a_2, a_3, \dots\}\]</span> дараалал болгон байрлуулах боломжтой гэдгийг мэднэ, ингэснээр дарааллын элемент бүр бусад бүх элементээс ялгаатай байх ба дарааллын элементүүд <span class="math inline">\(\mathbf{Q}\)</span>-ийг бүрэн гүйцэд хамарна (өөрөөр хэлбэл, рационал тоо бүр дарааллын <span class="math inline">\(a_n\)</span> элементүүдийн нэг болж гарч ирнэ). Гэсэн хэдий ч үүнийг хийдэг ил <span class="math inline">\(a_0, a_1, \dots\)</span> дарааллыг бодитоор гаргаж ирэх нь нэлээд төвөгтэй (хэдийгээр боломжгүй биш боловч); Дасгал 8.1.10-ыг үзнэ үү.</p>
+</blockquote>
+<section id="дасгалууд-8.1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-8.1">Дасгалууд — 8.1</h3>
+<ul>
+<li><strong>Дасгал 8.1.1.</strong> <span class="math inline">\(X\)</span> нь олонлог байг. <span class="math inline">\(X\)</span> олонлог төгсгөлгүй байх нь <span class="math inline">\(X\)</span>-тэй ижил чадалтай <span class="math inline">\(X\)</span>-ийн <span class="math inline">\(Y \subsetneq X\)</span> жинхэнэ дэд олонлог оршихтой зайлшгүй бөгөөд хүрэлцээтэй болохыг харуул. <em>(Энэ дасгалыг бодоход сонголтын аксиом буюу Аксиом 8.1 шаардагдана.)</em></li>
+<li><strong>Дасгал 8.1.2.</strong> Өгүүлбэр 8.1.4-ийг батал. <em>(Зөвлөмж: та индукц, эсвэл төгсгөлгүй буурах зарчим болох Дасгал 4.4.2, эсвэл хамгийн бага дээд зааг / хамгийн их доод заагийн зарчим болох Теорем 5.5.9-ийн аль нэгийг ашиглаж болно.)</em> Хэрэв натурал тоонуудын оронд бүхэл тоонуудаар орлуулбал сайн эрэмбийн зарчим ажиллах уу? Харин натурал тоонуудын оронд эерэг рационал тоонуудаар орлуулбал яах вэ? Тайлбарла.</li>
+<li><strong>Дасгал 8.1.3.</strong> Өгүүлбэр 8.1.5-д <code>(?)</code> гэж тэмдэглэсэн завсруудыг нөхөж гүйцээ.</li>
+<li><strong>Дасгал 8.1.4.</strong> Өгүүлбэр 8.1.8-ыг батал. <em>(Зөвлөмж: эндэх үндсэн асуудал нь <span class="math inline">\(f\)</span>-ийг инъектив байх гэж таамаглаагүйд оршино. <span class="math inline">\(A\)</span> олонлогийг <span class="math display">\[A := \{n \in \mathbf{N} : f(m) \neq f(n) \text{ бүх } 0 \le m &lt; n\text{-ийн хувьд}\}\]</span> гэж тодорхойл; албан бусаар хэлбэл, <span class="math inline">\(A\)</span> нь <span class="math inline">\(f(n)\)</span> нь <span class="math inline">\(f(0), f(1), \dots, f(n - 1)\)</span> дараалалд гарч ирэхгүй байх натурал тоонууд <span class="math inline">\(n\)</span>-ийн олонлог юм. <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(A\)</span> дээр хязгаарлах үед тэр нь <span class="math inline">\(A\)</span>-аас <span class="math inline">\(f(\mathbf{N})\)</span> рүү буулгах биекц болдгийг батал. Дараа нь Мөрдөлгөө 8.1.6-г ашигла.)</em></li>
+<li><strong>Дасгал 8.1.5.</strong> Мөрдөлгөө 8.1.9-ийг батлахын тулд Өгүүлбэр 8.1.8-ыг ашигла.</li>
+<li><strong>Дасгал 8.1.6.</strong> <span class="math inline">\(A\)</span> нь олонлог байг. <span class="math inline">\(A\)</span> нь хамгийн ихдээ тоологдох байх нь <span class="math inline">\(A\)</span>-аас <span class="math inline">\(\mathbf{N}\)</span> рүү буулгах <span class="math inline">\(f : A \to \mathbf{N}\)</span> инъектив буулгалт оршихтой зайлшгүй бөгөөд хүрэлцээтэй болохыг харуул.</li>
+<li><strong>Дасгал 8.1.7.</strong> Өгүүлбэр 8.1.10-ыг батал. <em>(Зөвлөмж: таамаглал ёсоор бидэнд <span class="math inline">\(\mathbf{N}\)</span>-ээс <span class="math inline">\(X\)</span> рүү буулгах <span class="math inline">\(f\)</span> биекц болон <span class="math inline">\(\mathbf{N}\)</span>-ээс <span class="math inline">\(Y\)</span> рүү буулгах <span class="math inline">\(g\)</span> биекц бий. Одоо натурал тоо <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(h(2n) := f(n)\)</span> ба <span class="math inline">\(h(2n + 1) := g(n)\)</span> гэж тавих замаар <span class="math inline">\(h : \mathbf{N} \to X \cup Y\)</span> функцийг тодорхойлоод, <span class="math inline">\(h(\mathbf{N}) = X \cup Y\)</span> болохыг харуул. Дараа нь Мөрдөлгөө 8.1.9-ийг ашиглаж, <span class="math inline">\(X \cup Y\)</span> нь төгсгөлөг байх боломжгүй болохыг харуул.)</em></li>
+<li><strong>Дасгал 8.1.8.</strong> Мөрдөлгөө 8.1.14-ийг батлахын тулд Мөрдөлгөө 8.1.13-ыг ашигла.</li>
+<li><strong>Дасгал 8.1.9.</strong> <span class="math inline">\(I\)</span> нь хамгийн ихдээ тоологдох олонлог байг ба <span class="math inline">\(\alpha \in I\)</span> бүрийн хувьд <span class="math inline">\(A_\alpha\)</span> нь хамгийн ихдээ тоологдох олонлог байг. <span class="math inline">\(\bigcup_{\alpha \in I} A_\alpha\)</span> олонлог нь мөн хамгийн ихдээ тоологдох болохыг харуул. Тухайлбал, тоологдох олонлогуудын тоологдох нэгдэл тоологдох байна. <em>(Энэ дасгалыг бодоход сонголтын аксиом шаардагдана; 8.4-р хэсгийг үзнэ үү.)</em></li>
+<li><strong>Дасгал 8.1.10.</strong> Натурал тоонуудаас рационал тоонууд руу буулгах <span class="math inline">\(f : \mathbf{N} \to \mathbf{Q}\)</span> биекц ол. <em>(Анхааруулга: үүнийг бодитоор ил хэлбэрээр гаргах нь нэлээд төвөгтэй; <span class="math inline">\(f\)</span>-ийг нэгэн зэрэг инъектив ба сюръектив болгоход хэцүү байдаг.)</em></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="төгсгөлгүй-олонлог-дээрх-нийлбэр" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="төгсгөлгүй-олонлог-дээрх-нийлбэр"><span class="header-section-number">8.2</span> Төгсгөлгүй олонлог дээрх нийлбэр</h2>
+<p>Бид одоо <strong>тоологдох олонлог дээрх нийлбэр</strong>-ийн ойлголтыг оруулж ирэх ба энэ нь нийлбэр абсолют нийлэгч л бол зөв тодорхойлогдсон байна.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.2.1 (Тоологдох олонлог дээрх цуваа)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь тоологдох олонлог байг ба <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь функц байг. Ямар нэгэн <span class="math inline">\(g : \mathbf{N} \to X\)</span> биекцийн хувьд <span class="math inline">\(\sum_{n=0}^\infty f(g(n))\)</span> нийлбэр абсолют нийлэгч байх үед л бид <span class="math inline">\(\sum_{x \in X} f(x)\)</span> цувааг <strong>абсолют нийлэгч</strong> (absolutely convergent) гэнэ. Тэгвэл бид <span class="math inline">\(\sum_{x \in X} f(x)\)</span>-ийн нийлбэрийг <span class="math display">\[\sum_{x \in X} f(x) := \sum_{n=0}^\infty f(g(n))\]</span> томьёогоор тодорхойлно.</p>
+</div>
+</div>
+<p>Өгүүлбэр 7.4.3-аас эдгээр тодорхойлолт нь <span class="math inline">\(g\)</span>-ийн сонголтоос хамаардаггүй тул зөв тодорхойлогдсон болохыг харуулж болно.</p>
+<p>Одоо бид давхар нийлбэрийн тухай нэгэн чухал теоремыг өгч чадна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 8.2.2 (Төгсгөлгүй нийлбэрийн Фубинигийн теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{N} \times \mathbf{N} \to \mathbf{R}\)</span> нь <span class="math inline">\(\sum_{(n, m) \in \mathbf{N} \times \mathbf{N}} f(n, m)\)</span> абсолют нийлэгч байх функц байг. Тэгвэл бидэнд <span class="math display">\[
+\begin{aligned}
+\sum_{n=0}^\infty \left(\sum_{m=0}^\infty f(n, m)\right) &amp;= \sum_{(n, m) \in \mathbf{N} \times \mathbf{N}} f(n, m) \\
+&amp;= \sum_{(m, n) \in \mathbf{N} \times \mathbf{N}} f(n, m) \\
+&amp;= \sum_{m=0}^\infty \left(\sum_{n=0}^\infty f(n, m)\right)
+\end{aligned}
+\]</span> байна.</p>
+</div>
+</div>
+<p>Өөрөөр хэлбэл, бүхэл нийлбэр абсолют нийлэгч л бол бид төгсгөлгүй нийлбэрүүдийн дарааллыг сольж чадна. Та буцаад Жишээ 1.2.5-тай үүнийг харьцуулах хэрэгтэй.</p>
+<p><strong>Баталгаа (Зөвхөн тойм; энэ баталгаа нь бусад баталгааг бодвол хамаагүй төвөгтэй бөгөөд унших эсэх нь сонгох асуудал юм).</strong> Хоёр дахь тэнцэтгэл нь Өгүүлбэр 7.4.3-аас (болон Өгүүлбэр 3.6.4-өөс) хялбархан мөрдөн гарна. Гурав дахь тэнцэтгэл нь маш төстэй (үндсэндээ <span class="math inline">\(n\)</span> ба <span class="math inline">\(m\)</span>-ийн үүргийг солино) тул бид зөвхөн эхний тэнцэтгэлийг баталъя.</p>
+<p>Бид эхлээд <span class="math inline">\(f(n, m)\)</span> нь үргэлж сөрөг биш байх тохиолдлыг авч үзье (ерөнхий тохиолдлыг хожим авч үзнэ). <span class="math display">\[L := \sum_{(n, m) \in \mathbf{N} \times \mathbf{N}} f(n, m)\]</span> гэж бичье; бидний даалгавар бол <span class="math inline">\(\sum_{n=0}^\infty \left(\sum_{m=0}^\infty f(n, m)\right)\)</span> цуваа <span class="math inline">\(L\)</span> рүү нийлдэгийг харуулах явдал юм.</p>
+<p>Бүх төгсгөлөг <span class="math inline">\(X \subseteq \mathbf{N} \times \mathbf{N}\)</span> олонлогийн хувьд <span class="math inline">\(\sum_{(n, m) \in X} f(n, m) \le L\)</span> болохыг хялбархан харуулж болно. <em>(Яагаад? <span class="math inline">\(\mathbf{N} \times \mathbf{N}\)</span> болон <span class="math inline">\(\mathbf{N}\)</span>-ийн хооронд <span class="math inline">\(g\)</span> биекц ашиглаад, дараа нь <span class="math inline">\(g(X)\)</span> нь төгсгөлөг тул зааглагдсан гэдгийг ашигла.)</em> Тухайлбал, <span class="math inline">\(n \in \mathbf{N}\)</span> болон <span class="math inline">\(M \in \mathbf{N}\)</span> бүрийн хувьд бидэнд <span class="math inline">\(\sum_{m=0}^M f(n, m) \le L\)</span> байх ба энэ нь Өгүүлбэр 6.3.8 ёсоор <span class="math inline">\(m\)</span> бүрийн хувьд <span class="math inline">\(\sum_{m=0}^\infty f(n, m)\)</span> нийлэгч болохыг мөрдлөг болгоно. Үүнтэй адилаар, дурын <span class="math inline">\(N \in \mathbf{N}\)</span> болон <span class="math inline">\(M \in \mathbf{N}\)</span>-ийн хувьд бидэнд (Мөрдөлгөө 7.1.14-өөр) <span class="math display">\[\sum_{n=0}^N \sum_{m=0}^M f(n, m) \le \sum_{(n, m) \in X} f(n, m) \le L\]</span> байна, энд <span class="math inline">\(X\)</span> нь Өгүүлбэр 3.6.14 ёсоор төгсгөлөг болох <span class="math inline">\(\{(n, m) \in \mathbf{N} \times \mathbf{N} : n \le N, \, m \le M\}\)</span> олонлог юм. <span class="math inline">\(M \to \infty\)</span> үед үүний супремумыг авбал бидэнд (хязгаарын хуулиуд болон <span class="math inline">\(N\)</span> дээрх индукцээр) <span class="math display">\[\sum_{n=0}^N \sum_{m=0}^\infty f(n, m) \le L\]</span> байна. Өгүүлбэр 6.3.8 ёсоор энэ нь <span class="math inline">\(\sum_{n=0}^\infty \sum_{m=0}^\infty f(n, m)\)</span> нийлэгч болохыг мөрдлөг болгох ба <span class="math display">\[\sum_{n=0}^\infty \sum_{m=0}^\infty f(n, m) \le L\]</span> болно.</p>
+<p>Баталгааг дуусгахын тулд бодит <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math display">\[\sum_{n=0}^\infty \sum_{m=0}^\infty f(n, m) \ge L - \varepsilon\]</span> болохыг харуулахад л хангалттай. <em>(Энэ яагаад хангалттай байх вэ? Эсрэгээс нь батал.)</em> Иймд <span class="math inline">\(\varepsilon &gt; 0\)</span> байг. Тэгвэл <span class="math inline">\(L\)</span>-ийн тодорхойлолтоор бид <span class="math inline">\(\sum_{(n, m) \in X} f(n, m) \ge L - \varepsilon\)</span> байх төгсгөлөг <span class="math inline">\(X \subseteq \mathbf{N} \times \mathbf{N}\)</span> олонлог олж чадна. <em>(Яагаад?)</em> Энэ олонлог төгсгөлөг тул <span class="math inline">\(Y := \{(n, m) \in \mathbf{N} \times \mathbf{N} : n \le N; \, m \le M\}\)</span> хэлбэрийн зарим олонлогт агуулагдах ёстой. <em>(Яагаад? Индукц ашигла.)</em> Иймд Мөрдөлгөө 7.1.14 ёсоор <span class="math display">\[\sum_{n=0}^N \sum_{m=0}^M f(n, m) = \sum_{(n, m) \in Y} f(n, m) \ge \sum_{(n, m) \in X} f(n, m) \ge L - \varepsilon\]</span> ба улмаар <span class="math display">\[\sum_{n=0}^\infty \sum_{m=0}^\infty f(n, m) \ge \sum_{n=0}^N \sum_{m=0}^\infty f(n, m) \ge \sum_{n=0}^N \sum_{m=0}^M f(n, m) \ge L - \varepsilon\]</span> хүссэн ёсоор болно.</p>
+<p>Энэ нь <span class="math inline">\(f(n, m)\)</span> бүгд сөрөг биш үед батламжийг батална. <span class="math inline">\(f(n, m)\)</span> бүгд сөрөг биш байх үед ч үүнтэй төстэй үндэслэл ажиллана (үнэндээ сая гарган авсан үр дүнгээ <span class="math inline">\(-f(n, m)\)</span> функцэд хэрэглээд, дараа нь <code>–</code> тэмдгийг арилгахын тулд хязгаарын хуулиудыг ашиглахад л хангалттай). Ерөнхий тохиолдолд дурын <span class="math inline">\(f(n, m)\)</span> функцийг <span class="math inline">\(f_+(n, m) + f_-(n, m)\)</span> гэж бичиж болохыг анхаарна уу (яагаад?), энд <span class="math inline">\(f_+(n, m)\)</span> нь <span class="math inline">\(f(n, m)\)</span>-ийн эерэг хэсэг (өөрөөр хэлбэл, <span class="math inline">\(f(n, m)\)</span> эерэг үед <span class="math inline">\(f(n, m)\)</span>-тэй, эсрэг тохиолдолд <span class="math inline">\(0\)</span>-тэй тэнцүү), харин <span class="math inline">\(f_-\)</span> нь сөрөг хэсэг (өөрөөр хэлбэл, <span class="math inline">\(f(n, m)\)</span> сөрөг үед <span class="math inline">\(f(n, m)\)</span>-тэй, эсрэг тохиолдолд <span class="math inline">\(0\)</span>-тэй тэнцүү) юм. Хэрэв <span class="math inline">\(\sum_{(n, m) \in \mathbf{N} \times \mathbf{N}} f(n, m)\)</span> абсолют нийлэгч бол <span class="math inline">\(\sum_{(n, m) \in \mathbf{N} \times \mathbf{N}} f_+(n, m)\)</span> болон <span class="math inline">\(\sum_{(n, m) \in \mathbf{N} \times \mathbf{N}} f_-(n, m)\)</span> хоёулаа абсолют нийлэгч болохыг харуулахад хялбар. Одоо сая гарган авсан үр дүнгүүдийг <span class="math inline">\(f_+\)</span> болон <span class="math inline">\(f_-\)</span>-д хэрэглэж, хязгаарын хуулиудыг ашиглан хооронд нь нэмбэл ерөнхий <span class="math inline">\(f\)</span>-ийн хувьд үр дүн гарна. <span class="math inline">\(\square\)</span></p>
+<p>Абсолют нийлэгч цувааны өөр нэг тодорхойлолт бий:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.2.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь тоологдох олонлог байг ба <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь функц байг. Тэгвэл <span class="math inline">\(\sum_{x \in X} f(x)\)</span> цуваа абсолют нийлэгч байх нь <span class="math display">\[\sup\left\{\sum_{x \in A} |f(x)| : A \subseteq X, \, A \text{ төгсгөлөг}\right\} &lt; \infty\]</span> байхтай зайлшгүй бөгөөд хүрэлцээтэй.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.2.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Энэ леммээс санаа авснаар бид <span class="math inline">\(X\)</span> олонлог тоологдохгүй байсан ч абсолют нийлэгч цувааны ойлголтыг тодорхойлж чадна. (Бид дараагийн хэсэгт тоологдохгүй олонлогуудын зарим жишээ өгнө.)</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.2.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь олонлог (тоологдохгүй байж болно) байг ба <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь функц байг. <span class="math display">\[\sup\left\{\sum_{x \in A} |f(x)| : A \subseteq X, \, A \text{ төгсгөлөг}\right\} &lt; \infty\]</span> байх үед л бид <span class="math inline">\(\sum_{x \in X} f(x)\)</span> цувааг <strong>абсолют нийлэгч</strong> гэнэ.</p>
+</div>
+</div>
+<p><span class="math inline">\(\sum_{x \in X} f(x)\)</span> цуваа хэдтэй тэнцүү болохыг бид хараахан хэлээгүй байгааг анхаарна уу. Үүнийг дараах леммээр гүйцэтгэнэ:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.2.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь олонлог (тоологдохгүй байж болно) байг ба <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь <span class="math inline">\(\sum_{x \in X} f(x)\)</span> цуваа абсолют нийлэгч байх функц байг. Тэгвэл <span class="math inline">\(\{x \in X : f(x) \neq 0\}\)</span> олонлог нь хамгийн ихдээ тоологдох байна. <em>(Энэ үр дүнд сонголтын аксиом шаардагдана; 8.4-р хэсгийг үзнэ үү.)</em></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.2.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Үүнээс болж бид тоологдохгүй <span class="math inline">\(X\)</span> олонлог дээрх дурын абсолют нийлэгч цувааны <span class="math inline">\(\sum_{x \in X} f(x)\)</span> утгыг <span class="math display">\[\sum_{x \in X} f(x) := \sum_{x \in X : f(x) \neq 0} f(x)\]</span> томьёогоор тодорхойлж чадна, учир нь бид тоологдохгүй <span class="math inline">\(X\)</span> олонлог дээрх нийлбэрийг хамгийн ихдээ тоологдох <span class="math inline">\(\{x \in X : f(x) \neq 0\}\)</span> олонлог дээрх нийлбэрээр сольсон байна. <em>(Хэрэв өмнөх нийлбэр абсолют нийлэгч бол сүүлийнх нь мөн абсолют нийлэгч байдгийг анхаарна уу.)</em> Мөн энэ тодорхойлолт нь тоологдох олонлогууд дээрх цувааны хувьд бидэнд аль хэдийн байгаа тодорхойлолтуудтай нийцтэй байгааг анхаарна уу.</p>
+<p>Бид дурын олонлогууд дээрх абсолют нийлэгч цуваануудын зарим хуулийг өгье:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 8.2.6 (Абсолют нийлэгч цувааны хуулиуд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь дурын олонлог (тоологдохгүй байж болно) байг ба <span class="math inline">\(f : X \to \mathbf{R}\)</span> болон <span class="math inline">\(g : X \to \mathbf{R}\)</span> нь <span class="math inline">\(\sum_{x \in X} f(x)\)</span> болон <span class="math inline">\(\sum_{x \in X} g(x)\)</span> цуваа хоёулаа абсолют нийлэгч байх функцүүд байг.</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(\sum_{x \in X} (f(x) + g(x))\)</span> цуваа абсолют нийлэгч бөгөөд <span class="math display">\[\sum_{x \in X} (f(x) + g(x)) = \sum_{x \in X} f(x) + \sum_{x \in X} g(x)\]</span> байна.</li>
+<li><strong>(б)</strong> Хэрэв <span class="math inline">\(c\)</span> нь бодит тоо бол <span class="math inline">\(\sum_{x \in X} c f(x)\)</span> нь абсолют нийлэгч бөгөөд <span class="math display">\[\sum_{x \in X} c f(x) = c \sum_{x \in X} f(x)\]</span> байна.</li>
+<li><strong>(в)</strong> Хэрэв ямар нэгэн үл огтлолцох <span class="math inline">\(X_1\)</span> ба <span class="math inline">\(X_2\)</span> олонлогийн хувьд <span class="math inline">\(X = X_1 \cup X_2\)</span> бол <span class="math inline">\(\sum_{x \in X_1} f(x)\)</span> болон <span class="math inline">\(\sum_{x \in X_2} f(x)\)</span> нь абсолют нийлэгч бөгөөд <span class="math display">\[\sum_{x \in X_1 \cup X_2} f(x) = \sum_{x \in X_1} f(x) + \sum_{x \in X_2} f(x)\]</span> байна.</li>
+</ul>
+</div>
+</div>
+
+
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
