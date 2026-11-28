@@ -395,7 +395,19 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#дасгалууд-8.1" id="toc-дасгалууд-8.1" class="nav-link" data-scroll-target="#дасгалууд-8.1">Дасгалууд — 8.1</a></li>
   </ul></li>
-  <li><a href="#төгсгөлгүй-олонлог-дээрх-нийлбэр" id="toc-төгсгөлгүй-олонлог-дээрх-нийлбэр" class="nav-link" data-scroll-target="#төгсгөлгүй-олонлог-дээрх-нийлбэр"><span class="header-section-number">8.2</span> Төгсгөлгүй олонлог дээрх нийлбэр</a></li>
+  <li><a href="#төгсгөлгүй-олонлог-дээрх-нийлбэр" id="toc-төгсгөлгүй-олонлог-дээрх-нийлбэр" class="nav-link" data-scroll-target="#төгсгөлгүй-олонлог-дээрх-нийлбэр"><span class="header-section-number">8.2</span> Төгсгөлгүй олонлог дээрх нийлбэр</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-8.2" id="toc-дасгалууд-8.2" class="nav-link" data-scroll-target="#дасгалууд-8.2">Дасгалууд — 8.2</a></li>
+  </ul></li>
+  <li><a href="#тоологдохгүй-олонлогууд" id="toc-тоологдохгүй-олонлогууд" class="nav-link" data-scroll-target="#тоологдохгүй-олонлогууд"><span class="header-section-number">8.3</span> Тоологдохгүй олонлогууд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-8.3" id="toc-дасгалууд-8.3" class="nav-link" data-scroll-target="#дасгалууд-8.3">Дасгалууд — 8.3</a></li>
+  </ul></li>
+  <li><a href="#сонголтын-аксиом" id="toc-сонголтын-аксиом" class="nav-link" data-scroll-target="#сонголтын-аксиом"><span class="header-section-number">8.4</span> Сонголтын аксиом</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-8.4" id="toc-дасгалууд-8.4" class="nav-link" data-scroll-target="#дасгалууд-8.4">Дасгалууд — 8.4</a></li>
+  </ul></li>
+  <li><a href="#эрэмбэлэгдсэн-олонлогууд" id="toc-эрэмбэлэгдсэн-олонлогууд" class="nav-link" data-scroll-target="#эрэмбэлэгдсэн-олонлогууд"><span class="header-section-number">8.5</span> Эрэмбэлэгдсэн олонлогууд</a></li>
   </ul>
 </nav>
     </div>
@@ -768,10 +780,437 @@ window.Quarto = {
 <li><strong>(б)</strong> Хэрэв <span class="math inline">\(c\)</span> нь бодит тоо бол <span class="math inline">\(\sum_{x \in X} c f(x)\)</span> нь абсолют нийлэгч бөгөөд <span class="math display">\[\sum_{x \in X} c f(x) = c \sum_{x \in X} f(x)\]</span> байна.</li>
 <li><strong>(в)</strong> Хэрэв ямар нэгэн үл огтлолцох <span class="math inline">\(X_1\)</span> ба <span class="math inline">\(X_2\)</span> олонлогийн хувьд <span class="math inline">\(X = X_1 \cup X_2\)</span> бол <span class="math inline">\(\sum_{x \in X_1} f(x)\)</span> болон <span class="math inline">\(\sum_{x \in X_2} f(x)\)</span> нь абсолют нийлэгч бөгөөд <span class="math display">\[\sum_{x \in X_1 \cup X_2} f(x) = \sum_{x \in X_1} f(x) + \sum_{x \in X_2} f(x)\]</span> байна.</li>
 </ul>
+<p>Эсрэгээрээ, хэрэв <span class="math inline">\(h : X \to \mathbf{R}\)</span> нь <span class="math inline">\(\sum_{x \in X_1} h(x)\)</span> болон <span class="math inline">\(\sum_{x \in X_2} h(x)\)</span> хоёулаа абсолют нийлэгч байх функц бол <span class="math inline">\(\sum_{x \in X_1 \cup X_2} h(x)\)</span> нь мөн абсолют нийлэгч бөгөөд <span class="math display">\[\sum_{x \in X_1 \cup X_2} h(x) = \sum_{x \in X_1} h(x) + \sum_{x \in X_2} h(x)\]</span> байна. * <strong>(г)</strong> Хэрэв <span class="math inline">\(Y\)</span> нь өөр нэг олонлог бөгөөд <span class="math inline">\(\phi : Y \to X\)</span> нь биекц бол <span class="math inline">\(\sum_{y \in Y} f(\phi(y))\)</span> нь абсолют нийлэгч бөгөөд <span class="math display">\[\sum_{y \in Y} f(\phi(y)) = \sum_{x \in X} f(x)\]</span> байна.</p>
+<p><em>(Энэ үр дүнд <span class="math inline">\(X\)</span> тоологдохгүй үед сонголтын аксиом шаардагдана; 8.4-р хэсгийг үзнэ үү.)</em></p>
 </div>
 </div>
+<p><strong>Баталгаа.</strong> Дасгал 8.2.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Хэрэв цуваа нөхцөлт нийлэгч байсан бол гишүүдийн байрыг солих үед түүний төлөв байдал муу байдгийг Жишээ 7.4.4-өөс эргэн саная. Одоо бид энэ үзэгдлийг цааш нь шинжилж үзье.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.2.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\sum_{n=0}^\infty a_n\)</span> нь нөхцөлт нийлэгч (нийлэгч боловч абсолют нийлэгч биш) бодит тоонуудын цуваа байг. <span class="math inline">\(A_+ := \{n \in \mathbf{N} : a_n \ge 0\}\)</span> ба <span class="math inline">\(A_- := \{n \in \mathbf{N} : a_n &lt; 0\}\)</span> олонлогуудыг тодорхойлъё, иймд <span class="math inline">\(A_+ \cup A_- = \mathbf{N}\)</span> ба <span class="math inline">\(A_+ \cap A_- = \emptyset\)</span> байна. Тэгвэл <span class="math inline">\(\sum_{n \in A_+} a_n\)</span> болон <span class="math inline">\(\sum_{n \in A_-} a_n\)</span> цуваанууд хоёулаа абсолют нийлэгч биш байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.2.4-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Одоо бид нөхцөлт нийлэгч боловч абсолют нийлэгч биш цувааны гишүүдийн байрыг сольсноор хүссэн <em>дурын</em> утга руу нийлүүлж чаддаг болохыг баталдаг Георг Риманы (1826–1866) нэгэн гайхалтай теоремыг толилуулахад бэлэн боллоо!</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 8.2.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\sum_{n=0}^\infty a_n\)</span> нь нөхцөлт нийлэгч (өөрөөр хэлбэл, нийлэгч боловч абсолют нийлэгч биш) цуваа байг ба <span class="math inline">\(L\)</span> нь дурын бодит тоо байг. Тэгвэл <span class="math inline">\(\sum_{m=0}^\infty a_{f(m)}\)</span> цуваа нь <span class="math inline">\(L\)</span> рүү нөхцөлт нийлэгч байхаар <span class="math inline">\(f : \mathbf{N} \to \mathbf{N}\)</span> биекц оршино.</p>
+</div>
+</div>
+<p><strong>Баталгаа (Сонгох).</strong> Бид баталгааны тоймыг өгч, нарийн ширийн зүйлсийг Дасгал 8.2.5-т нөхөж гүйцээхээр үлдээе. <span class="math inline">\(A_+\)</span> ба <span class="math inline">\(A_-\)</span> нь Лемм 8.2.7 дахь олонлогууд байг; тэр леммээс бид <span class="math inline">\(\sum_{n \in A_+} a_n\)</span> болон <span class="math inline">\(\sum_{n \in A_-} a_n\)</span> хоёулаа абсолют нийлэгч биш гэдгийг мэднэ. Тухайлбал <span class="math inline">\(A_+\)</span> болон <span class="math inline">\(A_-\)</span> нь төгсгөлгүй байна (яагаад?). Өгүүлбэр 8.1.5-аар бид <span class="math inline">\(\mathbf{N}\)</span>-ээс <span class="math inline">\(A_+\)</span> рүү буулгах өсөх биекц <span class="math inline">\(f_+ : \mathbf{N} \to A_+\)</span> болон <span class="math inline">\(\mathbf{N}\)</span>-ээс <span class="math inline">\(A_-\)</span> рүү буулгах өсөх биекц <span class="math inline">\(f_- : \mathbf{N} \to A_-\)</span> олж чадна. Иймд <span class="math inline">\(\sum_{m=0}^\infty a_{f_+(m)}\)</span> болон <span class="math inline">\(\sum_{m=0}^\infty a_{f_-(m)}\)</span> нийлбэрүүд хоёулаа абсолют нийлэгч биш байна (яагаад?). Бидний төлөвлөгөө бол тэдгээрийн ялгаврыг <span class="math inline">\(L\)</span> рүү нийлүүлж байхын тулд сарнигч <span class="math inline">\(\sum_{m=0}^\infty a_{f_+(m)}\)</span> болон <span class="math inline">\(\sum_{m=0}^\infty a_{f_-(m)}\)</span> цуваанаас гишүүдийг сайтар сонгосон дарааллаар сонгон авах явдал юм.</p>
+<p>Бид натурал тоонуудын <span class="math inline">\(n_0, n_1, n_2, \dots\)</span> дарааллыг дараах байдлаар рекурсивээр тодорхойлъё. <span class="math inline">\(j\)</span> нь натурал тоо байг ба бүх <span class="math inline">\(i &lt; j\)</span>-ийн хувьд <span class="math inline">\(n_i\)</span> аль хэдийн тодорхойлогдсон гэж үзье (<span class="math inline">\(j = 0\)</span> үед энэ нь хоосон олонлог дээр үнэн). Тэгвэл бид <span class="math inline">\(n_j\)</span>-ийг дараах дүрмээр тодорхойлно:</p>
+<p><strong>(I)</strong> Хэрэв <span class="math inline">\(\sum_{0 \le i &lt; j} a_{n_i} &lt; L\)</span> бол бид <span class="math display">\[n_j := \min\{n \in A_+ : n \neq n_i \text{ бүх } i &lt; j\text{-ийн хувьд}\}\]</span> гэж тавина.</p>
+<p><strong>(II)</strong> Харин оронд нь <span class="math inline">\(\sum_{0 \le i &lt; j} a_{n_i} \ge L\)</span> бол бид <span class="math display">\[n_j := \min\{n \in A_- : n \neq n_i \text{ бүх } i &lt; j\text{-ийн хувьд}\}\]</span> гэж тавина.</p>
+<p><span class="math inline">\(A_+\)</span> болон <span class="math inline">\(A_-\)</span> нь төгсгөлгүй тул <span class="math inline">\(\{n \in A_+ : n \neq n_i \text{ бүх } i &lt; j\text{-ийн хувьд}\}\)</span> болон <span class="math inline">\(\{n \in A_- : n \neq n_i \text{ бүх } i &lt; j\text{-ийн хувьд}\}\)</span> олонлогууд хэзээ ч хоосон биш байдаг тул энэхүү рекурсив тодорхойлолт зөв тодорхойлогдсон болохыг анхаарна уу. <em>(Зөн совингоор хэлбэл, хэсгийн нийлбэр хэт бага байх үед цуваанд сөрөг биш тоо нэмж, харин нийлбэр хэт их байх үед сөрөг тоо нэмж байна.)</em> Дараах батламжуудыг шалгаж болно:</p>
+<ul>
+<li><span class="math inline">\(j \mapsto n_j\)</span> буулгалт нь инъектив байна. (Яагаад?)</li>
+<li><ol type="I">
+<li>тохиолдол хязгааргүй олон удаа тохиолдох ба (II) тохиолдол мөн хязгааргүй олон удаа тохиолдоно. (Яагаад? Эсрэгээс нь батал.)</li>
+</ol></li>
+<li><span class="math inline">\(j \mapsto n_j\)</span> буулгалт нь сюръектив байна. (Яагаад?)</li>
+<li>Бидэнд <span class="math inline">\(\lim_{j \to \infty} a_{n_j} = 0\)</span> байна. (Яагаад? Мөрдөлгөө 7.2.6-аас <span class="math inline">\(\lim_{n \to \infty} a_n = 0\)</span> болохыг анхаарна уу.)</li>
+<li>Бидэнд <span class="math inline">\(\lim_{j \to \infty} \sum_{0 \le i \le j} a_{n_i} = L\)</span> байна. (Яагаад?)</li>
+</ul>
+<p>Бүх <span class="math inline">\(i\)</span>-ийн хувьд <span class="math inline">\(f(i) := n_i\)</span> гэж тавьснаар батлах зүйл мөрдөн гарна. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-8.2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-8.2">Дасгалууд — 8.2</h3>
+<ul>
+<li><strong>Дасгал 8.2.1.</strong> Лемм 8.2.3-ыг батал. <em>(Зөвлөмж: танд Дасгал 3.6.3 хэрэг болж магадгүй.)</em></li>
+<li><strong>Дасгал 8.2.2.</strong> Лемм 8.2.5-ыг батал. <em>(Зөвлөмж: эхлээд хэрэв <span class="math inline">\(M\)</span> нь <span class="math display">\[M := \sup\left\{\sum_{x \in A} |f(x)| : A \subseteq X, \, A \text{ төгсгөлөг}\right\}\]</span> хэмжигдэхүүн бол эерэг бүхэл тоо <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(\{x \in X : |f(x)| &gt; 1/n\}\)</span> олонлогууд хамгийн ихдээ <span class="math inline">\(Mn\)</span> чадалтай төгсгөлөг олонлогууд болохыг харуул. Дараа нь Дасгал 8.1.9-ийг ашигла — энэ нь сонголтын аксиомыг ашигладаг; 8.4-р хэсгийг үзнэ үү.)</em></li>
+<li><strong>Дасгал 8.2.3.</strong> Өгүүлбэр 8.2.6-г батал. <em>(Зөвлөмж: үүнийг хийхийн тулд та мэдээж 7-р бүлгийн бүх үр дүнг ашиглаж болно.)</em></li>
+<li><strong>Дасгал 8.2.4.</strong> Лемм 8.2.7-г батал. <em>(Зөвлөмж: эсрэгээс нь баталж, хязгаарын хуулиудыг ашигла.)</em></li>
+<li><strong>Дасгал 8.2.5.</strong> Теорем 8.2.8-ын баталгаанд <code>(яагаад?)</code> гэж тэмдэглэсэн завсруудыг тайлбарла.</li>
+<li><strong>Дасгал 8.2.6.</strong> <span class="math inline">\(\sum_{n=0}^\infty a_n\)</span> нь нөхцөлт нийлэгч (нийлэгч боловч абсолют нийлэгч биш) цуваа байг. <span class="math inline">\(\sum_{m=0}^\infty a_{f(m)}\)</span> цуваа <span class="math inline">\(+\infty\)</span> рүү сарних, өөрөөр хэлбэл илүү нарийвчилбал <span class="math display">\[\liminf_{N \to \infty} \sum_{m=0}^N a_{f(m)} = \limsup_{N \to \infty} \sum_{m=0}^N a_{f(m)} = +\infty\]</span> байхаар <span class="math inline">\(f : \mathbf{N} \to \mathbf{N}\)</span> биекц оршдогийг харуул. <em>(Мэдээж <span class="math inline">\(+\infty\)</span>-ийг <span class="math inline">\(-\infty\)</span>-ээр сольсон үүнтэй төстэй өгүүлбэр мөн биелнэ.)</em></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="тоологдохгүй-олонлогууд" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="тоологдохгүй-олонлогууд"><span class="header-section-number">8.3</span> Тоологдохгүй олонлогууд</h2>
+<p>Бид сая олон төгсгөлгүй олонлог тоологдох болохыг харууллаа — дараалал болгон хэрхэн байрлуулах нь илэрхий биш байдаг рационал тоонууд зэрэг олонлог ч үүнд орно. Ийм жишээнүүдийн дараа бодит тоонууд зэрэг бусад төгсгөлгүй олонлогууд мөн тоологдох байх гэж найдаж эхэлж болох юм — эцсийн дүндээ бодит тоонууд нь рационал тоонуудын зүгээр л (формал) хязгаар бөгөөд бид рационал тоонуудыг тоологдох болохыг аль хэдийн харуулсан тул бодит тоонууд ч мөн тоологдох байх нь үнэмшилтэй санагдаж байна.</p>
+<p>Иймд Георг Кантор (1845–1918) 1873 онд бодит тоонууд <span class="math inline">\(\mathbf{R}\)</span>-ийг оролцуулан зарим олонлог үнэндээ <strong>тоологдохгүй</strong> болохыг — хичнээн их хичээсэн ч бодит тоонууд <span class="math inline">\(\mathbf{R}\)</span>-ийг <span class="math inline">\(a_0, a_1, a_2, \dots\)</span> дараалал болгон байрлуулж чадахгүй болохыг — харуулсан нь маш том цочрол болсон юм. <em>(Мэдээж бодит тоонууд <span class="math inline">\(\mathbf{R}\)</span> нь олон төгсгөлгүй дарааллыг агуулж чадна, жишээлбэл <span class="math inline">\(0, 1, 2, 3, 4, \dots\)</span> дараалал. Гэвч Канторын баталсан зүйл бол тийм ямар ч дараалал бодит тоонуудыг хэзээ ч бүрэн гүйцэд хамарч чадахгүй; та ямар ч бодит тоон дараалал сонгосон бай тэр дараалалд хамрагдаагүй зарим бодит тоо үргэлж үлдэнэ гэсэн үг юм.)</em></p>
+<p>Хэрэв <span class="math inline">\(X\)</span> нь олонлог бол <span class="math inline">\(X\)</span>-ийн <strong>зэрэг олонлог</strong> гэгдэх <span class="math inline">\(2^X := \{A : A \subseteq X\}\)</span> нь <span class="math inline">\(X\)</span>-ийн бүх дэд олонлогийн олонлог болохыг Тэмдэглэл 3.4.11-ээс эргэн саная. Ийнхүү жишээлбэл <span class="math inline">\(2^{\{1, 2\}} = \{\emptyset, \{1\}, \{2\}, \{1, 2\}\}\)</span>. <span class="math inline">\(2^X\)</span> гэж тэмдэглэдэгийн шалтгааныг Дасгал 8.3.1-д өгсөн болно.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 8.3.1 (Канторын теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь дурын олонлог (төгсгөлөг эсвэл төгсгөлгүй) байг. Тэгвэл <span class="math inline">\(X\)</span> болон <span class="math inline">\(2^X\)</span> олонлогууд ижил чадалтай байж чадахгүй.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Зөрчилд хүрэхийн тулд <span class="math inline">\(X\)</span> болон <span class="math inline">\(2^X\)</span> олонлогууд ижил чадалтай байсан гэж үзье. Тэгвэл <span class="math inline">\(X\)</span> болон <span class="math inline">\(X\)</span>-ийн зэрэг олонлогийн хооронд <span class="math inline">\(f : X \to 2^X\)</span> биекц оршино. Одоо <span class="math display">\[A := \{x \in X : x \notin f(x)\}\]</span> олонлогийг авч үзье.</p>
+<p><span class="math inline">\(f(x)\)</span> нь <span class="math inline">\(2^X\)</span>-ийн элемент бөгөөд улмаар <span class="math inline">\(X\)</span>-ийн дэд олонлог тул энэ олонлог зөв тодорхойлогдсон болохыг анхаарна уу. <span class="math inline">\(A\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог болох нь тодорхой тул <span class="math inline">\(2^X\)</span>-ийн элемент мөн. <span class="math inline">\(f\)</span> нь биекц тул <span class="math inline">\(f(x) = A\)</span> байх <span class="math inline">\(x \in X\)</span> заавал орших ёстой. Одоо <span class="math inline">\(x \in A\)</span> эсвэл <span class="math inline">\(x \notin A\)</span> эсэхээс хамааран хоёр тохиолдол гарна. Хэрэв <span class="math inline">\(x \in A\)</span> бол <span class="math inline">\(A\)</span>-ийн тодорхойлолтоор бидэнд <span class="math inline">\(x \notin f(x)\)</span>, улмаар <span class="math inline">\(x \notin A\)</span> болж зөрчил үүснэ. Харин хэрэв <span class="math inline">\(x \notin A\)</span> бол <span class="math inline">\(x \notin f(x)\)</span>, улмаар <span class="math inline">\(A\)</span>-ийн тодорхойлолтоор бидэнд <span class="math inline">\(x \in A\)</span> болж зөрчил үүснэ. Ийнхүү аль ч тохиолдолд бид зөрчилд хүрч байна. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.3.2.</strong> Уншигч Канторын теоремын баталгааг Расселын парадоксын (3.2-р хэсэг) өгүүлбэртэй харьцуулах хэрэгтэй. Гол санаа нь <span class="math inline">\(X\)</span> болон <span class="math inline">\(2^X\)</span>-ийн хоорондох биекц нь <span class="math inline">\(X\)</span> олонлог “өөрийгөө агуулах” гэсэн ойлголтод аюултайгаар ойртож очдогт оршино.</p>
+</blockquote>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 8.3.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(2^{\mathbf{N}}\)</span> нь тоологдохгүй байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Теорем 8.3.1 ёсоор <span class="math inline">\(2^{\mathbf{N}}\)</span> нь <span class="math inline">\(\mathbf{N}\)</span>-тэй ижил чадалтай байж чадахгүй тул тоологдохгүй эсвэл төгсгөлөг байна. Гэвч <span class="math inline">\(2^{\mathbf{N}}\)</span> нь <span class="math inline">\(\mathbf{N}\)</span>-тэй илт биектив тул тоологдох төгсгөлгүй болох <span class="math inline">\(\{\{n\} : n \in \mathbf{N}\}\)</span> нэг элементтэй олонлогуудын олонлогийг дэд олонлог болгон агуулдаг. Иймд <span class="math inline">\(2^{\mathbf{N}}\)</span> нь төгсгөлөг байж чадахгүй (Өгүүлбэр 3.6.14-өөр) тул тоологдохгүй байна. <span class="math inline">\(\square\)</span></p>
+<p>Канторын теорем нь дараах чухал (бөгөөд зөн совингийн бус) үр дагавартай:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 8.3.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathbf{R}\)</span> нь тоологдохгүй байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(f : 2^{\mathbf{N}} \to \mathbf{R}\)</span> буулгалтыг <span class="math display">\[f(A) := \sum_{n \in A} 10^{-n}\]</span> томьёогоор тодорхойлъё.</p>
+<p><span class="math inline">\(\sum_{n=0}^\infty 10^{-n}\)</span> нь абсолют нийлэгч цуваа (Лемм 7.3.3 ёсоор) тул <span class="math inline">\(\sum_{n \in A} 10^{-n}\)</span> цуваа мөн абсолют нийлэгч (Өгүүлбэр 8.2.6в ёсоор) болохыг ажиглая. Иймд <span class="math inline">\(f\)</span> буулгалт зөв тодорхойлогдсон байна. Одоо бид <span class="math inline">\(f\)</span>-ийг инъектив гэж баталъя. Зөрчилд хүрэхийн тулд <span class="math inline">\(f(A) = f(B)\)</span> байх хоёр ялгаатай <span class="math inline">\(A, B \in 2^{\mathbf{N}}\)</span> олонлог байсан гэж үзье. <span class="math inline">\(A \neq B\)</span> тул <span class="math inline">\((A \setminus B) \cup (B \setminus A)\)</span> олонлог нь <span class="math inline">\(\mathbf{N}\)</span>-ийн хоосон биш дэд олонлог байна. Сайн эрэмбийн зарчмаар (Өгүүлбэр 8.1.4) бид энэ олонлогийн минимумыг, тухайлбал <span class="math inline">\(n_0 := \min(A \setminus B) \cup (B \setminus A)\)</span> гэж тодорхойлж чадна. Иймд <span class="math inline">\(n_0\)</span> нь <span class="math inline">\(A \setminus B\)</span> эсвэл <span class="math inline">\(B \setminus A\)</span> аль нэгэнд оршино. Тэгш хэмээр түүнийг <span class="math inline">\(A \setminus B\)</span> дотор оршдог гэж үзэж болно. Тэгвэл <span class="math inline">\(n_0 \in A\)</span>, <span class="math inline">\(n_0 \notin B\)</span>, ба <span class="math inline">\(n &lt; n_0\)</span> байх бүх <span class="math inline">\(n\)</span>-ийн хувьд бидэнд <span class="math inline">\(n \in A, B\)</span> эсвэл <span class="math inline">\(n \notin A, B\)</span> байна. Иймд: <span class="math display">\[
+\begin{aligned}
+0 &amp;= f(A) - f(B) \\
+&amp;= \sum_{n \in A} 10^{-n} - \sum_{n \in B} 10^{-n} \\
+&amp;= \left(\sum_{n &lt; n_0 : n \in A} 10^{-n} + 10^{-n_0} + \sum_{n &gt; n_0 : n \in A} 10^{-n}\right) - \left(\sum_{n &lt; n_0 : n \in B} 10^{-n} + \sum_{n &gt; n_0 : n \in B} 10^{-n}\right) \\
+&amp;= 10^{-n_0} + \sum_{n &gt; n_0 : n \in A} 10^{-n} - \sum_{n &gt; n_0 : n \in B} 10^{-n} \\
+&amp;\ge 10^{-n_0} + 0 - \sum_{n &gt; n_0} 10^{-n} \\
+&amp;\ge 10^{-n_0} - \frac{1}{9} 10^{-n_0} \\
+&amp;&gt; 0,
+\end{aligned}
+\]</span> энэ нь зөрчил бөгөөд энд бид <span class="math display">\[\sum_{n &gt; n_0} 10^{-n} = \sum_{m=0}^\infty 10^{-(n_0 + 1 + m)} = 10^{-n_0 - 1} \sum_{m=0}^\infty 10^{-m} = \frac{1}{9} 10^{-n_0}\]</span> нийлбэрийг олоход геометр прогрессын цувааны леммийг (Лемм 7.3.3) ашигласан байна.</p>
+<p>Ийнхүү <span class="math inline">\(f\)</span> нь инъектив бөгөөд энэ нь <span class="math inline">\(f(2^{\mathbf{N}})\)</span> нь <span class="math inline">\(2^{\mathbf{N}}\)</span>-тэй ижил чадалтай тул тоологдохгүй гэсэн үг юм. <span class="math inline">\(f(2^{\mathbf{N}})\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог тул энэ нь <span class="math inline">\(\mathbf{R}\)</span>-ийг мөн тоологдохгүй байхад хүргэнэ (эсрэг тохиолдолд энэ нь Мөрдөлгөө 8.1.7-той зөрчилдөх байсан) ба баталгаа дуусна. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.3.5.</strong> Бид <em>Analysis II</em> номын Дасгал 7.2.6-д хэмжлийн онол ашиглан энэ үр дүнгийн өөр нэг баталгааг өгөх болно.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.3.6.</strong> Мөрдөлгөө 8.3.4 нь бодит тоонууд нь натурал тоонуудаас эрс их чадалтай болохыг харуулж байна (Дасгал 3.6.7-ийн утгаар). Натурал тоонуудаас эрс их чадалтай боловч бодит тоонуудаас эрс бага чадалтай ямар нэгэн олонлог оршдог эсэхийг асууж болно. <strong>Тасралтгүй байдлын таамаглал</strong> (Continuum Hypothesis) нь тийм олонлог оршдоггүй гэж баталдаг. Сонирхолтой нь, Курт Гёдель (1906–1978) болон Пол Коэн (1934–2007) нарын тус тусдаа хийсэн бүтээлүүдэд энэ таамаглал нь олонлогийн онолын бусад аксиомоос үл хамаарах болохыг харуулсан; тэрхүү аксиомын систем дотор үүнийг баталж ч чадахгүй, няцааж ч чадахгүй (хэрэв тэдгээр аксиом өөрөө зөрчилтэй биш л бол бөгөөд тийм байх магадлал туйлын бага юм).</p>
+</blockquote>
+<section id="дасгалууд-8.3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-8.3">Дасгалууд — 8.3</h3>
+<ul>
+<li><strong>Дасгал 8.3.1.</strong> <span class="math inline">\(X\)</span> нь <span class="math inline">\(n\)</span> чадалтай төгсгөлөг олонлог байг. <span class="math inline">\(2^X\)</span> нь <span class="math inline">\(2^n\)</span> чадалтай төгсгөлөг олонлог болохыг харуул. <em>(Зөвлөмж: <span class="math inline">\(n\)</span> дээр индукц хий.)</em></li>
+<li><strong>Дасгал 8.3.2.</strong> <span class="math inline">\(A, B, C\)</span> нь <span class="math inline">\(A \subseteq B \subseteq C\)</span> байх олонлогууд байг ба <span class="math inline">\(f : C \to A\)</span> инъекц оршдог гэж үзье. Бүх натурал тоо <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(D_0 := B \setminus A\)</span> ба дараа нь <span class="math inline">\(D_{n+1} := f(D_n)\)</span> гэж тавьснаар <span class="math inline">\(D_0, D_1, D_2, \dots\)</span> олонлогуудыг рекурсивээр тодорхойлъё. <span class="math inline">\(D_0, D_1, \dots\)</span> олонлогууд бүгд бие биетэйгээ үл огтлолцох болохыг (өөрөөр хэлбэл, <span class="math inline">\(n \neq m\)</span> байх бүрд <span class="math inline">\(D_n \cap D_m = \emptyset\)</span>) батал. Мөн <span class="math inline">\(x \in \bigcup_{n=1}^\infty D_n\)</span> үед <span class="math inline">\(g(x) := f^{-1}(x)\)</span>, харин <span class="math inline">\(x \notin \bigcup_{n=1}^\infty D_n\)</span> үед <span class="math inline">\(g(x) := x\)</span> гэж тодорхойлогдсон <span class="math inline">\(g : A \to B\)</span> функц нь үнэндээ <span class="math inline">\(A\)</span>-аас <span class="math inline">\(B\)</span> рүү буулгах бөгөөд энэ хоёрын хоорондох биекц болдгийг харуул. Тухайлбал, <span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span> нь ижил чадалтай байна.</li>
+<li><strong>Дасгал 8.3.3.</strong> <span class="math inline">\(A\)</span>-аас <span class="math inline">\(B\)</span> рүү буулгах <span class="math inline">\(f : A \to B\)</span> инъекц орших үед л <span class="math inline">\(A\)</span> олонлогийг <span class="math inline">\(B\)</span>-ээс <strong>бага буюу тэнцүү чадалтай</strong> гэдгийг Дасгал 3.6.7-оос эргэн саная. Дасгал 8.3.2-ыг ашиглан хэрэв <span class="math inline">\(A, B\)</span> нь <span class="math inline">\(A\)</span> нь <span class="math inline">\(B\)</span>-ээс бага буюу тэнцүү чадалтай бөгөөд <span class="math inline">\(B\)</span> нь <span class="math inline">\(A\)</span>-ээс бага буюу тэнцүү чадалтай байх олонлогууд бол <span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span> нь ижил чадалтай болохыг харуул. <em>(Үүнийг Эрнст Шрёдер [1841–1902] болон Феликс Бернштейн [1878–1956] нарын нэрээр <strong>Шрёдер–Бернштейний теорем</strong> гэдэг.)</em></li>
+<li><strong>Дасгал 8.3.4.</strong> Хэрэв <span class="math inline">\(A\)</span> нь <span class="math inline">\(B\)</span>-ээс бага буюу тэнцүү чадалтай (Дасгал 3.6.7-ийн утгаар) боловч <span class="math inline">\(A\)</span> нь <span class="math inline">\(B\)</span>-тэй ижил чадалтай биш бол <span class="math inline">\(A\)</span> олонлог нь <span class="math inline">\(B\)</span> олонлогоос <strong>эрс бага чадалтай</strong> гэе. Дурын <span class="math inline">\(X\)</span> олонлогийн хувьд <span class="math inline">\(X\)</span> нь <span class="math inline">\(2^X\)</span>-ээс эрс бага чадалтай болохыг харуул. Мөн хэрэв <span class="math inline">\(A\)</span> нь <span class="math inline">\(B\)</span>-ээс эрс бага чадалтай бөгөөд <span class="math inline">\(B\)</span> нь <span class="math inline">\(C\)</span>-ээс эрс бага чадалтай бол <span class="math inline">\(A\)</span> нь <span class="math inline">\(C\)</span>-ээс эрс бага чадалтай болохыг харуул.</li>
+<li><strong>Дасгал 8.3.5.</strong> Ямар ч зэрэг олонлог (өөрөөр хэлбэл, ямар нэгэн <span class="math inline">\(X\)</span> олонлогийн хувьд <span class="math inline">\(2^X\)</span> хэлбэрийн олонлог) тоологдох төгсгөлгүй байж чадахгүй болохыг харуул.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="сонголтын-аксиом" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="сонголтын-аксиом"><span class="header-section-number">8.4</span> Сонголтын аксиом</h2>
+<p>Бид одоо Цермело–Френкель–Сонголтын стандарт олонлогийн онолын системийн эцсийн аксиом болох <strong>сонголтын аксиом</strong>-ыг (axiom of choice) хэлэлцье. Анализын үндсийн нэлээд хэсгийг энэ аксиомд хандахгүйгээр байгуулж болдгийг харуулахын тулд бид энэ аксиомыг оруулж ирэхийг хэсэг хугацаанд хойшлуулсан билээ. Гэсэн хэдий ч онолын цаашдын олон хөгжилд энэхүү хүчирхэг аксиомыг ашиглах нь маш тохиромжтой (зарим тохиолдолд бүр зайлшгүй шаардлагатай) байдаг. Нөгөө талаас, сонголтын аксиом нь зөн совингийн бус олон үр дагаварт хүргэж чаддаг (жишээлбэл, 7.3-р хэсэгт бид хялбаршуулсан хувилбартай нь таарах <strong>Банах–Тарскийн парадокс</strong>) бөгөөд гүн ухааны хувьд зарим талаараа сэтгэл ханамжгүй баталгаануудад хүргэж болно. Гэсэн хэдий ч энэ аксиомыг математикчид бараг бүхэлдээ хүлээн зөвшөөрдөг. Энэхүү итгэл үнэмшлийн нэг шалтгаан бол агуу логикч Курт Гёделийн сонголтын аксиомыг ашиглан баталсан үр дүн нь сонголтын аксиомгүйгээр баталсан үр дүнтэй хэзээ ч зөрчилдөхгүй болохыг харуулсан теорем юм (хэрэв олонлогийн онолын бусад аксиом өөрөө зөрчилтэй биш л бол бөгөөд тийм байх магадлал туйлын бага юм). Илүү нарийвчилбал, Гёдель сонголтын аксиомыг <strong>шийдвэрлэгдэхгүй</strong> (undecidable) болохыг харуулсан; тэрхүү аксиомууд өөрөө зөрчилтэй биш л бол олонлогийн онолын бусад аксиомоос үүнийг баталж ч чадахгүй, няцааж ч чадахгүй. <em>(Зөрчилтэй аксиомуудын олонлогоос өгүүлбэр бүрийг үнэн ч, худал ч гэж баталж болдог.)</em> Практикт энэ нь сонголтын аксиомыг ашиглан хатуу үндэслэж болох анализын аливаа “бодит амьдралын” хэрэглээг (илүү нарийвчилбал, зөвхөн “шийдвэрлэгдэх” асуудлыг хамарсан аливаа хэрэглээг) сонголтын аксиомгүйгээр ч мөн хатуу үндэслэж болно гэсэн үг юм — хэдийгээр олон тохиолдолд сонголтын аксиом ашиглахыг зөвшөөрөөгүй бол ингэхэд хамаагүй илүү төвөгтэй бөгөөд урт үндэслэл шаардагдах боловч. Иймд сонголтын аксиомыг анализад хөдөлмөр хэмнэдэг тохиромжтой бөгөөд аюулгүй хэрэгсэл гэж үзэж болно. Математикийн бусад салбарт, ялангуяа олон асуулт шийдвэрлэгдэхгүй байдаг олонлогийн онолд сонголтын аксиомыг хүлээн зөвшөөрөх эсэх асуудал нь маргаанд илүү нээлттэй бөгөөд математик, логикийн асуудлуудын зэрэгцээ гүн ухааны зарим санаа зовнилыг дагуулдаг. Гэсэн хэдий ч бид энэ номд эдгээр асуудлыг хэлэлцэхгүй.</p>
+<p>Бид Тодорхойлолт 3.5.6 дахь төгсгөлөг Декартын үржвэрийн ойлголтыг төгсгөлгүй Декартын үржвэр рүү ерөнхийлснөөр эхэлье.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.4.1 (Төгсгөлгүй Декартын үржвэрүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(I\)</span> нь олонлог (төгсгөлгүй байж болно) байг ба <span class="math inline">\(\alpha \in I\)</span> бүрийн хувьд <span class="math inline">\(X_\alpha\)</span> нь олонлог байг. Тэгвэл бид <span class="math inline">\(\prod_{\alpha \in I} X_\alpha\)</span> Декартын үржвэрийг дараах олонлогоор тодорхойлно: <span class="math display">\[\prod_{\alpha \in I} X_\alpha := \left\{(x_\alpha)_{\alpha \in I} \in \left(\bigcup_{\beta \in I} X_\beta\right)^I : \text{бүх } \alpha \in I\text{-ийн хувьд } x_\alpha \in X_\alpha\right\},\]</span> энд (Аксиом 3.11-ээс) <span class="math inline">\(\left(\bigcup_{\beta \in I} X_\beta\right)^I\)</span> нь <span class="math inline">\(\alpha \in I\)</span> бүрд <span class="math inline">\(\bigcup_{\beta \in I} X_\beta\)</span> доторх <span class="math inline">\(x_\alpha\)</span> элементийг оноодог бүх <span class="math inline">\((x_\alpha)_{\alpha \in I}\)</span> функцийн олонлог болохыг бид санаж байна. Иймд <span class="math inline">\(\prod_{\alpha \in I} X_\alpha\)</span> нь тэрхүү функцүүдийн олонлогийн дэд олонлог бөгөөд харин <span class="math inline">\(\alpha \in I\)</span> бүрд <span class="math inline">\(X_\alpha\)</span> доторх <span class="math inline">\(x_\alpha\)</span> элементийг оноодог тэдгээр <span class="math inline">\((x_\alpha)_{\alpha \in I}\)</span> функцээс тогтоно.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 8.4.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дурын <span class="math inline">\(I\)</span> ба <span class="math inline">\(X\)</span> олонлогийн хувьд бидэнд <span class="math inline">\(\prod_{\alpha \in I} X = X^I\)</span> байна (яагаад?). Хэрэв <span class="math inline">\(I\)</span> нь <span class="math inline">\(I := \{i \in \mathbf{N} : 1 \le i \le n\}\)</span> хэлбэрийн олонлог бол <span class="math inline">\(\prod_{\alpha \in I} X_\alpha\)</span> нь хоёр олонлогийн хооронд каноник биекц оршдог гэдэг утгаар (яагаад?) Тодорхойлолт 3.5.6-д тодорхойлсон <span class="math inline">\(\prod_{1 \le i \le n} X_i\)</span> олонлогтой үндсэндээ ижил олонлог байна.</p>
+</div>
+</div>
+<p>Хэрэв <span class="math inline">\(X_1, \dots, X_n\)</span> нь хоосон биш олонлогуудын дурын төгсгөлөг цуглуулга байвал <span class="math inline">\(\prod_{1 \le i \le n} X_i\)</span> төгсгөлөг Декартын үржвэр мөн хоосон биш байсныг Лемм 3.5.11-ээс эргэн саная. Сонголтын аксиом нь энэ өгүүлбэр төгсгөлгүй Декартын үржвэрүүдийн хувьд ч мөн үнэн гэж баталдаг:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Аксиом 8.1 (Сонголтын аксиом)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(I\)</span> нь олонлог байг ба <span class="math inline">\(\alpha \in I\)</span> бүрийн хувьд <span class="math inline">\(X_\alpha\)</span> нь хоосон биш олонлог байг. Тэгвэл <span class="math inline">\(\prod_{\alpha \in I} X_\alpha\)</span> нь мөн хоосон биш байна. Өөрөөр хэлбэл, <span class="math inline">\(\alpha \in I\)</span> бүрд <span class="math inline">\(X_\alpha\)</span> доторх <span class="math inline">\(x_\alpha\)</span> элементийг оноодог <span class="math inline">\((x_\alpha)_{\alpha \in I}\)</span> функц оршино.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.4.3.</strong> Энэ аксиомын цаад зөн совин нь хоосон биш <span class="math inline">\(X_\alpha\)</span> олонлогуудын цуглуулга (төгсгөлгүй байж болно) өгөгдсөн үед тус бүрээс нь ганц <span class="math inline">\(x_\alpha\)</span> элементийг сонгон авч, дараа нь хийсэн сонголтуудаасаа <span class="math inline">\((x_\alpha)_{\alpha \in I}\)</span> (төгсгөлгүй байж болно) <span class="math inline">\(n\)</span>-тийг үүсгэж чаддаг байх ёстой гэсэн үг юм. Нэг талаас, энэ нь зөн совингийн хувьд маш татам аксиом; зарим талаараа хүн зүгээр л Лемм 3.1.5-ыг дахин дахин хэрэглэж байгаа хэрэг юм. Нөгөө талаас, эдгээр сонголтыг <em>хэрхэн</em> хийх талаар ямар ч ил дүрэмгүйгээр дурын төгсгөлгүй олон сонголт хийж байна гэдэг нь бага зэрэг сэтгэл түгшээмээр юм. Үнэндээ сонголтын аксиомыг ашиглан баталсан олон теорем нь тодорхой шинж чанартай зарим <span class="math inline">\(x\)</span> объект оршин байдгийг хийсвэрээр баталдаг боловч тэр объект <em>чухам юу</em> болох, эсвэл түүнийг <em>хэрхэн байгуулах</em> талаар огт хэлдэггүй. Иймд сонголтын аксиом нь объектыг бодитоор ил байгуулахгүйгээр оршин байдгийг нь харуулдаг <strong>конструктив бус</strong> (non-constructive) баталгаануудад хүргэж чадна. Энэ асуудал нь зөвхөн сонголтын аксиомд байдаг зүйл биш — жишээлбэл Лемм 3.1.5 дээр аль хэдийн гарч ирсэн — боловч сонголтын аксиомыг ашиглан оршин байдаг нь харагдах объектууд конструктив бус түвшний хувьд нэлээд эрс тэс байх хандлагатай байдаг. Гэсэн хэдий ч конструктив бус оршин байх өгүүлбэр болон конструктив оршин байх өгүүлбэр (сүүлийнх нь давуу талтай боловч олон тохиолдолд заавал шаардлагатай биш) хоёрын ялгааг ухамсарлаж л байвал энд ямар ч бэрхшээл байхгүй — магадгүй гүн ухааны түвшинд л бага зэрэг байж болох юм.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.4.4.</strong> Сонголтын аксиомын олон эквивалент томьёолол байдаг; бид эдгээрийн заримыг доорх дасгалуудад өгсөн болно.</p>
+</blockquote>
+<p>Анализад ихэвчлэн сонголтын аксиомын бүрэн хүч шаардагддаггүй. Үүний оронд ихэвчлэн зөвхөн <strong>тоологдох сонголтын аксиом</strong> (axiom of countable choice) л шаардагддаг бөгөөд энэ нь сонголтын аксиомтой ижил боловч <span class="math inline">\(I\)</span> индексийн олонлог нь хамгийн ихдээ тоологдох байхаар хязгаарлагдсан байдаг. Үүний нэг ердийн жишээг доор өгөв.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.4.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\sup(E) &lt; \infty\)</span> (өөрөөр хэлбэл, <span class="math inline">\(E\)</span> дээрээсээ зааглагдсан) байх бодит шулууны хоосон биш дэд олонлог байг. Тэгвэл бүх <span class="math inline">\(a_n\)</span> элемент нь <span class="math inline">\(E\)</span> дотор орших бөгөөд <span class="math inline">\(\lim_{n \to \infty} a_n = \sup(E)\)</span> байх <span class="math inline">\((a_n)_{n=1}^\infty\)</span> дараалал оршино.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Эерэг натурал тоо <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(X_n\)</span> олонлогийг <span class="math display">\[X_n := \{x \in E : \sup(E) - 1/n \le x \le \sup(E)\}\]</span> гэе.</p>
+<p><span class="math inline">\(\sup(E)\)</span> нь <span class="math inline">\(E\)</span>-ийн хамгийн бага дээд зааг тул <span class="math inline">\(\sup(E) - 1/n\)</span> нь дээд зааг байж чадахгүй бөгөөд иймд <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(X_n\)</span> нь хоосон биш байна. Сонголтын аксиомыг (эсвэл тоологдох сонголтын аксиомыг) ашиглан бид бүх <span class="math inline">\(n \ge 1\)</span>-ийн хувьд <span class="math inline">\(a_n \in X_n\)</span> байх <span class="math inline">\((a_n)_{n=1}^\infty\)</span> дарааллыг олж чадна. Тухайлбал бүх <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(a_n \in E\)</span> бөгөөд бүх <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(\sup(E) - 1/n \le a_n \le \sup(E)\)</span> байна. Гэвч тэгвэл хавчигдах шинжүүрээр (Мөрдөлгөө 6.4.14) бидэнд <span class="math inline">\(\lim_{n \to \infty} a_n = \sup(E)\)</span> байна. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.4.6.</strong> Олон тусгай тохиолдолд энэ леммийн дүгнэлтийг сонголтын аксиом ашиглахгүйгээр гарган авч болно. Жишээлбэл, хэрэв <span class="math inline">\(E\)</span> нь битүү олонлог бол (<em>Analysis II</em> номын Тодорхойлолт 1.2.12-ыг үзнэ үү) <span class="math inline">\(a_n := \inf(X_n)\)</span> томьёогоор сонголтгүйгээр <span class="math inline">\(a_n\)</span>-ийг тодорхойлж болно; <span class="math inline">\(E\)</span> битүү байх нэмэлт таамаглал нь <span class="math inline">\(a_n\)</span> нь <span class="math inline">\(E\)</span> дотор оршихыг баталгаажуулна.</p>
+</blockquote>
+<p>Сонголтын аксиомын өөр нэг томьёолол нь дараах байдалтай байна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 8.4.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> нь олонлогууд байг ба <span class="math inline">\(P(x, y)\)</span> нь <span class="math inline">\(x \in X\)</span> бүрийн хувьд <span class="math inline">\(P(x, y)\)</span> үнэн байх дор хаяж нэг <span class="math inline">\(y \in Y\)</span> оршдог байхаар <span class="math inline">\(x \in X\)</span> объект болон <span class="math inline">\(y \in Y\)</span> объектод хамаарах чанар байг. Тэгвэл бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(P(x, f(x))\)</span> үнэн байх <span class="math inline">\(f : X \to Y\)</span> функц оршино.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.4.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-8.4" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-8.4">Дасгалууд — 8.4</h3>
+<ul>
+<li><strong>Дасгал 8.4.1.</strong> Сонголтын аксиомоос Өгүүлбэр 8.4.7 мөрдөн гардагийг харуул. <em>(Зөвлөмж: <span class="math inline">\(x \in X\)</span> бүрийн хувьд <span class="math inline">\(Y_x := \{y \in Y : P(x, y) \text{ нь үнэн}\}\)</span> олонлогуудыг авч үз.)</em> Эсрэгээрээ, хэрэв Өгүүлбэр 8.4.7 үнэн бол сонголтын аксиом мөн үнэн болохыг харуул.</li>
+<li><strong>Дасгал 8.4.2.</strong> <span class="math inline">\(I\)</span> нь олонлог байг ба <span class="math inline">\(\alpha \in I\)</span> бүрийн хувьд <span class="math inline">\(X_\alpha\)</span> нь хоосон биш олонлог байг. Бүх <span class="math inline">\(X_\alpha\)</span> олонлог хос хосоороо үл огтлолцох, өөрөөр хэлбэл ялгаатай <span class="math inline">\(\alpha, \beta \in I\)</span> бүрд <span class="math inline">\(X_\alpha \cap X_\beta = \emptyset\)</span> гэж үзье. Сонголтын аксиомыг ашиглан <span class="math inline">\(\alpha \in I\)</span> бүрийн хувьд <span class="math inline">\(\#(Y \cap X_\alpha) = 1\)</span> байх (өөрөөр хэлбэл, <span class="math inline">\(Y\)</span> нь <span class="math inline">\(X_\alpha\)</span> бүрийг яг нэг элементээр огтлох) <span class="math inline">\(Y\)</span> олонлог оршдогийг харуул. Эсрэгээрээ, хэрэв дээрх өгүүлбэр <span class="math inline">\(I\)</span> болон хоосон биш үл огтлолцох <span class="math inline">\(X_\alpha\)</span> олонлогуудын дурын сонголтын хувьд үнэн байсан бол сонголтын аксиом үнэн болохыг харуул. <em>(Зөвлөмж: Аксиом 8.1-д <span class="math inline">\(X_\alpha\)</span> олонлогуудыг үл огтлолцох гэж таамаглаагүйд асуудал оршино. Гэвч үүнийг оронд нь <span class="math inline">\(\{\alpha\} \times X_\alpha = \{(\alpha, x) : x \in X_\alpha\}\)</span> олонлогуудыг авч үзэх аргаар засчихаж болно.)</em></li>
+<li><strong>Дасгал 8.4.3.</strong> <span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span> нь <span class="math inline">\(B\)</span>-ээс <span class="math inline">\(A\)</span> рүү буулгах <span class="math inline">\(g : B \to A\)</span> сюръекц оршдог олонлогууд байг. Сонголтын аксиомыг ашиглан <span class="math inline">\(g \circ f : A \to A\)</span> нь адилтгал буулгалт байх <span class="math inline">\(f : A \to B\)</span> инъекц оршдогийг харуул; тухайлбал, <span class="math inline">\(A\)</span> нь Дасгал 3.6.7-ийн утгаар <span class="math inline">\(B\)</span>-ээс бага буюу тэнцүү чадалтай байна. <em>(Зөвлөмж: <span class="math inline">\(a \in A\)</span> бүрийн хувьд <span class="math inline">\(g^{-1}(\{a\})\)</span> урвуу дүрүүдийг авч үз.)</em> Үүнийг Дасгал 3.6.8-тай харьцуул. Эсрэгээрээ, хэрэв дээрх өгүүлбэр дурын <span class="math inline">\(A, B\)</span> олонлог болон <span class="math inline">\(g : B \to A\)</span> сюръекцүүдийн хувьд үнэн бол сонголтын аксиом үнэн болохыг харуул. <em>(Зөвлөмж: Дасгал 8.4.2-ыг ашигла.)</em></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="эрэмбэлэгдсэн-олонлогууд" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="эрэмбэлэгдсэн-олонлогууд"><span class="header-section-number">8.5</span> Эрэмбэлэгдсэн олонлогууд</h2>
+<p>Сонголтын аксиом нь эрэмбэлэгдсэн олонлогуудын онолтой нягт холбоотой. Үнэндээ олон төрлийн эрэмбэлэгдсэн олонлог байдаг; бид тийм гурван төрөлд анхаарлаа хандуулна: <strong>хагас эрэмбэлэгдсэн олонлогууд</strong> (partially ordered sets), <strong>шугаман эрэмбэлэгдсэн олонлогууд</strong> (totally ordered sets), болон <strong>сайн эрэмбэлэгдсэн олонлогууд</strong> (well-ordered sets).</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.5.1 (Хагас эрэмбэлэгдсэн олонлогууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Хагас эрэмбэлэгдсэн олонлог</strong> (эсвэл <strong>посет</strong> — poset) гэдэг нь <span class="math inline">\(X\)</span> дээрх <span class="math inline">\(\le_X\)</span> харьцааны хамтаар өгөгдсөн<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <span class="math inline">\(X\)</span> олонлог юм (иймд дурын хоёр <span class="math inline">\(x, y \in X\)</span> объектын хувьд <span class="math inline">\(x \le_X y\)</span> өгүүлбэр үнэн өгүүлбэр эсвэл худал өгүүлбэр байна). Цаашилбал, энэ харьцаа нь дараах гурван шинж чанарыг хангадаг гэж үзнэ:</p>
+<ul>
+<li><em>(Рефлексив чанар)</em> Дурын <span class="math inline">\(x \in X\)</span>-ийн хувьд бидэнд <span class="math inline">\(x \le_X x\)</span> байна.</li>
+<li><em>(Антисимметрик чанар)</em> Хэрэв <span class="math inline">\(x, y \in X\)</span> нь <span class="math inline">\(x \le_X y\)</span> ба <span class="math inline">\(y \le_X x\)</span> байх бол <span class="math inline">\(x = y\)</span> байна.</li>
+<li><em>(Транзитив чанар)</em> Хэрэв <span class="math inline">\(x, y, z \in X\)</span> нь <span class="math inline">\(x \le_X y\)</span> ба <span class="math inline">\(y \le_X z\)</span> байх бол <span class="math inline">\(x \le_X z\)</span> байна.</li>
+</ul>
+</div>
+</div>
+<p>Бид <span class="math inline">\(\le_X\)</span>-ийг <strong>эрэмбийн харьцаа</strong> гэж нэрлэнэ. Ихэнх тохиолдолд ямар <span class="math inline">\(X\)</span> олонлогийн тухай ярьж байгаа нь хам сэдвээс ойлгомжтой байх бөгөөд тийм тохиолдолд бид <span class="math inline">\(\le_X\)</span>-ийн оронд зүгээр л <span class="math inline">\(\le\)</span> гэж бичнэ. Хэрэв <span class="math inline">\(x \le_X y\)</span> бөгөөд <span class="math inline">\(x \neq y\)</span> бол бид <span class="math inline">\(x &lt;_X y\)</span> (эсвэл товчоор <span class="math inline">\(x &lt; y\)</span>) гэж бичнэ.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 8.5.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Натурал тоонууд <span class="math inline">\(\mathbf{N}\)</span> нь ердийн бага буюу тэнцүү <span class="math inline">\(\le\)</span> харьцааны (Тодорхойлолт 2.2.11-д тодорхойлсон) хамтаар Өгүүлбэр 2.2.12 ёсоор хагас эрэмбэлэгдсэн олонлог үүсгэнэ. Үүнтэй төстэй үндэслэлүүд (зохих тодорхойлолт болон өгүүлбэрүүдийг ашиглан) бүхэл тоонууд <span class="math inline">\(\mathbf{Z}\)</span>, рационал тоонууд <span class="math inline">\(\mathbf{Q}\)</span>, бодит тоонууд <span class="math inline">\(\mathbf{R}\)</span>, болон өргөтгөсөн бодитууд <span class="math inline">\(\mathbf{R}^*\)</span> нь мөн хагас эрэмбэлэгдсэн олонлог болохыг харуулна. Нөгөө талаас, хэрэв <span class="math inline">\(X\)</span> нь олонлогуудын дурын цуглуулга бөгөөд эрэмбийн харьцаа <span class="math inline">\(\le_X\)</span> болгон олонлогийн дэд олонлог байх <span class="math inline">\(\subseteq\)</span> харьцааг (Тодорхойлолт 3.1.14-д тодорхойлсон) ашиглавал <span class="math inline">\(X\)</span> нь мөн хагас эрэмбэлэгдсэн байна (Өгүүлбэр 3.1.17). Эдгээр олонлогт стандарт эрэмбээс өөр хагас эрэмбэ өгөх боломж гарцаагүй байдаг; жишээлбэл Дасгал 8.5.3-ыг үзнэ үү.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.5.3 (Шугаман эрэмбэлэгдсэн олонлог)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь ямар нэгэн <span class="math inline">\(\le_X\)</span> эрэмбийн харьцаатай хагас эрэмбэлэгдсэн олонлог байг. Дурын хоёр <span class="math inline">\(y, y' \in Y\)</span> өгөгдсөн үед бидэнд <span class="math inline">\(y \le_X y'\)</span> эсвэл <span class="math inline">\(y' \le_X y\)</span> (эсвэл хоёулаа) биелж байвал <span class="math inline">\(X\)</span>-ийн <span class="math inline">\(Y\)</span> дэд олонлогийг <strong>шугаман эрэмбэлэгдсэн</strong> (totally ordered) гэнэ. Хэрэв <span class="math inline">\(X\)</span> өөрөө шугаман эрэмбэлэгдсэн бол бид <span class="math inline">\(X\)</span>-ийг <span class="math inline">\(\le_X\)</span> эрэмбийн харьцаатай <strong>шугаман эрэмбэлэгдсэн олонлог</strong> (эсвэл <strong>гинж</strong> — chain) гэнэ.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 8.5.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ердийн <span class="math inline">\(\le\)</span> эрэмбийн харьцаатай натурал тоонууд <span class="math inline">\(\mathbf{N}\)</span>, бүхэл тоонууд <span class="math inline">\(\mathbf{Z}\)</span>, рационал тоонууд <span class="math inline">\(\mathbf{Q}\)</span>, бодит тоонууд <span class="math inline">\(\mathbf{R}\)</span>, болон өргөтгөсөн бодитууд <span class="math inline">\(\mathbf{R}^*\)</span> нь бүгд шугаман эрэмбэлэгдсэн байна (харгалзан Өгүүлбэр 2.2.13, Лемм 4.1.11, Өгүүлбэр 4.2.9, Өгүүлбэр 5.4.7, болон Өгүүлбэр 6.2.5 ёсоор). Мөн шугаман эрэмбэлэгдсэн олонлогийн дурын дэд олонлог дахин шугаман эрэмбэлэгдсэн байна (яагаад?). Нөгөө талаас, <span class="math inline">\(\subseteq\)</span> харьцаагаар эрэмбэлэгдсэн олонлогуудын цуглуулга нь ихэвчлэн шугаман эрэмбэлэгдсэн байдаггүй. Жишээлбэл, хэрэв <span class="math inline">\(X\)</span> нь олонлогийн агуулалтын <span class="math inline">\(\subseteq\)</span> харьцаагаар эрэмбэлэгдсэн <span class="math inline">\(X := \{\{1, 2\}, \{2\}, \{2, 3\}, \{2, 3, 4\}, \{5\}\}\)</span> олонлог бол <span class="math inline">\(X\)</span>-ийн <span class="math inline">\(\{1, 2\}\)</span> ба <span class="math inline">\(\{2, 3\}\)</span> элементүүд бие биетэйгээ харьцуулагдахгүй байна (өөрөөр хэлбэл, <span class="math inline">\(\{1, 2\} \not\subseteq \{2, 3\}\)</span> ба <span class="math inline">\(\{2, 3\} \not\subseteq \{1, 2\}\)</span>).</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.5.5 (Максимал ба минимал элементүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь хагас эрэмбэлэгдсэн олонлог байг ба <span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог байг. Хэрэв <span class="math inline">\(y \in Y\)</span> бөгөөд <span class="math inline">\(y' &lt; y\)</span> байх ямар ч <span class="math inline">\(y' \in Y\)</span> элемент оршихгүй бол <span class="math inline">\(y\)</span>-ийг <span class="math inline">\(Y\)</span>-ийн <strong>минимал элемент</strong> (minimal element) гэнэ. Хэрэв <span class="math inline">\(y \in Y\)</span> бөгөөд <span class="math inline">\(y &lt; y'\)</span> байх ямар ч <span class="math inline">\(y' \in Y\)</span> элемент оршихгүй бол <span class="math inline">\(y\)</span>-ийг <span class="math inline">\(Y\)</span>-ийн <strong>максимал элемент</strong> (maximal element) гэнэ.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 8.5.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Өмнөх жишээн дэх <span class="math inline">\(X\)</span> олонлогыг ашиглавал <span class="math inline">\(\{2\}\)</span> нь минимал элемент, <span class="math inline">\(\{1, 2\}\)</span> ба <span class="math inline">\(\{2, 3, 4\}\)</span> нь максимал элементүүд, <span class="math inline">\(\{5\}\)</span> нь минимал ч мөн, максимал ч мөн элемент бөгөөд <span class="math inline">\(\{2, 3\}\)</span> нь минимал ч биш, максимал ч биш элемент байна. Энэ жишээ нь хагас эрэмбэлэгдсэн олонлог олон максимум болон минимумтай байж болохыг харуулж байна; гэсэн хэдий ч шугаман эрэмбэлэгдсэн олонлог тийм байж чадахгүй (Дасгал 8.5.7).</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 8.5.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>(<span class="math inline">\(\le\)</span>-ээр эрэмбэлэгдсэн) натурал тоонууд <span class="math inline">\(\mathbf{N}\)</span> нь <span class="math inline">\(0\)</span> хэмээх минимал элементтэй боловч ямар ч максимал элементгүй. Бүхэл тоонуудын <span class="math inline">\(\mathbf{Z}\)</span> олонлог ямар ч максимал болон минимал элементгүй.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.5.8 (Сайн эрэмбэлэгдсэн олонлогууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь хагас эрэмбэлэгдсэн олонлог байг ба <span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span>-ийн шугаман эрэмбэлэгдсэн дэд олонлог байг. Хэрэв <span class="math inline">\(Y\)</span>-ийн хоосон биш дэд олонлог <span class="math inline">\(Z\)</span> бүр <span class="math inline">\(\min(Z)\)</span> минимал элементтэй бол <span class="math inline">\(Y\)</span>-ийг <strong>сайн эрэмбэлэгдсэн</strong> (well-ordered) гэнэ.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 8.5.9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Натурал тоонууд <span class="math inline">\(\mathbf{N}\)</span> нь Өгүүлбэр 8.1.4 ёсоор сайн эрэмбэлэгдсэн. Гэвч бүхэл тоонууд <span class="math inline">\(\mathbf{Z}\)</span>, рационал тоонууд <span class="math inline">\(\mathbf{Q}\)</span>, болон бодит тоонууд <span class="math inline">\(\mathbf{R}\)</span> нь сайн эрэмбэлэгдсэн биш (Дасгал 8.1.2-ыг үзнэ үү). Төгсгөлөг шугаман эрэмбэлэгдсэн олонлог бүр сайн эрэмбэлэгдсэн (Дасгал 8.5.8). Сайн эрэмбэлэгдсэн олонлогийн дэд олонлог бүр дахин сайн эрэмбэлэгдсэн байна (яагаад?).</p>
+</div>
+</div>
+<p>Сайн эрэмбэлэгдсэн олонлогуудын нэг давуу тал бол тэдгээр нь гүйцэд индукцийн зарчмыг автоматаар хангадаг явдал юм (Өгүүлбэр 2.2.14-тэй харьцуул):</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 8.5.10 (Гүйцэд индукцийн зарчим)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь <span class="math inline">\(\le\)</span> эрэмбийн харьцаатай сайн эрэмбэлэгдсэн олонлог байг ба <span class="math inline">\(P(n)\)</span> нь <span class="math inline">\(n \in X\)</span> элементэд хамаарах чанар байг (өөрөөр хэлбэл, <span class="math inline">\(n \in X\)</span> бүрийн хувьд <span class="math inline">\(P(n)\)</span> нь үнэн өгүүлбэр эсвэл худал өгүүлбэр байна). <span class="math inline">\(n \in X\)</span> бүрийн хувьд дараах импликац биелдэг гэж үзье: хэрэв <span class="math inline">\(m &lt;_X n\)</span> байх бүх <span class="math inline">\(m \in X\)</span>-ийн хувьд <span class="math inline">\(P(m)\)</span> үнэн бол <span class="math inline">\(P(n)\)</span> мөн үнэн байна. Тэгвэл <span class="math inline">\(P(n)\)</span> нь бүх <span class="math inline">\(n \in X\)</span>-ийн хувьд үнэн байна.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.5.11.</strong> Гүйцэд индукцэд Аксиом 2.5 дахь <span class="math inline">\(P(0)\)</span> таамаглалтай харгалзах “суурь” тохиолдол байхгүй байгаа нь хачирхалтай мэт санагдаж болох юм. Гэвч тийм суурь тохиолдол нь гүйцэд индукцийн таамаглалд автоматаар багтсан байдаг. Үнэндээ, хэрэв <span class="math inline">\(0\)</span> нь <span class="math inline">\(X\)</span>-ийн минимал элемент бол “хэрэв <span class="math inline">\(m &lt;_X n\)</span> байх бүх <span class="math inline">\(m \in X\)</span>-ийн хувьд <span class="math inline">\(P(m)\)</span> үнэн бол <span class="math inline">\(P(n)\)</span> мөн үнэн байна” гэсэн таамаглалыг <span class="math inline">\(n = 0\)</span> тохиолдолд тусгайлан хэрэглэснээр бид <span class="math inline">\(P(0)\)</span> үнэн болохыг автоматаар гарган авна. (Яагаад?)</p>
+</blockquote>
+<p><strong>Баталгаа.</strong> Дасгал 8.5.10-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Одоогийн байдлаар бид сонголтын аксиом ямар нэгэн үүрэг гүйцэтгэж байгааг хараагүй байна. Бид <strong>дээд зааг</strong> болон <strong>эрс дээд зааг</strong>-ийн ойлголтыг оруулж ирмэгц энэ нь гарч ирнэ.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.5.12 (Дээд зааг ба эрс дээд зааг)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь <span class="math inline">\(\le\)</span> эрэмбийн харьцаатай хагас эрэмбэлэгдсэн олонлог байг ба <span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог байг. Хэрэв <span class="math inline">\(x \in X\)</span> бөгөөд бүх <span class="math inline">\(y \in Y\)</span>-ийн хувьд <span class="math inline">\(y \le x\)</span> бол бид <span class="math inline">\(x\)</span>-ийг <span class="math inline">\(Y\)</span>-ийн <strong>дээд зааг</strong> (upper bound) гэнэ. Хэрэв нэмж <span class="math inline">\(x \notin Y\)</span> бол <span class="math inline">\(x\)</span>-ийг <span class="math inline">\(Y\)</span>-ийн <strong>эрс дээд зааг</strong> (strict upper bound) гэнэ. Эквивалентээр, бүх <span class="math inline">\(y \in Y\)</span>-ийн хувьд <span class="math inline">\(y &lt; x\)</span> байх үед л <span class="math inline">\(x\)</span> нь <span class="math inline">\(Y\)</span>-ийн эрс дээд зааг байна. (Энэ нь яагаад эквивалент вэ?)</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 8.5.13
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бид ердийн <span class="math inline">\(\le\)</span> эрэмбийн харьцаатай бодит тоонуудын <span class="math inline">\(\mathbf{R}\)</span> систем дотор ажиллаж байг. Тэгвэл <span class="math inline">\(2\)</span> нь <span class="math inline">\(\{x \in \mathbf{R} : 1 \le x \le 2\}\)</span> олонлогийн дээд зааг боловч эрс дээд зааг биш. Нөгөө талаас, <span class="math inline">\(3\)</span> тоо нь энэ олонлогийн эрс дээд зааг байна.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.5.14
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь <span class="math inline">\(\le\)</span> эрэмбийн харьцаатай хагас эрэмбэлэгдсэн олонлог байг ба <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(X\)</span>-ийн элемент байг. Тэгвэл минимал элемент нь <span class="math inline">\(x_0\)</span> байх бөгөөд ямар ч эрс дээд зааггүй <span class="math inline">\(X\)</span>-ийн <span class="math inline">\(Y\)</span> сайн эрэмбэлэгдсэн дэд олонлог оршино.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Энэ леммийн цаад зөн совин нь хүн дараах алгоритмыг гүйцэтгэхийг оролдож байгаад оршино: бид <span class="math inline">\(Y := \{x_0\}\)</span> гэж эхлүүлнэ. Хэрэв <span class="math inline">\(Y\)</span>-д эрс дээд зааг байхгүй бол бид дуусна; эсрэг тохиолдолд бид эрс дээд заагийг сонгож <span class="math inline">\(Y\)</span> дээр нэмнэ. Дараа нь бид <span class="math inline">\(Y\)</span>-д эрс дээд зааг байгаа эсэхийг дахин харна. Хэрэв байхгүй бол бид дуусна; эсрэг тохиолдолд өөр нэгийг сонгоно…</p>
 
 
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Нарийн ярьвал, хагас эрэмбэлэгдсэн олонлог нь зөвхөн <span class="math inline">\(X\)</span> олонлог биш, харин <span class="math inline">\((X, \le_X)\)</span> хос юм. Гэвч олон тохиолдолд <span class="math inline">\(\le_X\)</span> эрэмбэ нь хам сэдвээс тодорхой байх тул техникийн хувьд буруу хэдий ч <span class="math inline">\(X\)</span>-ийг өөрийг нь хагас эрэмбэлэгдсэн олонлог гэж нэрлэнэ.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
 </section>
 
 </main> <!-- /main -->
