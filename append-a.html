@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>12&nbsp; Хавсралт A. Математик логикийн үндэс – Анализ I</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./append-b.html" rel="next">
+<link href="./11.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./append-a.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Хавсралт A. Математик логикийн үндэс</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Анализ I</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Анхны хэвлэлийн өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Удиртгал</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Эхнээс нь эхлэх нь: Натурал тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Олонлогийн онол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Бүхэл ба рационал тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Бодит тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Дарааллын хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Төгсгөлгүй олонлогууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\mathbf{R}\)</span> дээрх тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Функцийн уламжлал</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Риманы интеграл</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./append-a.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Хавсралт A. Математик логикийн үндэс</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./append-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Хавсралт B. Аравтын систем</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#математик-өгүүлбэрүүд" id="toc-математик-өгүүлбэрүүд" class="nav-link active" data-scroll-target="#математик-өгүүлбэрүүд"><span class="header-section-number">12.1</span> Математик өгүүлбэрүүд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#импликаци" id="toc-импликаци" class="nav-link" data-scroll-target="#импликаци"><span class="header-section-number">12.2</span> Импликаци</a></li>
+  <li><a href="#баталгааны-бүтэц" id="toc-баталгааны-бүтэц" class="nav-link" data-scroll-target="#баталгааны-бүтэц"><span class="header-section-number">12.3</span> Баталгааны бүтэц</a></li>
+  <li><a href="#хувьсагч-ба-кванторууд" id="toc-хувьсагч-ба-кванторууд" class="nav-link" data-scroll-target="#хувьсагч-ба-кванторууд"><span class="header-section-number">12.4</span> Хувьсагч ба кванторууд</a></li>
+  <li><a href="#нэгдсэн-кванторууд" id="toc-нэгдсэн-кванторууд" class="nav-link" data-scroll-target="#нэгдсэн-кванторууд"><span class="header-section-number">12.5</span> Нэгдсэн кванторууд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-1" id="toc-дасгалууд-1" class="nav-link" data-scroll-target="#дасгалууд-1">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#баталгаа-ба-кванторын-жишээнүүд" id="toc-баталгаа-ба-кванторын-жишээнүүд" class="nav-link" data-scroll-target="#баталгаа-ба-кванторын-жишээнүүд"><span class="header-section-number">12.6</span> Баталгаа ба кванторын жишээнүүд</a></li>
+  <li><a href="#тэнцэл" id="toc-тэнцэл" class="nav-link" data-scroll-target="#тэнцэл"><span class="header-section-number">12.7</span> Тэнцэл</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-2" id="toc-дасгалууд-2" class="nav-link" data-scroll-target="#дасгалууд-2">Дасгалууд</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Хавсралт A. Математик логикийн үндэс</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Энэ хавсралтын зорилго нь <strong>математик логик</strong>-ийн товч танилцуулга өгөх бөгөөд энэ нь хатуу математик баталгаа хийхэд ашигладаг хэл юм. Математик логик хэрхэн ажилладаг талыг мэдэх нь математикийн сэтгэлгээний аргыг ойлгоход ч маш хэрэгтэй; үүнийг эзэмшсэнээр математикийн ойлголт, бодлогуудыг тодорхой, итгэлтэйгээр шийдвэрлэх боломжтой болно — үүнд энэ номын олон баталгааны төрлийн асуулт багтана.</p>
+<p>Логикоор бичих нь маш хэрэгтэй ур чадвар юм. Энэ нь тодорхой, үр ашигтай, итгэл үнэмшилтэй эсвэл мэдээлэлтэй бичихтэй нэг төрлийн боловч яг ижил биш; хамгийн тохиромжтойд эдгээрийг бүгдийг нэгэн зэрэг хийхийг хүснэ, гэхдээ заримдаа буулт хийх шаардлагатай болдог; дадлагатай болсны дараа илүү олон зорилгыг зэрэг хангаж чадна. Иймд логик үндэслэл заримдаа хүнд, хэт төвөгтэй эсвэл итгэл үнэмшилгүй мэт харагдаж болно. Гэхдээ логикоор бичихийн том давуу тал нь таны бүх таамаглал зөв, алхам бүр логик байх л юм бол дүгнэлт чинь заавал зөв байхыг бүрэн баталгаажуулж чаддагт оршино; бусад бичгийн хэв маягаар бол ямар нэг зүйл үнэн гэдэгт үндэслэлтэй итгэж болох ч итгэсэн байх ба батлагдсан байх хоёрын хооронд ялгаа бий.</p>
+<p>Логик байх нь бичгийн цорын ганц сайхан шинж чанар биш бөгөөд заримдаа саад болдог; жишээлбэл, математикчид бүх урт дэлгэрэнгүйг нэг бүрчлэн ярихгүйгээр бусдыг ятгахыг хүсэхдээ логикийн хувьд хатуу бус товч албан бус үндэслэл ашигладаг; энэ нь мэдээж математикч бус хүмүүсийн хувьд ч мөн адил. Иймд өгүүлбэр эсвэл үндэслэлийг “логикгүй” гэж хэлэх нь заавал муу зүйл биш; логик байхыг онцгойлон шаардахгүй байх олон үндэслэл бий. Гэхдээ логик үндэслэл ба илүү албан бус үндэслэлийн ялгааг мэдэж, логикгүй үндэслэлийг логикийн хувьд хатуу гэж өнгөрүүлэхгүй байх хэрэгтэй. Ялангуяа дасгалд баталгаа шаардсан бол хариулт чинь логик байх ёстой.</p>
+<p>Логик нь бусад ур чадварын адил сурах шаардлагатай ур чадвар боловч энэ нь та бүгдэд төрөлхийн байдаг — үнэндээ та өдөр тутмын яриандаа, өөрийн дотоод (математик бус) сэтгэлгээндээ логикийн хуулиудыг ухамсаргүйгээр ашигладаг байх. Гэхдээ энэ төрөлхийн ур чадварыг таньж, математик баталгаа зэрэг хийсвэр нөхцөлд хэрэглэхэд бага зэрэг сургалт, дадлага хэрэгтэй. Логик нь төрөлхийн учраас таны сурах логикийн зарчим, хуулиуд утга учиртай байх ёстой — хэрэв энд байгаа нэг зарчим эсвэл хуулийг толгойдоо цээжлэх шаардлагатай болж, яагаад тэр хууль ажиллах ёстойг ойлгохгүй, “цочир” мэдрэмж төрөхгүй бол та тэр логикийн хуулийг практикт зөв, үр дүнтэй ашиглаж чадахгүй байх магадлалтай. Иймд энэ хавсралтыг шалгалтын өмнөх шахалт мэт бүү судал — тэгвэл дэмий л болно. Харин өнгөт маркераа хойш тавиад, энэ хавсралтыг зүгээр л “судал” биш, <strong>уншиж, ойлго</strong>!</p>
+<section id="математик-өгүүлбэрүүд" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="математик-өгүүлбэрүүд"><span class="header-section-number">12.1</span> Математик өгүүлбэрүүд</h2>
+<p>Аливаа математик үндэслэл нь <strong>математик өгүүлбэрүүдийн</strong> дарааллаар явагддаг. Эдгээр нь янз бүрийн математик объект (тоо, вектор, функц гэх мэт), тэдгээрийн хоорондын үйлдэл (нэмэх, үржих, уламжлах гэх мэт) ба харьцаа (тэнцэх, тэнцэхгүй байх гэх мэт)-ын тухай нарийн өгүүлбэрүүд юм. Эдгээр объект нь тогтмол эсвэл хувьсагч байж болно; үүний тухай дараа ярина. Өгүүлбэр бүр үнэн эсвэл худал байна.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ A.1.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(2 + 2 = 4\)</span> нь үнэн өгүүлбэр; <span class="math inline">\(2 + 2 = 5\)</span> нь худал өгүүлбэр.</p>
+</div>
+</div>
+<p>Математик тэмдэгтүүдийн дурын хослол бүр өгүүлбэр болдоггүй. Жишээлбэл, <span class="math display">\[= 2 + + 4 = - = 2\]</span> нь өгүүлбэр биш; үүнийг заримдаа <strong>буруу бүтэцтэй</strong> эсвэл <strong>буруу тодорхойлогдсон</strong> гэдэг. Өмнөх жишээн дэх өгүүлбэрүүд нь <strong>зөв бүтэцтэй</strong> эсвэл <strong>зөв тодорхойлогдсон</strong>. Иймд зөв бүтэцтэй өгүүлбэр үнэн эсвэл худал байж болно; буруу бүтэцтэй өгүүлбэрийг үнэн ч, худал ч биш гэж үзнэ (үнэндээ тэдгээрийг ихэвчлэн өгүүлбэр гэж огт үздэггүй). Буруу бүтэцтэй өгүүлбэрийн илүү нарийн жишээ нь <span class="math display">\[0/0 = 1;\]</span> тэгээр хуваах нь тодорхойлогдоогүй тул дээрх өгүүлбэр буруу бүтэцтэй. Логик үндэслэлд буруу бүтэцтэй өгүүлбэр байх ёсгүй; иймд жишээлбэл, үндэслэлд <span class="math inline">\(x/y = z\)</span> гэсэн өгүүлбэр орвол эхлээд <span class="math inline">\(y \neq 0\)</span> гэдгийг баталгаажуулах хэрэгтэй. “<span class="math inline">\(0 = 1\)</span>” гэх мэт худал өгүүлбэрийг батлах гэсэн олон оролдлого нь энэ “өгүүлбэр зөв бүтэцтэй байх ёстой” шалгуурыг үл тоомсорлосноос болдог.</p>
+<p>Та бүгдийн олонх нь математикийн ажилдаа буруу бүтэцтэй эсвэл буруу өгүүлбэр бичиж, харин өөр зөв бүтэцтэй, нарийн өгүүлбэр хэлэхийг хүсч байсан байх. Тодорхой хэмжээнд энэ нь зөвшөөрөгдөхүйц — өгүүлбэрт үг буруу бичих, эсвэл зөв үгийн оронд бага зэрэг буруу, дүрмийн алдаатай үг хэрэглэхтэй төстэй (“She ran good” гэхийн оронд “She ran well” гэх мэт). Олон тохиолдолд уншигч (эсвэл шалгагч) энэ алдааг анзаарч засаж чадна. Гэхдээ энэ нь мэргэжлийн бус харагдаж, та юу яриад байгаагаа мэдэхгүй байж магадгүй гэсэн сэтгэгдэл төрүүлдэг. Хэрэв та үнэхээр юу яриад байгаагаа мэдэхгүй, математик эсвэл логикийн дүрмийг сохроор хэрэглэж байгаа бол буруу бүтэцтэй өгүүлбэр бичих нь таныг улам их утгагүй зүйл бичихэд хүргэж болзошгүй — ихэвчлэн шалгалтад оноо авдаггүй төрлийн зүйл. Иймд ялангуяа шинэ сэдвийг дөнгөж сурч байх үед өгүүлбэрээ зөв бүтэцтэй, нарийн байлгахыг анхаарах нь чухал. Илүү ур чадвартай, итгэлтэй болсны дараа мэдээж дахин чөлөөтэй ярьж болно, учир нь та юу хийж байгаагаа мэдэх ба утгагүй зүйл рүү гажих эрсдэл багасна.</p>
+<p>Математик логикийн үндсэн аксиомуудын нэг нь: зөв бүтэцтэй өгүүлбэр бүр үнэн эсвэл худал, гэхдээ хоёулаа зэрэг биш. (Хэдийгээр чөлөөт хувьсагч байвал өгүүлбэрийн үнэн эсэх нь тэдгээр хувьсагчийн утгаас хамаарч болно. Үүний тухай дараа.) Цаашилбал, өгүүлбэрийн үнэн эсвэл худал байдал нь өгүүлбэрт өөрөө хамаарах бөгөөд түүнийг үзэж буй хүний санаа бодлоос хамаарахгүй (мэдээж бүх тодорхойлолт, тэмдэглэгээг хүлээн зөвшөөрсөн тохиолдолд). Иймд өгүүлбэрийг үнэн гэдгийг батлахад худал биш гэдгийг харуулахад хангалттай, харин худал гэдгийг батлахад үнэн биш гэдгийг харуулахад хангалттай; энэ нь дараа хэлэлцэх <strong>зөрчлөөр батлах</strong> хүчирхэг аргын үндэс юм. Энэ аксиом нь үнэн эсвэл худал гэдгийг (зарчмын хувьд) объектив, нийцтэй байдлаар тодорхойлж болох нарийн ойлголтуудтай ажиллаж байгаа л бол хүчинтэй. Харин маш математик бус нөхцөлд ажиллаж байгаа бол энэ аксиом илүү эргэлзээтэй болдог тул математик логикийг математик бус нөхцөлд хэрэглэх нь алдаа байж болно. (Жишээлбэл, “энэ чулуу 52 фунт жинтэй” гэсэн өгүүлбэр нэлээд нарийн, объектив тул математик үндэслэлээр ажиллах нь харьцангуй аюулгүй; харин “энэ чулуу хүнд” эсвэл “энэ хөгжмийн бүтээл үзэсгэлэнтэй”, “Бурхан оршин байдаг” зэрэг бүрхэг өгүүлбэрүүд хамаагүй асуудалтай. Иймд математик логик нь маш хэрэгтэй, хүчирхэг хэрэгсэл боловч хэрэглээний тодорхой хязгаартай.) Ийм тохиолдолд ч логикийг (эсвэл логиктой төстэй зарчмуудыг) хэрэглэхийг оролдож болно (жишээлбэл, бодит амьдралын үзэгдлийн <strong>математик загвар</strong> байгуулах замаар), гэхдээ энэ нь одоо математик биш, шинжлэх ухаан эсвэл философи болно; бид үүнийг цаашид хэлэлцэхгүй.</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл A.1.2.</strong> Өгүүлбэр нь тодорхой үнэн эсвэл тодорхой худал биш логикийн бусад загварууд байдаг, жишээлбэл модаль логик, интуиционист логик, бүрхэг логик; гэхдээ эдгээр нь энэ номын хүрээнээс хамаагүй давсан сэдэв.</p>
+</blockquote>
+<p>Үнэн байх нь <strong>хэрэгтэй</strong> эсвэл <strong>үр ашигтай</strong> байхаас ялгаатай. Жишээлбэл, <span class="math display">\[2 = 2\]</span> нь үнэн боловч нэг их хэрэгтэй байх магадлал бага. Харин <span class="math display">\[4 \le 4\]</span> нь мөн үнэн боловч тийм ч үр ашигтай биш (<span class="math inline">\(4 = 4\)</span> гэсэн өгүүлбэр илүү нарийн). Мөн өгүүлбэр худал боловч хэрэгтэй байж болно, жишээлбэл <span class="math display">\[\pi = 22/7\]</span> нь худал боловч эхний ойролцоолол болгон ашиглахад тохиромжтой. Математик үндэслэлд бид хэрэгтэй эсэх, үр ашигтай эсэхээс илүү зөвхөн үнэн эсэхийг л авч үздэг; шалтгаан нь үнэн нь объектив (хүн бүр санал нийлж чадна) бөгөөд нарийн дүрмээр үнэн өгүүлбэрүүдийг гаргаж чаддаг, харин хэрэгтэй, үр ашигтай байх нь тодорхой хэмжээнд санал бодлын асуудал бөгөөд нарийн дүрмийг дагадаггүй. Мөн үндэслэлийн зарим алхам нь тийм ч хэрэгтэй эсвэл үр ашигтай биш мэт санагдаж болох ч эцсийн дүгнэлт нь нэлээд чухал (ө.х. илт үнэн биш) ба хэрэгтэй байх боломжтой (үнэндээ маш түгээмэл).</p>
+<p>Өгүүлбэр нь <strong>илэрхийлэл</strong>-ээс ялгаатай. Өгүүлбэр үнэн эсвэл худал байдаг; илэрхийлэл нь ямар нэг математик объект (тоо, матриц, функц, олонлог гэх мэт) утга болгон гаргадаг математик тэмдэгтүүдийн дараалал юм. Жишээлбэл, <span class="math display">\[2 + 3 * 5\]</span> нь илэрхийлэл, өгүүлбэр биш; энэ нь утга болгон тоо гаргадаг. Харин <span class="math display">\[2 + 3 * 5 = 17\]</span> нь өгүүлбэр, илэрхийлэл биш. Иймд <span class="math inline">\(2 + 3 * 5\)</span> үнэн эсвэл худал гэж асуух нь утгагүй. Өгүүлбэрийн нэгэн адил илэрхийлэл зөв эсвэл буруу тодорхойлогдсон байж болно; жишээлбэл <span class="math inline">\(2 + 3/0\)</span> нь буруу тодорхойлогдсон. Илүү нарийн жишээ нь вектор ба матрицыг нэмэх, эсвэл функцийг тодорхойлогдох мужаас гадуур үнэлэх (жишээлбэл, <span class="math inline">\(\sin^{-1}(2)\)</span>) зэрэг юм.</p>
+<p>Илэрхийлэлээс <span class="math inline">\(=\)</span>, <span class="math inline">\(&lt;\)</span>, <span class="math inline">\(\ge\)</span>, <span class="math inline">\(\in\)</span>, <span class="math inline">\(\subset\)</span> зэрэг <strong>харьцаа</strong> эсвэл “анхны тоо”, “тасралтгүй”, “урвуулагдах” зэрэг <strong>шинж чанар</strong> ашиглан өгүүлбэр байгуулж болно. Жишээлбэл, “<span class="math inline">\(30 + 5\)</span> нь анхны тоо” болон “<span class="math inline">\(30 + 5 \le 42 - 7\)</span>” нь өгүүлбэр. Математик өгүүлбэрт англи үг орж болно гэдгийг анхаар.</p>
+<p>Анхдагч өгүүлбэрүүдээс <strong>логик холбоос</strong> болох ба, эсвэл, үгүй, хэрэв-тэгвэл, зөвхөн тэр үед-ашиглан <strong>нийлмэл өгүүлбэр</strong> байгуулж болно. Бид доор хэдэн жишээг ойлгомжтой байдлын буурах дарааллаар өгүүлэв.</p>
+<p><strong>Коньюнкци.</strong> <span class="math inline">\(X\)</span> нь өгүүлбэр, <span class="math inline">\(Y\)</span> нь өгүүлбэр байг. “<span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span>” гэсэн өгүүлбэр нь <span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> хоёулаа үнэн үед үнэн, бусад тохиолдолд худал. Жишээлбэл, “<span class="math inline">\(2 + 2 = 4\)</span> ба <span class="math inline">\(3 + 3 = 6\)</span>” нь үнэн, харин “<span class="math inline">\(2 + 2 = 4\)</span> ба <span class="math inline">\(3 + 3 = 5\)</span>” нь үнэн биш. Өөр жишээ: “<span class="math inline">\(2 + 2 = 4\)</span> ба <span class="math inline">\(2 + 2 = 4\)</span>” нь үнэн, бага зэрэг илүүц боловч үнэн; логик үр ашиг биш үнэнийг л авч үздэг.</p>
+<p>Англи хэлний уян хатан байдлаас болж “<span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span>” өгүүлбэрийг олон аргаар, жишээлбэл “<span class="math inline">\(X\)</span> мөн <span class="math inline">\(Y\)</span>”, эсвэл “<span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> хоёулаа үнэн” гэж дахин бичиж болно. Сонирхолтой нь “<span class="math inline">\(X\)</span>, гэхдээ <span class="math inline">\(Y\)</span>” нь логикийн хувьд “<span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span>”-тай ижил өгүүлбэр боловч утга агуулгын хувьд ялгаатай (хоёулаа <span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> хоёулаа үнэн гэж баталдаг, гэхдээ эхний хувилбар нь <span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> хоорондоо зөрчилдөж байгаа мэт, хоёр дахь нь бие биенээ дэмжиж байгаа мэт санагдуулдаг). Дахин хэлэхэд, логик үнэний тухай, утга агуулга, сэтгэгдлийн тухай биш.</p>
+<p><strong>Дизьюнкци.</strong> <span class="math inline">\(X\)</span> нь өгүүлбэр, <span class="math inline">\(Y\)</span> нь өгүүлбэр байг. “<span class="math inline">\(X\)</span> эсвэл <span class="math inline">\(Y\)</span>” гэсэн өгүүлбэр нь <span class="math inline">\(X\)</span> эсвэл <span class="math inline">\(Y\)</span>-ийн аль нэг нь үнэн, эсвэл хоёулаа үнэн үед үнэн. Жишээлбэл, “<span class="math inline">\(2 + 2 = 4\)</span> эсвэл <span class="math inline">\(3 + 3 = 5\)</span>” нь үнэн, харин “<span class="math inline">\(2 + 2 = 5\)</span> эсвэл <span class="math inline">\(3 + 3 = 5\)</span>” нь үнэн биш. Мөн “<span class="math inline">\(2 + 2 = 4\)</span> эсвэл <span class="math inline">\(3 + 3 = 6\)</span>” нь үнэн (бага зэрэг үр ашиггүй боловч; “<span class="math inline">\(2 + 2 = 4\)</span> ба <span class="math inline">\(3 + 3 = 6\)</span>” гэж хэлэх нь илүү хүчтэй өгүүлбэр байх болно). Иймд математик логикт “эсвэл” гэдэг үг анхдагчаар <strong>багтаасан эсвэл</strong> (inclusive or) гэсэн утгатай. Бид ингэж байгаагийн шалтгаан нь багтаасан эсвэл-ийн хувьд “<span class="math inline">\(X\)</span> эсвэл <span class="math inline">\(Y\)</span>”-г батлахад <span class="math inline">\(X\)</span> эсвэл <span class="math inline">\(Y\)</span>-ийн аль нэг нь үнэн гэдгийг батлахад хангалттай; нөгөө нь худал гэдгийг харуулах шаардлагагүй. Иймд жишээлбэл, “<span class="math inline">\(2 + 2 = 4\)</span> эсвэл <span class="math inline">\(2353 + 5931 = 7284\)</span>” нь хоёр дахь тэгшитгэлийг харахгүйгээр үнэн гэдгийг мэднэ. Өмнөх хэлэлцүүлэлтийн адил “<span class="math inline">\(2 + 2 = 4\)</span> эсвэл <span class="math inline">\(2 + 2 = 4\)</span>” нь үнэн, маш үр ашиггүй боловч.</p>
+<p>Хэрэв хэн нэгэн үнэхээр онцгой эсвэл (exclusive or) ашиглахыг хүсвэл “<span class="math inline">\(X\)</span> эсвэл <span class="math inline">\(Y\)</span>-ийн аль нэг нь үнэн, гэхдээ хоёулаа биш” эсвэл “<span class="math inline">\(X\)</span> эсвэл <span class="math inline">\(Y\)</span>-ийн яг нэг нь үнэн” гэх мэт өгүүлбэр ашиглана. Онцгой эсвэл математикт гардаг боловч багтаасан эсвэл шиг олон биш.</p>
+<p><strong>Үгүйсгэл.</strong> “<span class="math inline">\(X\)</span> үнэн биш” эсвэл “<span class="math inline">\(X\)</span> худал” эсвэл “<span class="math inline">\(X\)</span> гэдэг нь тийм биш” гэсэн өгүүлбэрийг <span class="math inline">\(X\)</span>-ийн <strong>үгүйсгэл</strong> гэж нэрлэдэг бөгөөд <span class="math inline">\(X\)</span> худал үед л үнэн, <span class="math inline">\(X\)</span> үнэн үед л худал байна. Жишээлбэл, “<span class="math inline">\(2 + 2 = 5\)</span> гэдэг нь тийм биш” нь үнэн өгүүлбэр. Мэдээж үүнийг “<span class="math inline">\(2 + 2 \ne 5\)</span>” гэж товчилж болно.</p>
+<p>Үгүйсгэл нь “ба”-г “эсвэл” болгон хувиргадаг. Жишээлбэл, “Жейн Доу хар үстэй ба Жейн Доу хөх нүдтэй” гэсэн өгүүлбэрийн үгүйсгэл нь “Жейн Доу хар үстэй биш эсвэл хөх нүдтэй биш” бөгөөд “Жейн Доу хар үстэй биш ба хөх нүдтэй биш” биш (яагаад гэдгийг харж байна уу?). Үүнтэй адилаар, <span class="math inline">\(x\)</span> бүхэл тоо бол “<span class="math inline">\(x\)</span> тэгш ба сөрөг биш” гэсэн өгүүлбэрийн үгүйсгэл нь “<span class="math inline">\(x\)</span> сондгой эсвэл сөрөг” бөгөөд “<span class="math inline">\(x\)</span> сондгой ба сөрөг” биш. (Энд “эсвэл” нь онцгой эсвэл биш, багтаасан эсвэл байх нь ямар чухал болохыг анхаар.) “<span class="math inline">\(x \ge 2\)</span> ба <span class="math inline">\(x \le 6\)</span>” (ө.х. <span class="math inline">\(2 \le x \le 6\)</span>)-ийн үгүйсгэл нь “<span class="math inline">\(x &lt; 2\)</span> эсвэл <span class="math inline">\(x &gt; 6\)</span>” бөгөөд “<span class="math inline">\(x &lt; 2\)</span> ба <span class="math inline">\(x &gt; 6\)</span>” биш.</p>
+<p>Үүнтэй адилаар үгүйсгэл “эсвэл”-г “ба” болгон хувиргадаг. “Жон Доу бор үстэй эсвэл хар үстэй” гэсэн өгүүлбэрийн үгүйсгэл нь “Жон Доу бор үстэй биш ба хар үстэй биш”, эсвэл “Жон Доу бор ч, хар ч үстэй биш”. <span class="math inline">\(x\)</span> бодит тоо бол “<span class="math inline">\(x \ge 1\)</span> эсвэл <span class="math inline">\(x \le -1\)</span>”-ийн үгүйсгэл нь “<span class="math inline">\(x &lt; 1\)</span> ба <span class="math inline">\(x &gt; -1\)</span>” (ө.х. <span class="math inline">\(-1 &lt; x &lt; 1\)</span>).</p>
+<p>Өгүүлбэрийн үгүйсгэл нь үнэн байх боломжгүй өгүүлбэр гаргаж болно. Жишээлбэл, <span class="math inline">\(x\)</span> бүхэл тоо бол “<span class="math inline">\(x\)</span> тэгш эсвэл сондгой” гэсэн өгүүлбэрийн үгүйсгэл нь “<span class="math inline">\(x\)</span> тэгш ч биш, сондгой ч биш” бөгөөд энэ нь үнэн байх боломжгүй. Гэхдээ өгүүлбэр худал байсан ч энэ нь өгүүлбэр хэвээр байна гэдгийг санаарай; мөн заримдаа худал өгүүлбэр агуулсан үндэслэлээр үнэн өгүүлбэрт хүрч болно. (Жишээлбэл, зөрчлөөр батлах нь ийм төрлийн арга. Өөр нэг жишээ нь тохиолдлуудад хувааж батлах; гурван харилцан онцгой тохиолдолд хуваавал аль ч үед хоёр тохиолдол худал, нэг нь л үнэн байна; гэхдээ энэ нь бүх баталгаа буруу эсвэл дүгнэлт худал гэсэн үг биш.)</p>
+<p>Үгүйсгэлтэй ажиллах нь заримдаа ойлгомжгүй байдаг, ялангуяа олон үгүйсгэл байвал; “эсвэл <span class="math inline">\(x\)</span> сондгой биш, эсвэл <span class="math inline">\(x\)</span> 3-аас их буюу тэнцүү биш, гэхдээ хоёулаа биш” гэх мэт өгүүлбэрийг ашиглах нь тийм ч таатай биш. Азаар хүн ихэвчлэн нэг эсвэл хоёр үгүйсгэлээс илүүгүйгээр ажилладаг, учир нь үгүйсгэлүүд ихэвчлэн бие биенээ цуцалдаг. Жишээлбэл, “<span class="math inline">\(X\)</span> үнэн биш” гэсэн өгүүлбэрийн үгүйсгэл нь зүгээр л “<span class="math inline">\(X\)</span> үнэн”, эсвэл бүр товчхон “<span class="math inline">\(X\)</span>”. Мэдээж илүү төвөгтэй илэрхийллийг үгүйсгэхдээ “ба” ба “эсвэл”-ийн солилцоо зэргээс болгоомжтой байх хэрэгтэй.</p>
+<p><strong>Зөвхөн тэр үед (iff).</strong> <span class="math inline">\(X\)</span> нь өгүүлбэр, <span class="math inline">\(Y\)</span> нь өгүүлбэр байг. “<span class="math inline">\(X\)</span> нь зөвхөн <span class="math inline">\(Y\)</span> үнэн үед л үнэн” гэдэг нь <span class="math inline">\(X\)</span> үнэн бүрд <span class="math inline">\(Y\)</span> бас үнэн байх ба <span class="math inline">\(Y\)</span> үнэн бүрд <span class="math inline">\(X\)</span> бас үнэн байх (ө.х. <span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> “адилхан үнэн”) гэсэн үг. Үүнийг “<span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> нь логикийн хувьд эквивалент өгүүлбэрүүд”, эсвэл “<span class="math inline">\(X\)</span> нь зөвхөн <span class="math inline">\(Y\)</span> үнэн үед л үнэн”, эсвэл “<span class="math inline">\(X \leftrightarrow Y\)</span>” гэж хэлж болно. Жишээлбэл, <span class="math inline">\(x\)</span> бодит тоо бол “<span class="math inline">\(x = 3\)</span> нь зөвхөн <span class="math inline">\(2x = 6\)</span> үнэн үед л үнэн” гэсэн өгүүлбэр үнэн: энэ нь <span class="math inline">\(x = 3\)</span> үнэн бүрд <span class="math inline">\(2x = 6\)</span> үнэн, мөн <span class="math inline">\(2x = 6\)</span> үнэн бүрд <span class="math inline">\(x = 3\)</span> үнэн гэсэн үг. Харин “<span class="math inline">\(x = 3\)</span> нь зөвхөн <span class="math inline">\(x^2 = 9\)</span> үнэн үед л үнэн” гэсэн өгүүлбэр худал; <span class="math inline">\(x = 3\)</span> үнэн бүрд <span class="math inline">\(x^2 = 9\)</span> үнэн боловч <span class="math inline">\(x^2 = 9\)</span> үнэн бүрд <span class="math inline">\(x = 3\)</span> үнэн байх албагүй (<span class="math inline">\(x = -3\)</span> үед юу болохыг бод).</p>
+<p>Адилхан үнэн өгүүлбэрүүд нь адилхан худал байна: хэрэв <span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> логикийн хувьд эквивалент ба <span class="math inline">\(X\)</span> худал бол <span class="math inline">\(Y\)</span> ч мөн худал байх ёстой (<span class="math inline">\(Y\)</span> үнэн байсан бол <span class="math inline">\(X\)</span> ч үнэн байх байсан). Эсрэгээрээ, адилхан худал байх дурын хоёр өгүүлбэр логикийн хувьд эквивалент байна. Жишээлбэл, <span class="math inline">\(2 + 2 = 5\)</span> нь зөвхөн <span class="math inline">\(4 + 4 = 10\)</span> үнэн үед л үнэн.</p>
+<p>Заримдаа хоёроос олон өгүүлбэр логикийн хувьд эквивалент гэдгийг харуулах сонирхолтой байдаг; жишээлбэл, <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(Z\)</span> гэсэн гурван өгүүлбэр бүгд логикийн хувьд эквивалент гэж батлахыг хүсч болно. Энэ нь аль нэг өгүүлбэр үнэн бол бүгд үнэн, аль нэг нь худал бол бүгд худал гэсэн үг. Энэ нь маш олон логик импликаци батлах шаардлагатай мэт санагдаж болох ч практикт <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(Z\)</span>-ийн хооронд хангалттай олон логик импликаци харуулбал бусад бүгдийг дүгнэж, бүгд логикийн хувьд эквивалент гэж дүгнэж болно. Жишээлбэл, Дасгал A.1.5, A.1.6-г үзнэ үү.</p>
+<section id="дасгалууд" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал A.1.1.</strong> “<span class="math inline">\(X\)</span> үнэн эсвэл <span class="math inline">\(Y\)</span> үнэн, гэхдээ хоёулаа биш” гэсэн өгүүлбэрийн үгүйсгэл юу вэ?</li>
+<li><strong>Дасгал A.1.2.</strong> “<span class="math inline">\(X\)</span> нь зөвхөн <span class="math inline">\(Y\)</span> үнэн үед л үнэн” гэсэн өгүүлбэрийн үгүйсгэл юу вэ? (Энэ үгүйсгэлийг хэлэх олон арга байж болно.)</li>
+<li><strong>Дасгал A.1.3.</strong> <span class="math inline">\(X\)</span> үнэн бүрд <span class="math inline">\(Y\)</span> үнэн, <span class="math inline">\(X\)</span> худал бүрд <span class="math inline">\(Y\)</span> худал гэдгийг харуулсан гэж үзье. Энэ нь <span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> логикийн хувьд эквивалент гэдгийг баталж чадсан уу? Тайлбарла.</li>
+<li><strong>Дасгал A.1.4.</strong> <span class="math inline">\(X\)</span> үнэн бүрд <span class="math inline">\(Y\)</span> үнэн, <span class="math inline">\(Y\)</span> худал бүрд <span class="math inline">\(X\)</span> худал гэдгийг харуулсан гэж үзье. Энэ нь <span class="math inline">\(X\)</span> нь зөвхөн <span class="math inline">\(Y\)</span> үнэн үед л үнэн гэдгийг баталж чадсан уу? Тайлбарла.</li>
+<li><strong>Дасгал A.1.5.</strong> <span class="math inline">\(X\)</span> нь зөвхөн <span class="math inline">\(Y\)</span> үнэн үед л үнэн, <span class="math inline">\(Y\)</span> нь зөвхөн <span class="math inline">\(Z\)</span> үнэн үед л үнэн гэдгийг мэдэж байна гэж үзье. Энэ нь <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(Z\)</span> бүгд логикийн хувьд эквивалент гэдгийг харуулахад хангалттай юу? Тайлбарла.</li>
+<li><strong>Дасгал A.1.6.</strong> <span class="math inline">\(X\)</span> үнэн бүрд <span class="math inline">\(Y\)</span> үнэн, <span class="math inline">\(Y\)</span> үнэн бүрд <span class="math inline">\(Z\)</span> үнэн, <span class="math inline">\(Z\)</span> үнэн бүрд <span class="math inline">\(X\)</span> үнэн гэдгийг мэдэж байна гэж үзье. Энэ нь <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(Z\)</span> бүгд логикийн хувьд эквивалент гэдгийг харуулахад хангалттай юу? Тайлбарла.</li>
+</ul>
+</section>
+</section>
+<section id="импликаци" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="импликаци"><span class="header-section-number">12.2</span> Импликаци</h2>
+<p>Одоо бид түгээмэл хэрэглэгддэг логик холбоосуудын хамгийн ойлгомжгүй нь болох <strong>импликаци</strong> руу шилжье. <span class="math inline">\(X\)</span> нь өгүүлбэр, <span class="math inline">\(Y\)</span> нь өгүүлбэр байг. Тэгвэл “<span class="math inline">\(X\)</span> бол <span class="math inline">\(Y\)</span>” гэдэг нь <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> руу чиглэсэн импликаци юм; үүнийг “<span class="math inline">\(X\)</span> үнэн үед <span class="math inline">\(Y\)</span> үнэн”, эсвэл “<span class="math inline">\(X\)</span> нь <span class="math inline">\(Y\)</span>-ийг импликацилагна”, эсвэл “<span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span> үнэн үед үнэн”, эсвэл “<span class="math inline">\(X\)</span> нь зөвхөн <span class="math inline">\(Y\)</span> үнэн үед л үнэн” гэж бичдэг (сүүлийнхийг ойлгоход бага зэрэг бодох хэрэгтэй). “<span class="math inline">\(X\)</span> бол <span class="math inline">\(Y\)</span>” гэсэн өгүүлбэр юу гэсэн үг вэ гэдэг нь <span class="math inline">\(X\)</span> үнэн эсвэл худал байхаас хамаарна. Хэрэв <span class="math inline">\(X\)</span> үнэн бол “<span class="math inline">\(X\)</span> бол <span class="math inline">\(Y\)</span>” нь <span class="math inline">\(Y\)</span> үнэн үед үнэн, <span class="math inline">\(Y\)</span> худал үед худал. Харин <span class="math inline">\(X\)</span> худал бол “<span class="math inline">\(X\)</span> бол <span class="math inline">\(Y\)</span>” нь <span class="math inline">\(Y\)</span> үнэн эсвэл худал байхаас үл хамааран <strong>үргэлж үнэн</strong>! Өөрөөр хэлбэл, <span class="math inline">\(X\)</span> үнэн үед “<span class="math inline">\(X\)</span> бол <span class="math inline">\(Y\)</span>” нь <span class="math inline">\(Y\)</span> үнэн гэдгийг илэрхийлнэ. Харин <span class="math inline">\(X\)</span> худал үед “<span class="math inline">\(X\)</span> бол <span class="math inline">\(Y\)</span>” нь <span class="math inline">\(Y\)</span> үнэн эсэх талаар ямар ч мэдээлэл өгөхгүй; өгүүлбэр нь үнэн боловч <strong>хоосон</strong> (vacuous), ө.х. таамаглал худал гэдгээс өөр шинэ мэдээлэл агуулахгүй.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ A.2.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(x\)</span> бүхэл тоо бол “<span class="math inline">\(x = 2\)</span> бол <span class="math inline">\(x^2 = 4\)</span>” гэсэн өгүүлбэр нь <span class="math inline">\(x\)</span> үнэхээр 2-той тэнцүү эсэхээс үл хамааран үнэн (хэдийгээр энэ өгүүлбэр <span class="math inline">\(x\)</span> нь 2-той тэнцүү үед л хэрэгтэй байх магадлалтай). Энэ өгүүлбэр <span class="math inline">\(x\)</span> нь 2-той тэнцүү гэж батлахгүй, <span class="math inline">\(x^2\)</span> нь 4-тэй тэнцүү гэж ч батлахгүй; харин <span class="math inline">\(x\)</span> нь 2-той тэнцүү бол <span class="math inline">\(x^2\)</span> нь 4-тэй тэнцүү гэдгийг л батална. Хэрэв <span class="math inline">\(x\)</span> нь 2-той тэнцүү биш бол өгүүлбэр үнэн хэвээр байх боловч <span class="math inline">\(x\)</span> эсвэл <span class="math inline">\(x^2\)</span>-ийн талаар ямар ч дүгнэлт өгөхгүй.</p>
+</div>
+</div>
+<p>Дээрх импликацийн зарим тусгай тохиолдлууд: “<span class="math inline">\(2 = 2\)</span> бол <span class="math inline">\(2^2 = 4\)</span>” нь үнэн (үнэнээс үнэн гарна). “<span class="math inline">\(3 = 2\)</span> бол <span class="math inline">\(3^2 = 4\)</span>” нь үнэн (худалаас худал гарна). “<span class="math inline">\(-2 = 2\)</span> бол <span class="math inline">\((-2)^2 = 4\)</span>” нь үнэн (худалаас үнэн гарна). Сүүлийн хоёр импликацийг <strong>хоосон</strong> гэж үздэг — таамаглал нь худал тул ямар ч шинэ мэдээлэл өгөхгүй. (Гэхдээ хоосон импликацийг баталгаанд үр дүнтэй ашиглаж болно — хоосон үнэн өгүүлбэр ч үнэн хэвээр байна. Үүний нэг жишээг удахгүй харна.)</p>
+<p>Бидний харж байгаагаар таамаглал худал байх нь импликацийн үнэнийг устгахгүй, харин ч эсрэгээр! (Таамаглал худал үед импликаци автоматаар үнэн.) Импликацийг няцаах цорын ганц арга нь таамаглал үнэн, дүгнэлт худал байхыг харуулах юм. Иймд “<span class="math inline">\(2 + 2 = 4\)</span> бол <span class="math inline">\(4 + 4 = 2\)</span>” нь худал импликаци. (Үнэнээс худал гарахгүй.)</p>
+<p>“<span class="math inline">\(X\)</span> бол <span class="math inline">\(Y\)</span>” гэсэн өгүүлбэрийг “<span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span>-ээс дор хаяж адилхан үнэн” гэж ч үзэж болно — хэрэв <span class="math inline">\(X\)</span> үнэн бол <span class="math inline">\(Y\)</span> ч мөн үнэн байх ёстой; харин <span class="math inline">\(X\)</span> худал бол <span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span>-ийн адил худал байж болно, гэхдээ үнэн ч байж болно. Үүнийг “<span class="math inline">\(X\)</span> нь зөвхөн <span class="math inline">\(Y\)</span> үнэн үед л үнэн” гэсэн өгүүлбэртэй харьцуулах хэрэгтэй; тэр нь <span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> <strong>адилхан үнэн</strong> гэж баталдаг.</p>
+<p>Хоосон үнэн импликациудыг өдөр тутмын ярианд, заримдаа хоосон гэдгийг мэдэлгүйгээр ашигладаг. Нэлээд хөнгөн жишээ нь “Хэрэв гахай далавчтай байсан бол нисэх байсан” гэх мэт. (“Там хөлдөх” гэдэг нь худал таамаглалын бас нэг алдартай сонголт.) Илүү ноцтой жишээ нь “Хэрэв Жон 5 цагт ажлаас гарсан бол одоо энд байх байсан”. Энэ төрлийн өгүүлбэрийг ихэвчлэн дүгнэлт ба таамаглал хоёулаа худал байх нөхцөлд ашигладаг; гэхдээ импликаци үнэн хэвээр байна. Энэ өгүүлбэрийг дашрамд хэлэхэд зөрчлөөр батлах аргыг тайлбарлахад ашиглаж болно: хэрэв та “Хэрэв Жон 5 цагт ажлаас гарсан бол одоо энд байх байсан” гэдэгт итгэдэг ба “Жон одоо энд байхгүй” гэдгийг ч мэддэг бол “Жон 5 цагт ажлаас гараагүй” гэж дүгнэж болно, учир нь 5 цагт ажлаас гарсан байх нь зөрчилд хүргэх байсан.</p>
+<p>Дүгнэвэл, импликаци заримдаа хоосон байдаг боловч энэ нь логикт асуудал биш, учир нь ийм импликаци үнэн хэвээр байх ба хоосон импликацийг логик үндэслэлд ашиглаж болно. Ялангуяа “<span class="math inline">\(X\)</span> бол <span class="math inline">\(Y\)</span>” гэх мэт өгүүлбэрийг <span class="math inline">\(X\)</span> таамаглал үнэхээр үнэн эсэх (ө.х. импликаци хоосон эсэх) талаар санаа зовохгүйгээр ашиглаж болно.</p>
+<p>Импликаци нь таамаглал ба дүгнэлтийн хооронд учир шалтгааны холбоо байхгүй үед ч үнэн байж болно. “Хэрэв <span class="math inline">\(1 + 1 = 2\)</span> бол Вашингтон хотын Колумби тойрог нь Америкийн Нэгдсэн Улсын нийслэл” гэсэн өгүүлбэр үнэн (үнэнээс үнэн), гэхдээ бага зэрэг хачин; “Хэрэв <span class="math inline">\(2 + 2 = 3\)</span> бол Нью-Йорк нь Америкийн Нэгдсэн Улсын нийслэл” гэсэн өгүүлбэр ч мөн үнэн (худалаас худал). Мэдээж ийм өгүүлбэр тогтворгүй байж болно (Америкийн нийслэл нэг өдөр өөрчлөгдөж болно, харин <span class="math inline">\(1 + 1\)</span> үргэлж 2-той тэнцүү байна), гэхдээ ядаж одоогоор үнэн. Логик үндэслэлд учир шалтгааны импликаци ашиглаж болох ч энэ нь шаардлагагүй төөрөгдөл үүсгэж болзошгүй тул зөвлөдөггүй. (Иймд худал өгүүлбэрээс дурын өгүүлбэрийг, үнэн эсвэл худал байхаас үл хамааран гаргаж болох ч үүнийг дур мэдэн хийх нь уншигчид тус болохгүй байх магадлалтай.)</p>
+<p>“<span class="math inline">\(X\)</span> бол <span class="math inline">\(Y\)</span>” импликацийг батлахын тулд ихэвчлэн <span class="math inline">\(X\)</span> үнэн гэж үзээд, үүнийг (болон бусад мэдэгдэж буй баримт, таамаглалуудыг) ашиглан <span class="math inline">\(Y\)</span>-г гаргана. <span class="math inline">\(X\)</span> дараа нь худал болох нь тогтоогдсон ч энэ арга хүчинтэй хэвээр байна; импликаци нь <span class="math inline">\(X\)</span>-ийн үнэний талаар юу ч баталгаажуулахгүй, зөвхөн <span class="math inline">\(X\)</span> үнэн байх нөхцөлд <span class="math inline">\(Y\)</span>-ийн үнэнийг баталгаажуулна. Жишээлбэл, дараах нь үнэн өгүүлбэрийн хүчинтэй баталгаа бөгөөд өгүүлбэрийн таамаглал ба дүгнэлт хоёулаа худал байна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр A.2.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(2 + 2 = 5\)</span> бол <span class="math inline">\(4 = 10 - 4\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(2 + 2 = 5\)</span> гэж үзье. Хоёр талыг 2-оор үржүүлбэл <span class="math inline">\(4 + 4 = 10\)</span> болно. Хоёр талаас 4-ийг хасвал <span class="math inline">\(4 = 10 - 4\)</span> болно; энэ нь хүссэн үр дүн юм. <span class="math inline">\(\square\)</span></p>
+<p>Нөгөө талаас, түгээмэл алдаа нь импликацийг батлахдаа эхлээд <strong>дүгнэлтийг</strong> үнэн гэж үзээд, дараа нь таамаглалд хүрэх явдал юм. Жишээлбэл, дараах өгүүлбэр зөв боловч баталгаа нь биш:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр A.2.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(2x + 3 = 7\)</span> гэж үзье. <span class="math inline">\(x = 2\)</span> гэдгийг харуул.</p>
+</div>
+</div>
+<p><strong>Баталгаа (буруу).</strong> <span class="math inline">\(x = 2\)</span>; тиймээс <span class="math inline">\(2x = 4\)</span>; тиймээс <span class="math inline">\(2x + 3 = 7\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Баталгаа хийхдээ таамаглал ба дүгнэлтийг ялгаж чаддаг байх нь чухал; энэ ялгаа тодорхой бус бол төөрөгдөлд орох аюултай.</p>
+<p>Хоосон байж болох импликаци ашигладаг нэг богино баталгаа энд байна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем A.2.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n\)</span> нь бүхэл тоо гэж үзье. Тэгвэл <span class="math inline">\(n(n + 1)\)</span> нь тэгш бүхэл тоо.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(n\)</span> нь бүхэл тоо тул <span class="math inline">\(n\)</span> нь тэгш эсвэл сондгой. Хэрэв <span class="math inline">\(n\)</span> тэгш бол <span class="math inline">\(n(n + 1)\)</span> ч мөн тэгш, учир нь тэгш тооны дурын үржвэр тэгш. Хэрэв <span class="math inline">\(n\)</span> сондгой бол <span class="math inline">\(n + 1\)</span> тэгш, энэ нь дахин <span class="math inline">\(n(n + 1)\)</span> тэгш гэдгийг илэрхийлнэ. Иймд аль ч тохиолдолд <span class="math inline">\(n(n + 1)\)</span> тэгш байна. <span class="math inline">\(\square\)</span></p>
+<p>Энэ баталгаа нь “хэрэв <span class="math inline">\(n\)</span> тэгш бол <span class="math inline">\(n(n + 1)\)</span> тэгш” ба “хэрэв <span class="math inline">\(n\)</span> сондгой бол <span class="math inline">\(n(n + 1)\)</span> тэгш” гэсэн хоёр импликацид тулгуурласныг анхаар. <span class="math inline">\(n\)</span> нь нэгэн зэрэг тэгш, сондгой байж чадахгүй тул эдгээр импликацийн ядаж нэг нь худал таамаглалтай, улмаар хоосон байна. Гэхдээ эдгээр импликаци хоёулаа үнэн бөгөөд теоремыг батлахад хоёулаа хэрэгтэй, учир нь бид <span class="math inline">\(n\)</span> тэгш эсвэл сондгой гэдгийг урьдчилан мэдэхгүй. Хэрэв мэдсэн ч шалгах нь төвөгтэй байж болно. Жишээлбэл, энэ теоремын тусгай тохиолдол болох</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө A.2.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n = (253 + 142) * 123 - (423 + 198)^{342} + 538 - 213\)</span> гэж үзье. Тэгвэл <span class="math inline">\(n(n + 1)\)</span> нь тэгш бүхэл тоо.</p>
+</div>
+</div>
+<p>Энэ тодорхой тохиолдолд <span class="math inline">\(n\)</span>-ийн тэгш эсвэл сондгойг яг тодорхой тооцож, дээрх теоремын хоёр импликацийн зөвхөн нэгийг нь ашиглаж, хоосныг нь орхиж болно. Энэ нь илүү үр ашигтай мэт санагдаж болох ч энэ нь хуурамч хэмнэлт, учир нь <span class="math inline">\(n\)</span>-ийн тэгш эсвэл сондгойг тодорхойлоход багагүй хүчин чармайлт шаардагдана — хоосон импликацийг оролцуулан хоёр импликацийг үлдээхээс илүү их хүчин чармайлт. Иймд заримдаа үндэслэлд хоосон, худал эсвэл “хэрэггүй” мэт өгүүлбэрүүдийг оруулах нь урт хугацаанд хүчин чармайлтыг хэмнэж чадна! (Мэдээж би таныг баталгаагаа дэмий цаг үрэх, хамааралгүй өгүүлбэрээр дүүргэ гэж хэлэхгүй; зөвхөн үндэслэл тань зөв дүгнэлт өгөх бүтэцтэй л бол зарим таамаглал зөв биш байж магадгүй гэж хэт санаа зовох хэрэггүй гэж хэлж байна.)</p>
+<p>“<span class="math inline">\(X\)</span> бол <span class="math inline">\(Y\)</span>” нь “<span class="math inline">\(Y\)</span> бол <span class="math inline">\(X\)</span>”-тэй ижил биш; жишээлбэл, “<span class="math inline">\(x = 2\)</span> бол <span class="math inline">\(x^2 = 4\)</span>” үнэн боловч “<span class="math inline">\(x^2 = 4\)</span> бол <span class="math inline">\(x = 2\)</span>” нь <span class="math inline">\(x = -2\)</span> үед худал байж болно. Эдгээр хоёр өгүүлбэрийг бие биенийхээ <strong>эсрэг</strong> (converse) гэдэг; иймд үнэн импликацийн эсрэг нь заавал үнэн импликаци байх албагүй. “<span class="math inline">\(X\)</span> нь зөвхөн <span class="math inline">\(Y\)</span> үнэн үед л үнэн” гэсэн өгүүлбэрийг “<span class="math inline">\(X\)</span> бол <span class="math inline">\(Y\)</span>; ба <span class="math inline">\(Y\)</span> бол <span class="math inline">\(X\)</span>” гэсэн өгүүлбэрийг илэрхийлэхэд ашигладаг. Жишээлбэл, <span class="math inline">\(x = 2\)</span> нь зөвхөн <span class="math inline">\(2x = 4\)</span> үнэн үед л үнэн гэж хэлж болно, учир нь <span class="math inline">\(x = 2\)</span> бол <span class="math inline">\(2x = 4\)</span>, харин <span class="math inline">\(2x = 4\)</span> бол <span class="math inline">\(x = 2\)</span>. “Зөвхөн тэр үед” гэсэн өгүүлбэрийг “<span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> адилхан үнэн” гэж үзэх нэг арга бол “<span class="math inline">\(X\)</span> нь <span class="math inline">\(Y\)</span>-тэй адилхан үнэн” гэж харах юм; нэг нь үнэн бол нөгөө нь ч үнэн, нэг нь худал бол нөгөө нь ч худал. Жишээлбэл, “<span class="math inline">\(3 = 2\)</span> бол <span class="math inline">\(6 = 4\)</span>” нь үнэн, учир нь таамаглал ба дүгнэлт хоёулаа худал. (Энэ үүднээс “<span class="math inline">\(X\)</span> бол <span class="math inline">\(Y\)</span>”-г <span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span>-ээс дор хаяж адилхан үнэн гэсэн өгүүлбэр гэж үзэж болно.)</p>
+<p>Үүнтэй адилаар, “<span class="math inline">\(X\)</span> үнэн бол <span class="math inline">\(Y\)</span> үнэн” нь “<span class="math inline">\(X\)</span> худал бол <span class="math inline">\(Y\)</span> худал”-той ижил <strong>биш</strong>. “<span class="math inline">\(x = 2\)</span> бол <span class="math inline">\(x^2 = 4\)</span>” гэж хэлэх нь “<span class="math inline">\(x \ne 2\)</span> бол <span class="math inline">\(x^2 \ne 4\)</span>” гэдгийг илэрхийлэхгүй; үнэндээ <span class="math inline">\(x = -2\)</span> эсрэг жишээ байна. Хэрэв-тэгвэл өгүүлбэр нь зөвхөн тэр үед-өгүүлбэртэй ижил биш. (Хэрэв “<span class="math inline">\(X\)</span> нь зөвхөн <span class="math inline">\(Y\)</span> үнэн үед л үнэн” гэдгийг мэддэг бол “<span class="math inline">\(X\)</span> худал нь зөвхөн <span class="math inline">\(Y\)</span> худал үед л үнэн” гэдгийг ч мэднэ.) “<span class="math inline">\(X\)</span> худал бол <span class="math inline">\(Y\)</span> худал” гэсэн өгүүлбэрийг заримдаа “<span class="math inline">\(X\)</span> үнэн бол <span class="math inline">\(Y\)</span> үнэн”-ийн <strong>урвуу</strong> (inverse) гэдэг; иймд үнэн импликацийн урвуу нь заавал үнэн импликаци байх албагүй.</p>
+<p>Хэрэв “<span class="math inline">\(X\)</span> үнэн бол <span class="math inline">\(Y\)</span> үнэн” гэдгийг мэддэг бол “<span class="math inline">\(Y\)</span> худал бол <span class="math inline">\(X\)</span> худал” гэдгийг ч мэднэ (учир нь <span class="math inline">\(Y\)</span> худал үед <span class="math inline">\(X\)</span> үнэн байж чадахгүй, тэгвэл <span class="math inline">\(Y\)</span> үнэн гарах байсан — зөрчил). Жишээлбэл, “<span class="math inline">\(x = 2\)</span> бол <span class="math inline">\(x^2 = 4\)</span>” гэдгийг мэддэг бол “<span class="math inline">\(x^2 \ne 4\)</span> бол <span class="math inline">\(x \ne 2\)</span>” гэдгийг ч мэднэ. “<span class="math inline">\(Y\)</span> худал бол <span class="math inline">\(X\)</span> худал” гэсэн өгүүлбэрийг “<span class="math inline">\(X\)</span> бол <span class="math inline">\(Y\)</span>”-ийн <strong>эсрэгээр</strong> (contrapositive) гэдэг бөгөөд хоёр өгүүлбэр адилхан үнэн.</p>
+<p>Ялангуяа, хэрэв <span class="math inline">\(X\)</span> нь худал гэдэг нь мэдэгдэж байгаа зүйлийг импликацилагч бол <span class="math inline">\(X\)</span> өөрөө заавал худал байна. Энэ нь <strong>зөрчлөөр батлах</strong> (reductio ad absurdum) аргын үндэс: ямар нэг зүйл заавал худал гэдгийг харуулахын тулд эхлээд түүнийг үнэн гэж үзээд, энэ нь мэдэгдэж байгаа худал зүйлийг (жишээлбэл, нэг өгүүлбэр нэгэн зэрэг үнэн ба худал байхыг) импликацилагч гэдгийг харуулна. Жишээлбэл:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр A.2.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(x\)</span> нь <span class="math inline">\(\sin(x) = 1\)</span> байх эерэг тоо гэж үзье. Тэгвэл <span class="math inline">\(x \ge \pi/2\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Зөрчилд хүргэхийн тулд <span class="math inline">\(x &lt; \pi/2\)</span> гэж үзье. <span class="math inline">\(x\)</span> эерэг тул <span class="math inline">\(0 &lt; x &lt; \pi/2\)</span>. <span class="math inline">\([0, \pi/2]\)</span> завсар дээр <span class="math inline">\(\sin(x)\)</span> өсөх ба <span class="math inline">\(\sin(0) = 0\)</span>, <span class="math inline">\(\sin(\pi/2) = 1\)</span> тул <span class="math inline">\(0 &lt; \sin(x) &lt; 1\)</span> болно. Гэхдээ энэ нь <span class="math inline">\(\sin(x) = 1\)</span> гэсэн таамаглалтай зөрчилдөж байна. Иймд <span class="math inline">\(x \ge \pi/2\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Зөрчлөөр батлахын нэг онцлог нь баталгааны зарим үед таамаглалыг (энэ тохиолдолд <span class="math inline">\(x &lt; \pi/2\)</span>) үнэн гэж үзээд, энэ нь дараа нь худал болох нь тогтоогддог. Гэхдээ энэ нь үндэслэл хүчинтэй хэвээр байх ба дүгнэлт үнэн байхад нөлөөлөхгүй; учир нь эцсийн дүгнэлт нь тэр таамаглал үнэн байхаас хамаарахгүй (үнэндээ түүнийг худал байхаас хамаарна!).</p>
+<p>Зөрчлөөр батлах нь “сөрөг” өгүүлбэрүүдийг, ө.х. <span class="math inline">\(X\)</span> худал, <span class="math inline">\(a\)</span> нь <span class="math inline">\(b\)</span>-тэй тэнцүү биш гэх мэтийг батлахад ялангуяа хэрэгтэй. Гэхдээ эерэг ба сөрөг өгүүлбэрийн хоорондох шугам нэлээд бүрхэг. (<span class="math inline">\(x \ge 2\)</span> нь эерэг эсвэл сөрөг өгүүлбэр үү? Түүний үгүйсгэл <span class="math inline">\(x &lt; 2\)</span> юу вэ?) Иймд энэ нь хатуу, хурдан дүрэм биш.</p>
+<p>Логикчид логик холбоосыг тэмдэглэхэд тусгай тэмдэгт ашигладаг; жишээлбэл “<span class="math inline">\(X\)</span> нь <span class="math inline">\(Y\)</span>-ийг импликацилагна”-г “<span class="math inline">\(X \implies Y\)</span>”, “<span class="math inline">\(X\)</span> үнэн биш”-ийг “<span class="math inline">\(\sim X\)</span>”, “<span class="math inline">\(!X\)</span>”, “<span class="math inline">\(\neg X\)</span>”, “<span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span>”-г “<span class="math inline">\(X \land Y\)</span>” эсвэл “<span class="math inline">\(X \&amp; Y\)</span>” гэх мэтээр бичиж болно. Гэхдээ ерөнхий математикт эдгээр тэмдэгтийг тийм ч их ашигладаггүй; англи үгс ихэвчлэн илүү уншигдахуйц бөгөөд зай их эзэлдэггүй. Мөн эдгээр тэмдэгт нь илэрхийлэл ба өгүүлбэрийн хоорондох шугамыг бүрхэг болгодог; “<span class="math inline">\(((x = 3) \land (y = 5)) \implies (x + y = 8)\)</span>”-ыг “Хэрэв <span class="math inline">\(x = 3\)</span> ба <span class="math inline">\(y = 5\)</span> бол <span class="math inline">\(x + y = 8\)</span>” гэж ойлгох шиг амар биш. Иймд ерөнхийдөө би эдгээр тэмдэгтийг (магадгүй маш ойлгомжтой <span class="math inline">\(\implies\)</span>-аас бусад) ашиглахыг зөвлөхгүй.</p>
+</section>
+<section id="баталгааны-бүтэц" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="баталгааны-бүтэц"><span class="header-section-number">12.3</span> Баталгааны бүтэц</h2>
+<p>Өгүүлбэрийг батлахын тулд ихэвчлэн таамаглалыг үнэн гэж үзээд, түүнээс дүгнэлт рүү аажмаар ажилладаг; энэ нь өгүүлбэрийг батлах <strong>шууд</strong> арга юм. Ийм баталгаа дараах байдалтай харагдаж болно:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр A.3.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(A\)</span> нь <span class="math inline">\(B\)</span>-ийг импликацилагна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(A\)</span> үнэн гэж үзье. <span class="math inline">\(A\)</span> үнэн тул <span class="math inline">\(C\)</span> үнэн. <span class="math inline">\(C\)</span> үнэн тул <span class="math inline">\(D\)</span> үнэн. <span class="math inline">\(D\)</span> үнэн тул <span class="math inline">\(B\)</span> үнэн; энэ нь хүссэн үр дүн юм. <span class="math inline">\(\square\)</span></p>
+<p>Ийм шууд аргын жишээ нь:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр A.3.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(x = \pi\)</span> бол <span class="math inline">\(\sin(x/2) + 1 = 2\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(x = \pi\)</span> гэж үзье. <span class="math inline">\(x = \pi\)</span> тул <span class="math inline">\(x/2 = \pi/2\)</span>. <span class="math inline">\(x/2 = \pi/2\)</span> тул <span class="math inline">\(\sin(x/2) = 1\)</span>. <span class="math inline">\(\sin(x/2) = 1\)</span> тул <span class="math inline">\(\sin(x/2) + 1 = 2\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Дээрх баталгаанд бид таамаглалаас эхэлж, түүнээс дүгнэлт рүү тогтвортой аажмаар шилжсэн. Мөн дүгнэлтээс эхэлж, түүнийг импликацилахад юу хэрэгтэйг харж, арын чиглэлд ажиллах боломжтой. Жишээлбэл, Өгүүлбэр A.3.1-ийн ийм төрлийн ердийн баталгаа дараах байдалтай байж болно:</p>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(B\)</span>-г харуулахын тулд <span class="math inline">\(D\)</span>-г харуулахад хангалттай. <span class="math inline">\(C\)</span> нь <span class="math inline">\(D\)</span>-ийг импликацилагч тул бид зөвхөн <span class="math inline">\(C\)</span>-г харуулах хэрэгтэй. Харин <span class="math inline">\(C\)</span> нь <span class="math inline">\(A\)</span>-аас гарна. <span class="math inline">\(\square\)</span></p>
+<p>Үүний жишээ болгож, Өгүүлбэр A.3.2-ын өөр нэг баталгааг өгье:</p>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(\sin(x/2) + 1 = 2\)</span>-ыг харуулахын тулд <span class="math inline">\(\sin(x/2) = 1\)</span>-ийг харуулахад хангалттай. <span class="math inline">\(x/2 = \pi/2\)</span> нь <span class="math inline">\(\sin(x/2) = 1\)</span>-ийг импликацилагч тул бид зөвхөн <span class="math inline">\(x/2 = \pi/2\)</span>-ыг харуулах хэрэгтэй. Харин энэ нь <span class="math inline">\(x = \pi\)</span>-ээс гарна. <span class="math inline">\(\square\)</span></p>
+<p>Логикийн хувьд дээрх хоёр баталгаа нь зөвхөн өөрөөр эмхэтгэсэн ижил баталгаа юм. Энэ баталгааны хэв маяг нь эхлээд дүгнэлтийг үнэн гэж үзээд, түүнээс юу гарахыг хардаг (Өгүүлбэр A.2.3 дахь) буруу аргаас хэрхэн ялгаатай болохыг анхаар; харин бид дүгнэлтээс эхэлж, түүнийг юу импликацилахыг хардаг.</p>
+<p>Арын чиглэлд бичсэн баталгааны өөр нэг жишээ:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр A.3.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(0 &lt; r &lt; 1\)</span> нь бодит тоо байг. Тэгвэл <span class="math inline">\(\sum_{n=1}^{\infty} nr^n\)</span> цуваа нийлнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Энэ цуваа нийлнэ гэдгийг харуулахын тулд харьцааны шалгуураар <span class="math display">\[\left|\frac{r^{n+1}(n + 1)}{r^n n}\right| = r\frac{n + 1}{n}\]</span> харьцаа <span class="math inline">\(n \to \infty\)</span> үед 1-ээс бага утга руу нийлнэ гэдгийг харуулахад хангалттай. <span class="math inline">\(r\)</span> нь аль хэдийн 1-ээс бага тул <span class="math inline">\(\frac{n+1}{n}\)</span> нь 1 рүү нийлнэ гэдгийг харуулахад хангалттай. Харин <span class="math inline">\(\frac{n+1}{n} = 1 + \frac{1}{n}\)</span> тул <span class="math inline">\(\frac{1}{n} \to 0\)</span> гэдгийг харуулахад хангалттай. Энэ нь <span class="math inline">\(n \to \infty\)</span> үед тодорхой. <span class="math inline">\(\square\)</span></p>
+<p>Мөн таамаглалаас урагш, дүгнэлтээс арын чиглэлд ажиллахыг хослуулж болно. Жишээлбэл, дараах нь Өгүүлбэр A.3.1-ийн хүчинтэй баталгаа болно:</p>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(B\)</span>-г харуулахын тулд <span class="math inline">\(D\)</span>-г харуулахад хангалттай. Одоо <span class="math inline">\(D\)</span>-г харуулъя. Таамаглалаар <span class="math inline">\(A\)</span> байгаа тул <span class="math inline">\(C\)</span> байна. <span class="math inline">\(C\)</span> нь <span class="math inline">\(D\)</span>-ийг импликацилагч тул <span class="math inline">\(D\)</span> байна; энэ нь хүссэн үр дүн юм. <span class="math inline">\(\square\)</span></p>
+<p>Дахин хэлэхэд, логикийн үүднээс энэ нь өмнөхтэй яг ижил баталгаа юм. Иймд нэг баталгааг бичих олон арга бий; аль аргыг сонгох нь таны хэрэг, гэхдээ зарим бичих арга нь бусдаас илүү уншигдахуйц, байгалийн байдаг ба өөр өөр эмхэтгэл нь үндэслэлийн өөр хэсгүүдийг онцолдог. (Мэдээж математик баталгаа хийж эхэлж байх үед та үр дүнгээ гаргахад л сэтгэл хангалуун байж, “хамгийн сайн” эмхэтгэлийн талаар санаа зовохгүй байж болно; гэхдээ энд байгаа гол санаа нь баталгаа олон өөр хэлбэртэй байж болно гэдэг юм.)</p>
+<p>Дээрх баталгаанууд нэлээд энгийн байсан, учир нь зөвхөн нэг таамаглал, нэг дүгнэлт байсан. Олон таамаглал, дүгнэлт байх ба баталгаа тохиолдлуудад хуваагдах үед баталгаа илүү төвөгтэй болж болно. Жишээлбэл, баталгаа ийм орооцолдсон харагдаж болно:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр A.3.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span> үнэн гэж үзье. Тэгвэл <span class="math inline">\(C\)</span> ба <span class="math inline">\(D\)</span> үнэн.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(A\)</span> үнэн тул <span class="math inline">\(E\)</span> үнэн. <span class="math inline">\(E\)</span> ба <span class="math inline">\(B\)</span>-ээс <span class="math inline">\(F\)</span> үнэн гэдгийг мэднэ. Мөн <span class="math inline">\(A\)</span>-ийн хувьд <span class="math inline">\(D\)</span>-г харуулахын тулд <span class="math inline">\(G\)</span>-г харуулахад хангалттай. Одоо <span class="math inline">\(H\)</span> ба <span class="math inline">\(I\)</span> гэсэн хоёр тохиолдол бий. Хэрэв <span class="math inline">\(H\)</span> үнэн бол <span class="math inline">\(F\)</span> ба <span class="math inline">\(H\)</span>-ээс <span class="math inline">\(C\)</span>-г олж, <span class="math inline">\(A\)</span> ба <span class="math inline">\(H\)</span>-ээс <span class="math inline">\(G\)</span>-г олно. Харин <span class="math inline">\(I\)</span> үнэн бол <span class="math inline">\(I\)</span>-ээс <span class="math inline">\(G\)</span>-г олж, <span class="math inline">\(I\)</span> ба <span class="math inline">\(G\)</span>-ээс <span class="math inline">\(C\)</span>-г олно. Иймд хоёр тохиолдолд <span class="math inline">\(C\)</span> ба <span class="math inline">\(G\)</span> хоёуланг нь олно; улмаар <span class="math inline">\(C\)</span> ба <span class="math inline">\(D\)</span> байна. <span class="math inline">\(\square\)</span></p>
+<p>Дашрамд хэлэхэд, дээрх баталгааг илүү цэгцтэйгээр эмхэтгэж болно, гэхдээ баталгаа хэр төвөгтэй болж болохыг та ядаж ойлгосон байх. Импликацийг харуулах хэд хэдэн арга байна: таамаглалаас урагш ажиллах; дүгнэлтээс арын чиглэлд ажиллах; эсвэл бодлогыг хэд хэдэн хялбар дэд бодлогод хуваахын тулд тохиолдлуудад хуваах. Өөр нэг арга нь зөрчлөөр батлах; жишээлбэл, дараах хэлбэрийн үндэслэл байж болно:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр A.3.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(A\)</span> үнэн гэж үзье. Тэгвэл <span class="math inline">\(B\)</span> худал.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Зөрчилд хүргэхийн тулд <span class="math inline">\(B\)</span> үнэн гэж үзье. Энэ нь <span class="math inline">\(C\)</span> үнэн гэдгийг импликацилагна. Харин <span class="math inline">\(A\)</span> үнэн тул <span class="math inline">\(D\)</span> үнэн болно; энэ нь <span class="math inline">\(C\)</span>-тэй зөрчилдөж байна. Иймд <span class="math inline">\(B\)</span> заавал худал. <span class="math inline">\(\square\)</span></p>
+<p>Харж байгаагаар баталгаа хийхдээ оролдож болох хэд хэдэн зүйл бий. Туршлагатай болох тусам аль арга хялбар ажиллах, аль нь их хүчин чармайлт шаардах, аль нь бүтэхгүй байх магадлалтайг улам тодорхой харна. Олон тохиолдолд үнэхээр нэг л тодорхой арга байдаг. Мэдээж бодлогод ойртох олон арга байж болно; хэрэв нэгээс олон эхлэх арга харвал хамгийн хялбар мэт санагдсаныг нь туршиж үзээрэй, гэхдээ найдваргүй мэт санагдаж эхэлбэл өөр арга руу шилжихэд бэлэн бай.</p>
+<p>Мөн баталгаа хийхдээ аль өгүүлбэр <strong>мэдэгдэж байгаа</strong> (таамаглал, таамаглалаас гаргасан зүйл, эсвэл бусад теоремууд, үр дүнгээс ирсэн) ба аль нь <strong>хүсэж байгаа</strong> (дүгнэлт, эсвэл дүгнэлтийг импликацилах зүйл, эсвэл эцэст нь дүгнэлтэд хүрэхэд хэрэгтэй завсрын батламж, лемм) гэдгийг ялгаж байх нь тустай. Энэ хоёрыг холих нь бараг үргэлж муу санаа бөгөөд баталгаанд төөрөхөд хүргэж болно.</p>
+</section>
+<section id="хувьсагч-ба-кванторууд" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="хувьсагч-ба-кванторууд"><span class="header-section-number">12.4</span> Хувьсагч ба кванторууд</h2>
+<p>Анхдагч өгүүлбэрүүдээс (жишээлбэл, “<span class="math inline">\(2 + 2 = 4\)</span>” эсвэл “Жон хар үстэй”) эхэлж, логик холбоос ашиглан нийлмэл өгүүлбэр байгуулж, дараа нь логикийн хуулиудыг ашиглан таамаглалаас дүгнэлт рүү шилжих замаар логикт нэлээд хол явж болно; үүнийг <strong>өгүүлбэрийн логик</strong> эсвэл <strong>Булийн логик</strong> гэдэг. (Өгүүлбэрийн логикийн арван хэдэн хуулийг жагсааж болох бөгөөд тэдгээр нь хүссэн бүх зүйлээ хийхэд хангалттай, гэхдээ би үүнийг зориуд хийгээгүй, учир нь тэгвэл та тэр жагсаалтыг цээжлэх уруу татагдаж магадгүй; логикийг ингэж сурах ёсгүй, хэрэв та компьютер эсвэл өөр бодох чадваргүй төхөөрөмж биш л бол. Гэхдээ логикийн албан ёсны хуулиуд юу болохыг үнэхээр сонирхож байвал номын сан эсвэл интернетээс “өгүүлбэрийн логикийн хуулиуд” гэх мэтийг хайж үзээрэй.)</p>
+<p>Гэхдээ математик хийхэд энэ түвшний логик хангалтгүй, учир нь энэ нь <strong>хувьсагч</strong> гэсэн үндсэн ойлголтыг агуулдаггүй — эдгээр нь <span class="math inline">\(x\)</span> эсвэл <span class="math inline">\(n\)</span> гэх мэт танил тэмдэгтүүд бөгөөд тодорхойгүй, эсвэл ямар нэг утгаар тогтоосон, эсвэл ямар нэг шинж чанартай гэж үзсэн янз бүрийн хэмжигдэхүүнийг тэмдэглэдэг. Үнэндээ бид өгүүлбэрийн логикийн зарим ойлголтыг тайлбарлахын тулд эдгээр хувьсагчийг аль хэдийн оруулсан (гол төлөв <span class="math inline">\(2 + 2 = 4\)</span> эсвэл “Жейн хар үстэй” зэрэг хувьсагчгүй өгүүлбэрийн тухай эцэс төгсгөлгүй ярих нь уйтгартай болдог учраас). Иймд <strong>математик логик</strong> нь өгүүлбэрийн логик дээр хувьсагчийн нэмэлт орцыг нэмсэнтэй ижил юм.</p>
+<p><strong>Хувьсагч</strong> гэдэг нь <span class="math inline">\(n\)</span> эсвэл <span class="math inline">\(x\)</span> зэрэг тэмдэгт бөгөөд тодорхой төрлийн математик объект — бүхэл тоо, вектор, матриц гэх мэт —-ыг тэмдэглэдэг. Бараг бүх тохиолдолд хувьсагчийн төлөөлж буй объектын төрлийг зарлах ёстой; эс бөгөөс түүнийг ашиглан зөв бүтэцтэй өгүүлбэр байгуулахад хэцүү. (Хувьсагчийн төрлийг мэдэхгүйгээр хувьсагчийн тухай байгуулж болох үнэн өгүүлбэр маш цөөн. Жишээлбэл, ямар ч төрлийн <span class="math inline">\(x\)</span> хувьсагчийн хувьд <span class="math inline">\(x = x\)</span> гэдэг нь үнэн; хэрэв <span class="math inline">\(x = y\)</span> гэдгийг мэддэг бол <span class="math inline">\(y = x\)</span> гэж дүгнэж болно. Гэхдээ <span class="math inline">\(x + y = y + x\)</span> гэж хэлэхийн тулд <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span> ямар төрлийн объект, нэмэх үйлдлийг дэмждэг эсэхийг мэдэх хэрэгтэй; жишээлбэл, <span class="math inline">\(x\)</span> матриц, <span class="math inline">\(y\)</span> вектор бол дээрх өгүүлбэр буруу бүтэцтэй. Иймд үнэхээр хэрэгтэй математик хийхийн тулд хувьсагч бүр тодорхой төрөлтэй байх ёстой.)</p>
+<p>Хувьсагч оролцуулсан илэрхийлэл, өгүүлбэр байгуулж болно; жишээлбэл, <span class="math inline">\(x\)</span> нь бодит хувьсагч (ө.х. бодит тоо) бол <span class="math inline">\(x + 3\)</span> нь илэрхийлэл, <span class="math inline">\(x + 3 = 5\)</span> нь өгүүлбэр. Гэхдээ өгүүлбэрийн үнэн эсэх нь оролцож буй хувьсагчийн утгаас хамаарч болно; жишээлбэл, <span class="math inline">\(x + 3 = 5\)</span> нь <span class="math inline">\(x\)</span> нь 2-той тэнцүү үед үнэн, <span class="math inline">\(x\)</span> нь 2-той тэнцүү биш үед худал. Иймд хувьсагч оролцсон өгүүлбэрийн үнэн эсэх нь өгүүлбэрийн <strong>контекст</strong>-оос хамаарч болно — энэ тохиолдолд <span class="math inline">\(x\)</span> юу байх ёстойгоос хамаарна. (Энэ нь өгүүлбэрийн логикийн дүрмийн нэг өөрчлөлт бөгөөд тэнд бүх өгүүлбэр тодорхой үнэний утгатай байдаг.)</p>
+<p>Заримдаа бид хувьсагчид ямар нэг утга өгдөггүй (төрлийг нь заахаас бусад). Иймд <span class="math inline">\(x\)</span> нь тодорхойгүй бодит тоо байх <span class="math inline">\(x + 3 = 5\)</span> өгүүлбэрийг авч үзэж болно. Ийм тохиолдолд бид энэ хувьсагчийг <strong>чөлөөт хувьсагч</strong> гэдэг; иймд бид <span class="math inline">\(x\)</span> нь чөлөөт хувьсагч байх <span class="math inline">\(x + 3 = 5\)</span>-ыг авч үзэж байна. Чөлөөт хувьсагчтай өгүүлбэрүүд тодорхойгүй хувьсагчаас хамаардаг тул тодорхой үнэний утгагүй байж болно. Жишээлбэл, <span class="math inline">\(x\)</span> нь чөлөөт бодит хувьсагч бол <span class="math inline">\(x + 3 = 5\)</span> нь тодорхой үнэний утгагүй гэдгийг бид дээр дурдсан; гэхдээ <span class="math inline">\(x\)</span>-ийн өгөгдсөн утга бүрийн хувьд өгүүлбэр үнэн эсвэл худал байна. Нөгөө талаас, <span class="math inline">\((x + 1)^2 = x^2 + 2x + 1\)</span> нь бодит <span class="math inline">\(x\)</span> бүрийн хувьд үнэн тул <span class="math inline">\(x\)</span> чөлөөт хувьсагч байсан ч үүнийг үнэн өгүүлбэр гэж үзэж болно.</p>
+<p>Заримдаа бид хувьсагчийг “Let <span class="math inline">\(x = 2\)</span>” эсвэл “<span class="math inline">\(x\)</span>-ийг 2-той тэнцүү болго” гэх мэт өгүүлбэрээр тогтмол утгатай тэнцүүлдэг. Ийм тохиолдолд хувьсагчийг <strong>холбогдсон хувьсагч</strong> гэдэг бөгөөд зөвхөн холбогдсон хувьсагчтай, чөлөөт хувьсагчгүй өгүүлбэр тодорхой үнэний утгатай байна. Жишээлбэл, <span class="math inline">\(x = 342\)</span> гэж тогтоовол “<span class="math inline">\(x + 135 = 477\)</span>” өгүүлбэр тодорхой үнэний утгатай болно; харин <span class="math inline">\(x\)</span> нь чөлөөт бодит хувьсагч бол “<span class="math inline">\(x + 135 = 477\)</span>” нь <span class="math inline">\(x\)</span>-ээс хамааран үнэн эсвэл худал байж болно. Иймд өмнө хэлсэнчлэн “<span class="math inline">\(x + 135 = 477\)</span>” зэрэг өгүүлбэрийн үнэн эсэх нь контекстээс — <span class="math inline">\(x\)</span> чөлөөт эсвэл холбогдсон эсэх, холбогдсон бол юунд холбогдсоноос — хамаарна.</p>
+<p>Мөн “бүх” эсвэл “зарим” гэсэн <strong>квантор</strong> ашиглан чөлөөт хувьсагчийг холбогдсон хувьсагч болгож болно. Жишээлбэл, <span class="math display">\[(x + 1)^2 = x^2 + 2x + 1\]</span> нь нэг чөлөөт <span class="math inline">\(x\)</span> хувьсагчтай өгүүлбэр бөгөөд тодорхой үнэний утгагүй байж болно; харин <span class="math display">\[(x + 1)^2 = x^2 + 2x + 1 \text{ бүх бодит } x\text{-ийн хувьд}\]</span> нь нэг холбогдсон <span class="math inline">\(x\)</span> хувьсагчтай өгүүлбэр бөгөөд одоо тодорхой үнэний утгатай (энэ тохиолдолд үнэн). Үүнтэй адилаар, <span class="math display">\[x + 3 = 5\]</span> нь нэг чөлөөт хувьсагчтай бөгөөд тодорхой үнэний утгагүй; харин <span class="math display">\[x + 3 = 5 \text{ зарим бодит } x\text{-ийн хувьд}\]</span> нь үнэн, учир нь <span class="math inline">\(x = 2\)</span> үед үнэн. Нөгөө талаас, <span class="math display">\[x + 3 = 5 \text{ бүх бодит } x\text{-ийн хувьд}\]</span> нь худал, учир нь <span class="math inline">\(x + 3\)</span> нь 5-тай тэнцүү биш олон (үнэндээ хязгааргүй олон) бодит <span class="math inline">\(x\)</span> байна.</p>
+<p><strong>Бүх нийтийн квантор.</strong> <span class="math inline">\(P(x)\)</span> нь чөлөөт <span class="math inline">\(x\)</span> хувьсагчаас хамаарах ямар нэг өгүүлбэр байг. “<span class="math inline">\(P(x)\)</span> нь <span class="math inline">\(T\)</span> төрлийн бүх <span class="math inline">\(x\)</span>-ийн хувьд үнэн” гэсэн өгүүлбэр нь <span class="math inline">\(T\)</span> төрлийн дурын <span class="math inline">\(x\)</span> өгөгдсөн үед <span class="math inline">\(P(x)\)</span> нь <span class="math inline">\(x\)</span>-ийн яг утгаас үл хамааран үнэн гэсэн үг. Өөрөөр хэлбэл, энэ нь “<span class="math inline">\(x\)</span> нь <span class="math inline">\(T\)</span> төрлийн бол <span class="math inline">\(P(x)\)</span> үнэн” гэсэн өгүүлбэртэй ижил. Иймд ийм өгүүлбэрийг батлах ердийн арга нь <span class="math inline">\(x\)</span>-ийг <span class="math inline">\(T\)</span> төрлийн чөлөөт хувьсагч болгох (“<span class="math inline">\(x\)</span> нь <span class="math inline">\(T\)</span> төрлийн дурын объект байг” гэх мэт) ба дараа нь тэр объектын хувьд <span class="math inline">\(P(x)\)</span>-ийг батлах юм. Хэрэв <span class="math inline">\(T\)</span>-д орших <span class="math inline">\(P(x)\)</span> худал байх нэг ч эсрэг жишээ гаргаж чадвал өгүүлбэр худал болно. Жишээлбэл, “<span class="math inline">\(x^2\)</span> нь бүх эерэг <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(x\)</span>-ээс их” гэсэн өгүүлбэрийг <span class="math inline">\(x = 1\)</span> эсвэл <span class="math inline">\(x = 1/2\)</span> гэх мэт нэг жишээгээр худал гэдгийг харуулж болно; эдгээр үед <span class="math inline">\(x^2\)</span> нь <span class="math inline">\(x\)</span>-ээс их биш.</p>
+<p>Нөгөө талаас, <span class="math inline">\(P(x)\)</span> үнэн байх нэг жишээ гаргах нь <span class="math inline">\(P(x)\)</span> бүх <span class="math inline">\(x\)</span>-ийн хувьд үнэн гэдгийг харуулахгүй. Жишээлбэл, <span class="math inline">\(x + 3 = 5\)</span> тэгшитгэл <span class="math inline">\(x = 2\)</span> үед шийдтэй байх нь <span class="math inline">\(x + 3 = 5\)</span> бүх бодит <span class="math inline">\(x\)</span>-ийн хувьд үнэн гэдгийг илэрхийлэхгүй; энэ нь зөвхөн <span class="math inline">\(x + 3 = 5\)</span> зарим бодит <span class="math inline">\(x\)</span>-ийн хувьд үнэн гэдгийг харуулна. (Энэ нь “жишээ өгөөд л өгүүлбэрийг баталж болохгүй” гэсэн байнга иш татдаг, гэхдээ бага зэрэг буруу нэгэн уриа үгийн эх сурвалж юм. Илүү нарийн хэлбэл, “бүх”-ийн өгүүлбэрийг жишээгээр баталж болохгүй, харин “зарим”-ын өгүүлбэрийг жишээгээр баталж болно; мөн “бүх”-ийн өгүүлбэрийг нэг эсрэг жишээгээр няцааж болно.)</p>
+<p>Заримдаа <span class="math inline">\(T\)</span> төрлийн хувьсагч огт байхгүй тохиолдол гардаг. Тэгвэл “<span class="math inline">\(P(x)\)</span> нь <span class="math inline">\(T\)</span> төрлийн бүх <span class="math inline">\(x\)</span>-ийн хувьд үнэн” гэсэн өгүүлбэр нь <strong>хоосон үнэн</strong> — энэ нь үнэн боловч агуулгагүй, хоосон импликацитай төстэй. Жишээлбэл, <span class="math display">\[6 &lt; 2x &lt; 4 \text{ бүх } 3 &lt; x &lt; 2\text{-ийн хувьд}\]</span> нь үнэн бөгөөд амархан батлагдах боловч хоосон. (Ийм хоосон үнэн өгүүлбэрийг үндэслэлд ашиглаж болно, гэхдээ энэ нь тийм ч олон тохиолддоггүй.)</p>
+<p>“Бүх”-ийн оронд “for every”, “for each” гэх мэт хэллэг ашиглаж болно; жишээлбэл, “<span class="math inline">\((x+1)^2 = x^2+2x+1\)</span> бүх бодит <span class="math inline">\(x\)</span>-ийн хувьд” гэсэн өгүүлбэрийг “Бодит <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\((x+1)^2 = x^2+2x+1\)</span>” гэж дахин бичиж болно. Логикийн зорилгоор эдгээр нь ижил утгатай. “Бүх”-ийн оронд <span class="math inline">\(\forall\)</span> тэмдэгтийг ашиглаж болно; иймд “<span class="math inline">\(\forall x \in X : P(x)\)</span> үнэн” эсвэл “<span class="math inline">\(P(x)\)</span> нь <span class="math inline">\(\forall x \in X\)</span>-ийн хувьд үнэн” нь “<span class="math inline">\(P(x)\)</span> нь бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд үнэн”-тэй ижил утгатай.</p>
+<p><strong>Оршин байх квантор.</strong> “<span class="math inline">\(P(x)\)</span> нь <span class="math inline">\(T\)</span> төрлийн зарим <span class="math inline">\(x\)</span>-ийн хувьд үнэн” гэсэн өгүүлбэр нь <span class="math inline">\(P(x)\)</span> үнэн байх <span class="math inline">\(T\)</span> төрлийн ядаж нэг <span class="math inline">\(x\)</span> оршин байна гэсэн үг; гэхдээ ийм <span class="math inline">\(x\)</span> нэгээс олон байж болно. (Хэрэв оршин байх ба цор ганц байхыг хүсвэл “for some <span class="math inline">\(x\)</span>”-ийн оронд “for exactly one <span class="math inline">\(x\)</span>” гэх мэт квантор ашиглана.) Ийм өгүүлбэрийг батлахын тулд ийм <span class="math inline">\(x\)</span>-ийн нэг жишээг өгөхөд хангалттай. Жишээлбэл, <span class="math display">\[x^2 + 2x - 8 = 0 \text{ зарим бодит } x\text{-ийн хувьд}\]</span> гэдгийг харуулахад <span class="math inline">\(x^2 + 2x - 8 = 0\)</span> байх нэг бодит <span class="math inline">\(x\)</span>-ийг олоход л хангалттай; жишээлбэл <span class="math inline">\(x = 2\)</span> тохирно. (<span class="math inline">\(x = -4\)</span>-ийг ч ашиглаж болно, гэхдээ хоёуланг нь ашиглах шаардлагагүй.) “Зарим” өгүүлбэрийг батлахдаа <span class="math inline">\(x\)</span>-ийг хүссэнээрээ сонгох эрхтэй гэдгийг анхаар; энэ нь “бүх”-ийн өгүүлбэрийг батлахаас ялгаатай, тэнд <span class="math inline">\(x\)</span> нь дурын байх ёстой. (Хоёр өгүүлбэрийг та ба өрсөлдөгчийн хоорондох хоёр тоглоомоор харьцуулж болно. Эхний тоглоомд <span class="math inline">\(x\)</span>-ийг өрсөлдөгч сонгож, дараа нь та <span class="math inline">\(P(x)\)</span>-ийг батлах ёстой; хэрэв та энэ тоглоомыг үргэлж хожно гэвэл <span class="math inline">\(P(x)\)</span> бүх <span class="math inline">\(x\)</span>-ийн хувьд үнэн гэдгийг баталсан. Хоёр дахь тоглоомд <span class="math inline">\(x\)</span>-ийг <strong>та</strong> сонгоод, дараа нь <span class="math inline">\(P(x)\)</span>-ийг батална; хэрэв та энэ тоглоомыг хожно гэвэл <span class="math inline">\(P(x)\)</span> зарим <span class="math inline">\(x\)</span>-ийн хувьд үнэн гэдгийг баталсан.)</p>
+<p>Ерөнхийдөө ямар нэг зүйл бүх <span class="math inline">\(x\)</span>-ийн хувьд үнэн гэж хэлэх нь зөвхөн зарим <span class="math inline">\(x\)</span>-ийн хувьд үнэн гэж хэлэхээс хамаагүй хүчтэй. Гэхдээ нэг үл хамаарах зүйл бий: хэрэв <span class="math inline">\(x\)</span>-ийн нөхцлийг хангах боломжгүй бол “бүх”-ийн өгүүлбэр хоосон үнэн, харин “зарим”-ын өгүүлбэр худал. Жишээлбэл, <span class="math display">\[6 &lt; 2x &lt; 4 \text{ бүх } 3 &lt; x &lt; 2\text{-ийн хувьд}\]</span> нь үнэн, харин <span class="math display">\[6 &lt; 2x &lt; 4 \text{ зарим } 3 &lt; x &lt; 2\text{-ийн хувьд}\]</span> нь худал.</p>
+<p>“For some”-ийн оронд “for at least one” эсвэл “there exists … such that” гэх мэт хэллэг ашиглаж болно. Жишээлбэл, “<span class="math inline">\(x^2 + 2x - 8 = 0\)</span> зарим бодит <span class="math inline">\(x\)</span>-ийн хувьд” гэсэн өгүүлбэрийг “<span class="math inline">\(x^2 + 2x - 8 = 0\)</span> байх бодит <span class="math inline">\(x\)</span> оршин байна” гэж дахин бичиж болно. “There exists … such that”-ийн оронд <span class="math inline">\(\exists\)</span> тэмдэгтийг ашиглаж болно; иймд “<span class="math inline">\(\exists x \in X : P(x)\)</span> үнэн” нь “<span class="math inline">\(P(x)\)</span> нь зарим <span class="math inline">\(x \in X\)</span>-ийн хувьд үнэн”-тэй ижил утгатай.</p>
+</section>
+<section id="нэгдсэн-кванторууд" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="нэгдсэн-кванторууд"><span class="header-section-number">12.5</span> Нэгдсэн кванторууд</h2>
+<p>Хоёр эсвэл түүнээс олон кванторыг нэгтгэж болно. Жишээлбэл, дараах өгүүлбэрийг авч үзье: <span class="math display">\[\text{Эерэг } x \text{ бүрийн хувьд } y^2 = x \text{ байх эерэг } y \text{ оршин байна.}\]</span> Энэ өгүүлбэр юу гэсэн үг вэ? Энэ нь эерэг <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math display">\[y^2 = x \text{ байх эерэг } y \text{ оршин байна}\]</span> гэсэн өгүүлбэр үнэн гэсэн үг. Өөрөөр хэлбэл, эерэг <span class="math inline">\(x\)</span> бүрийн хувьд эерэг квадрат язгуур олдоно. Иймд энэ өгүүлбэр нь эерэг тоо бүр эерэг квадрат язгууртай гэж хэлж байна.</p>
+<p>Тоглоомын зүйрлэлийг үргэлжлүүлэхдээ та өрсөлдөгчтэй тоглоом тоглож байгаа гэж үзье: өрсөлдөгч эхлээд эерэг <span class="math inline">\(x\)</span> сонгоод, дараа нь та эерэг <span class="math inline">\(y\)</span> сонгоно. Хэрэв <span class="math inline">\(y^2 = x\)</span> бол та хожно. Хэрэв өрсөлдөгч юу ч хийсэн та үргэлж хожиж чадвал эерэг <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\(y^2 = x\)</span> байх эерэг <span class="math inline">\(y\)</span> оршин байна гэдгийг та баталсан.</p>
+<p>Бүх нийтийн өгүүлбэрийг үгүйсгэхэд оршин байх өгүүлбэр үүсдэг. “Бүх хун цагаан” гэсэн өгүүлбэрийн үгүйсгэл нь “Бүх хун цагаан биш” биш, харин “Цагаан биш хун оршин байна” юм. Үүнтэй адилаар, “<span class="math inline">\(0 &lt; x &lt; \pi/2\)</span> бүрийн хувьд <span class="math inline">\(\cos(x) \ge 0\)</span>” гэсэн өгүүлбэрийн үгүйсгэл нь “<span class="math inline">\(0 &lt; x &lt; \pi/2\)</span> зарим <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(\cos(x) &lt; 0\)</span>” бөгөөд “<span class="math inline">\(0 &lt; x &lt; \pi/2\)</span> бүрийн хувьд <span class="math inline">\(\cos(x) &lt; 0\)</span>” биш.</p>
+<p>Оршин байх өгүүлбэрийг үгүйсгэхэд бүх нийтийн өгүүлбэр үүсдэг. “Хар хун оршин байна” гэсэн өгүүлбэрийн үгүйсгэл нь “Цагаан биш хун оршин байна” биш, харин “Бүх хун цагаан биш” юм. Үүнтэй адилаар, “<span class="math inline">\(x^2 + x + 1 = 0\)</span> байх бодит <span class="math inline">\(x\)</span> оршин байна” гэсэн өгүүлбэрийн үгүйсгэл нь “Бүх бодит <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(x^2 + x + 1 \ne 0\)</span>” бөгөөд “<span class="math inline">\(x^2 + x + 1 \ne 0\)</span> байх бодит <span class="math inline">\(x\)</span> оршин байна” биш. (Энд байдал нь “ба” ба “эсвэл”-ийн үгүйсгэлтэй ажиллахтай маш төстэй.)</p>
+<p>Хэрэв <span class="math inline">\(P(x)\)</span> нь бүх <span class="math inline">\(x\)</span>-ийн хувьд үнэн гэдгийг мэддэг бол <span class="math inline">\(x\)</span>-ийг хүссэнээрээ сонгоод, тэр утгын хувьд <span class="math inline">\(P(x)\)</span> үнэн болно; “бүх” гэдэг нь үүнийг л илэрхийлнэ. Иймд жишээлбэл, хэрэв <span class="math display">\[(x + 1)^2 = x^2 + 2x + 1 \text{ бүх бодит } x\text{-ийн хувьд}\]</span> гэдгийг мэддэг бол <span class="math display">\[(\pi + 1)^2 = \pi^2 + 2\pi + 1\]</span> гэж дүгнэж болно, эсвэл <span class="math display">\[(\cos(y) + 1)^2 = \cos(y)^2 + 2\cos(y) + 1 \text{ бүх бодит } y\text{-ийн хувьд}\]</span> гэж дүгнэж болно (<span class="math inline">\(y\)</span> бодит бол <span class="math inline">\(\cos(y)\)</span> ч мөн бодит учраас). Иймд бүх нийтийн өгүүлбэр нь хэрэглээний хувьд маш уян хатан — та хүссэн <span class="math inline">\(x\)</span>-ийнхээ хувьд <span class="math inline">\(P(x)\)</span>-ийг баримтлуулж чадна. Харин оршин байх өгүүлбэр нь илүү хязгаарлагдмал; хэрэв <span class="math display">\[x^2 + 2x - 8 = 0 \text{ зарим бодит } x\text{-ийн хувьд}\]</span> гэдгийг мэддэг бол та хүссэн бодит тоогоо, жишээлбэл <span class="math inline">\(\pi\)</span>-г орлуулаад <span class="math inline">\(\pi^2 + 2\pi - 8 = 0\)</span> гэж дүгнэж чадахгүй. Гэхдээ <span class="math inline">\(x^2 + 2x - 8 = 0\)</span> зарим бодит <span class="math inline">\(x\)</span>-ийн хувьд үнэн гэж дүгнэж болно; зөвхөн тэр <span class="math inline">\(x\)</span> нь аль тоо болохыг та сонгох эрхгүй. (Тоглоомын зүйрлэлийг үргэлжлүүлбэл, та <span class="math inline">\(P(x)\)</span>-ийг биелүүлж чадна, гэхдээ <span class="math inline">\(x\)</span>-ийг өрсөлдөгч тань сонгоно, та өөрөө сонгох эрхгүй.)</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл A.5.1.</strong> Логикийн түүхэнд кванторуудыг Булийн логикоос хэдэн мянган жилийн өмнө албан ёсоор судалж эхэлсэн. Үнэндээ Аристотель (МЭӨ 384–322)-ийн үндэслэсэн <strong>Аристотелийн логик</strong> болон түүний сургууль нь объект, тэдгээрийн шинж чанар, “бүх” ба “зарим” зэрэг кванторуудыг авч үздэг. Аристотелийн логикийн ердийн үндэслэл (силлогизм) иймэрхүү байдаг: “Бүх хүн үхэшгүй. Сократ хүн. Тиймээс Сократ үхэшгүй.” Аристотелийн логик нь математик логикийн дэд хэсэг боловч “ба”, “эсвэл”, “хэрэв-тэгвэл” зэрэг логик холбоосын ойлголтгүй (“үгүй” -г зөвшөөрдөг ч), мөн <span class="math inline">\(=\)</span> эсвэл <span class="math inline">\(&lt;\)</span> зэрэг хоёртын харьцааны ойлголтгүй тул илүү хүчирхэг биш.</p>
+</blockquote>
+<p>Хоёр кванторын дарааллыг солих нь өгүүлбэрийн үнэн эсэхэд нөлөөлж болох эсвэл болохгүй. Хоёр “бүх”-ийг солих нь хор хөнөөлгүй: <span class="math display">\[\text{Бүх бодит } a,\ \text{ба бүх бодит } b\text{-ийн хувьд } (a+b)^2 = a^2 + 2ab + b^2\]</span> гэсэн өгүүлбэр нь <span class="math display">\[\text{Бүх бодит } b,\ \text{ба бүх бодит } a\text{-ийн хувьд } (a+b)^2 = a^2 + 2ab + b^2\]</span> гэсэн өгүүлбэртэй логикийн хувьд эквивалент (яагаад? Хариулт нь <span class="math inline">\((a+b)^2 = a^2+2ab+b^2\)</span> ижилтгэл үнэн эсэхээс хамаарахгүй). Үүнтэй адилаар хоёр “оршин байна”-г солих нь үр дүнгүй: <span class="math display">\[\text{Бодит } a \text{ оршин байна, ба бодит } b \text{ оршин байна, } a^2 + b^2 = 0 \text{ байхаар}\]</span> нь <span class="math display">\[\text{Бодит } b \text{ оршин байна, ба бодит } a \text{ оршин байна, } a^2 + b^2 = 0 \text{ байхаар}\]</span> гэсэн өгүүлбэртэй логикийн хувьд эквивалент.</p>
+<p>Харин “бүх”-ийг “оршин байна”-тай солих нь маш том ялгаа гаргадаг. Дараах хоёр өгүүлбэрийг авч үзье:</p>
+<p>(а) Бүхэл <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(n\)</span>-ээс их байх бүхэл <span class="math inline">\(m\)</span> оршин байна. (б) Бүх бүхэл <span class="math inline">\(n\)</span>-ээс их байх бүхэл <span class="math inline">\(m\)</span> оршин байна.</p>
+<p>(а) өгүүлбэр нь тодорхой үнэн: өрсөлдөгч тань бүхэл <span class="math inline">\(n\)</span> өгвөл та <span class="math inline">\(n\)</span>-ээс их байх бүхэл <span class="math inline">\(m\)</span>-ийг үргэлж олж чадна. Харин (б) өгүүлбэр нь худал: хэрэв та эхлээд <span class="math inline">\(m\)</span>-ийг сонговол, <span class="math inline">\(m\)</span> нь бүх бүхэл <span class="math inline">\(n\)</span>-ээс их байхыг баталгаажуулж чадахгүй; өрсөлдөгч тань <span class="math inline">\(m\)</span>-ээс их <span class="math inline">\(n\)</span> сонгоод амархан ялж чадна. Хоёр өгүүлбэрийн гол ялгаа нь (а)-д бүхэл <span class="math inline">\(n\)</span>-ийг <strong>эхлээд</strong> сонгодог, дараа нь <span class="math inline">\(m\)</span>-ийг <span class="math inline">\(n\)</span>-ээс хамааруулан сонгож болдог; харин (б)-д <span class="math inline">\(m\)</span>-ийг эхлээд, <span class="math inline">\(n\)</span> юу болохыг урьдчилан мэдэхгүйгээр сонгох шаардлагатай болдог. Товчхон хэлбэл, кванторын дараалал чухал байх шалтгаан нь дотоод хувьсагч нь гадаад хувьсагчаас хамаарч болох боловч эсрэгээрээ хамаарахгүй байж болох юм.</p>
+<section id="дасгалууд-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-1">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал A.5.1.</strong> Дараах өгүүлбэр бүр юу гэсэн үг вэ, аль нь үнэн бэ? Өгүүлбэр бүрийн хувьд тоглоомын зүйрлэл олж чадах уу? (а) Эерэг <span class="math inline">\(x\)</span> бүрийн хувьд, эерэг <span class="math inline">\(y\)</span> бүрийн хувьд <span class="math inline">\(y^2 = x\)</span>. (б) Эерэг <span class="math inline">\(x\)</span> оршин байна, эерэг <span class="math inline">\(y\)</span> бүрийн хувьд <span class="math inline">\(y^2 = x\)</span> байхаар. (в) Эерэг <span class="math inline">\(x\)</span> оршин байна, эерэг <span class="math inline">\(y\)</span> оршин байна, <span class="math inline">\(y^2 = x\)</span> байхаар. (г) Эерэг <span class="math inline">\(y\)</span> бүрийн хувьд, эерэг <span class="math inline">\(x\)</span> оршин байна, <span class="math inline">\(y^2 = x\)</span> байхаар. (д) Эерэг <span class="math inline">\(y\)</span> оршин байна, эерэг <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\(y^2 = x\)</span> байхаар.</li>
+</ul>
+</section>
+</section>
+<section id="баталгаа-ба-кванторын-жишээнүүд" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="баталгаа-ба-кванторын-жишээнүүд"><span class="header-section-number">12.6</span> Баталгаа ба кванторын жишээнүүд</h2>
+<p>Энд “бүх” ба “оршин байна” кванторуудыг оролцуулсан баталгааны хэдэн энгийн жишээг өгнө. Үр дүн нь өөрөө энгийн боловч кванторууд хэрхэн эмхэтгэгдсэн, баталгаа хэрхэн бүтсэн талыг анхаарах хэрэгтэй.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр A.6.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math inline">\(2\delta &lt; \varepsilon\)</span> байх <span class="math inline">\(\delta &gt; 0\)</span> оршин байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(\varepsilon &gt; 0\)</span> нь дурын байг. <span class="math inline">\(2\delta &lt; \varepsilon\)</span> байх <span class="math inline">\(\delta &gt; 0\)</span> оршин байна гэдгийг харуулах ёстой. Бид зөвхөн нэг <span class="math inline">\(\delta\)</span> сонгоход л хангалттай; <span class="math inline">\(\delta := \varepsilon/3\)</span> гэж сонговол <span class="math inline">\(2\delta = 2\varepsilon/3 &lt; \varepsilon\)</span> болно. <span class="math inline">\(\square\)</span></p>
+<p><span class="math inline">\(\varepsilon\)</span> нь дурын байх ёстойг анхаар, учир нь бид <strong>бүх</strong> <span class="math inline">\(\varepsilon\)</span>-ийн хувьд нэг зүйл баталж байна; нөгөө талаас <span class="math inline">\(\delta\)</span>-г хүссэнээрээ сонгож болно, учир нь та зөвхөн хүссэн зүйлээ хийдэг <strong>нэг</strong> <span class="math inline">\(\delta\)</span> оршин байна гэдгийг харуулах хэрэгтэй. Мөн <span class="math inline">\(\delta\)</span> нь <span class="math inline">\(\varepsilon\)</span>-ээс хамаарч болно, учир нь <span class="math inline">\(\delta\)</span>-квантор нь <span class="math inline">\(\varepsilon\)</span>-кванторын дотор байрлаж байна. Хэрэв кванторуудыг эсрэгээр нь, ө.х. “Бүх <span class="math inline">\(\varepsilon &gt; 0\)</span>-ийн хувьд <span class="math inline">\(2\delta &lt; \varepsilon\)</span> байх <span class="math inline">\(\delta &gt; 0\)</span> оршин байна” гэхийн оронд “<span class="math inline">\(\varepsilon\)</span> өгөгдөхөөс <strong>өмнө</strong> <span class="math inline">\(\delta\)</span>-г сонгох ёстой” гэж шаардвал энэ өгүүлбэрийг батлах боломжгүй, учир нь энэ нь худал (яагаад?).</p>
+<p>Ерөнхийдөө “оршин байна…” гэсэн өгүүлбэрийг батлахдаа (жишээлбэл, “<span class="math inline">\(X\)</span> үнэн байх <span class="math inline">\(\varepsilon &gt; 0\)</span> оршин байна” гэх мэт) <span class="math inline">\(\varepsilon\)</span>-ийг болгоомжтой сонгоод, тэр <span class="math inline">\(\varepsilon\)</span>-ийн хувьд <span class="math inline">\(X\)</span> үнэн гэдгийг харуулна. Гэхдээ энэ нь заримдаа их урьдчилан харах чадвар шаарддаг бөгөөд <span class="math inline">\(\varepsilon\)</span>-ийн сонголтыг баталгааны дараа хүртэл хойшлуулах нь зөв байж болно; тэр үед <span class="math inline">\(\varepsilon\)</span> ямар шинж чанартай байх ёстой нь тодорхой болно. Зөвхөн анхаарах зүйл нь <span class="math inline">\(\varepsilon\)</span> нь <span class="math inline">\(X\)</span>-ийн дотор байрлах холбогдсон хувьсагчдаас хамаарахгүй байх ёстой. Жишээлбэл:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр A.6.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(0 &lt; x &lt; \varepsilon\)</span> бүрийн хувьд <span class="math inline">\(\sin(x) &gt; x/2\)</span> байх <span class="math inline">\(\varepsilon &gt; 0\)</span> оршин байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(\varepsilon := \pi/3\)</span> гэж сонгоё; <span class="math inline">\(\varepsilon &gt; 0\)</span> нь тодорхой. Одоо дурын <span class="math inline">\(0 &lt; x &lt; \pi/3\)</span>-ийн хувьд <span class="math inline">\(\sin(x) &gt; x/2\)</span> гэдгийг харуулах ёстой. Дундаж утгын теоремоор <span class="math display">\[\frac{\sin(x)}{x} = \frac{\sin(x) - \sin(0)}{x - 0} = \cos(y)\]</span> байх <span class="math inline">\(0 \le y \le x\)</span> оршин байна. <span class="math inline">\(0 \le y \le x\)</span> ба <span class="math inline">\(0 &lt; x &lt; \pi/3\)</span> тул <span class="math inline">\(0 \le y &lt; \pi/3\)</span>. <span class="math inline">\(\cos\)</span> нь <span class="math inline">\([0, \pi/3]\)</span> завсар дээр буурах тул <span class="math inline">\(\cos(y) &gt; \cos(\pi/3) = 1/2\)</span>. Иймд <span class="math inline">\(\sin(x)/x &gt; 1/2\)</span>, улмаар <span class="math inline">\(\sin(x) &gt; x/2\)</span>; энэ нь хүссэн үр дүн юм. <span class="math inline">\(\square\)</span></p>
+<p>Эцэст нь сонгосон <span class="math inline">\(\varepsilon\)</span>-ийн утга нь дотор байрлах <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span> хувьсагчдаас хамаараагүй гэдгийг анхаар. Энэ нь дээрх үндэслэлийг хүчинтэй болгодог. Үнэндээ бид үүнийг юу ч хойшлуулахгүйгээр дахин эмхэтгэж болно: эхлээд <span class="math inline">\(\varepsilon := \pi/3\)</span> гэж сонгоод, дараа нь дурын <span class="math inline">\(0 &lt; x &lt; \pi/3\)</span>-ийн хувьд дээрх үндэслэлийг ашиглана. Хэрэв бид <span class="math inline">\(\varepsilon\)</span>-ийг <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span>-ээс хамааруулан сонгосон бол үндэслэл хүчингүй болно, учир нь <span class="math inline">\(\varepsilon\)</span> нь гадаад хувьсагч, харин <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> нь түүний дотор байрладаг.</p>
+</section>
+<section id="тэнцэл" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="тэнцэл"><span class="header-section-number">12.7</span> Тэнцэл</h2>
+<p>Дээр дурдсанчлан, илэрхийллээс (жишээлбэл, <span class="math inline">\(2 \times 3 + 5\)</span>) эхэлж, илэрхийлэл ямар нэг шинж чанартай эсэх, эсвэл хоёр илэрхийлэл ямар нэг харьцаагаар (<span class="math inline">\(=\)</span>, <span class="math inline">\(\le\)</span>, <span class="math inline">\(\in\)</span> гэх мэт) холбогдсон эсэхийг асуух замаар өгүүлбэр байгуулж болно. Олон харьцаа байдаг боловч хамгийн чухал нь <strong>тэнцэл</strong> бөгөөд энэ ойлголтыг эргэн харахад бага зэрэг цаг зарцуулах нь зүйтэй.</p>
+<p>Тэнцэл нь ижил <span class="math inline">\(T\)</span> төрлийн хоёр объект <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>-г холбосон харьцаа юм (жишээлбэл, хоёр бүхэл тоо, эсвэл хоёр матриц, эсвэл хоёр вектор гэх мэт). Ийм хоёр объект <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> өгөгдсөн үед <span class="math inline">\(x = y\)</span> гэсэн өгүүлбэр үнэн эсвэл худал байж болно; энэ нь <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span>-ийн утгаас, мөн авч үзэж буй объектын классын хувьд тэнцэл хэрхэн тодорхойлогдсоноос хамаарна. Жишээлбэл, бодит тоонуудын хувьд <span class="math inline">\(0.999\ldots\)</span> ба <span class="math inline">\(1\)</span> нь тэнцүү. Модуль 10-ын арифметикт (тоонуудыг 10-д хуваасан үлдэгдэлтэйгээ тэнцүү гэж үздэг) <span class="math inline">\(12\)</span> ба <span class="math inline">\(2\)</span> нь тэнцүү гэж үзнэ, <span class="math inline">\(12 = 2\)</span>, гэхдээ энэ нь энгийн арифметикт тийм биш.</p>
+<p>Тэнцэл хэрхэн тодорхойлогдох нь авч үзэж буй <span class="math inline">\(T\)</span> классын объектуудаас хамаарах бөгөөд тодорхой хэмжээнд энэ нь зөвхөн тодорхойлолтын асуудал юм. Гэхдээ логикийн зорилгоор бид тэнцэл дараах дөрвөн <strong>тэнцлийн аксиом</strong>-ыг хангахыг шаарддаг:</p>
+<ul>
+<li><strong>(Рефлексив аксиом).</strong> Дурын <span class="math inline">\(x\)</span> объектын хувьд <span class="math inline">\(x = x\)</span>.</li>
+<li><strong>(Тэгш хэмт аксиом).</strong> Ижил төрлийн дурын хоёр <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> объектын хувьд хэрэв <span class="math inline">\(x = y\)</span> бол <span class="math inline">\(y = x\)</span>.</li>
+<li><strong>(Шилжилтийн аксиом).</strong> Ижил төрлийн дурын гурван <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, <span class="math inline">\(z\)</span> объектын хувьд хэрэв <span class="math inline">\(x = y\)</span> ба <span class="math inline">\(y = z\)</span> бол <span class="math inline">\(x = z\)</span>.</li>
+<li><strong>(Орлуулах аксиом).</strong> Ижил төрлийн дурын хоёр <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> объектын хувьд хэрэв <span class="math inline">\(x = y\)</span> бол дурын функц эсвэл үйлдэл <span class="math inline">\(f\)</span>-ийн хувьд <span class="math inline">\(f(x) = f(y)\)</span>. Үүнтэй адилаар, <span class="math inline">\(x\)</span>-ээс хамаарах дурын <span class="math inline">\(P(x)\)</span> шинж чанарын хувьд хэрэв <span class="math inline">\(x = y\)</span> бол <span class="math inline">\(P(x)\)</span> ба <span class="math inline">\(P(y)\)</span> нь эквивалент өгүүлбэрүүд.</li>
+</ul>
+<p>Эхний гурван аксиом тодорхой; тэдгээр нь хамтдаа тэнцэл нь <strong>эквивалент чанарын харьцаа</strong> гэдгийг баталж байна. Орлуулах аксиомыг тайлбарлахын тулд хэдэн жишээ өгье.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ A.7.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span> нь бодит тоонууд байг. Хэрэв <span class="math inline">\(x = y\)</span> бол <span class="math inline">\(2x = 2y\)</span>, <span class="math inline">\(\sin(x) = \sin(y)\)</span>. Цаашилбал, дурын бодит <span class="math inline">\(z\)</span>-ийн хувьд <span class="math inline">\(x + z = y + z\)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ A.7.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n\)</span> ба <span class="math inline">\(m\)</span> нь бүхэл тоонууд байг. Хэрэв <span class="math inline">\(n\)</span> сондгой ба <span class="math inline">\(n = m\)</span> бол <span class="math inline">\(m\)</span> ч мөн сондгой байх ёстой. Хэрэв гурав дахь бүхэл <span class="math inline">\(k\)</span> байх ба <span class="math inline">\(n &gt; k\)</span>, <span class="math inline">\(n = m\)</span> гэдгийг мэддэг бол <span class="math inline">\(m &gt; k\)</span> гэдгийг ч мэднэ.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ A.7.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(x, y, z\)</span> нь бодит тоонууд байг. Хэрэв <span class="math inline">\(x = \sin(y)\)</span> ба <span class="math inline">\(y = z^2\)</span> гэдгийг мэддэг бол (орлуулах аксиомын эхний хэлбэрээр) <span class="math inline">\(\sin(y) = \sin(z^2)\)</span>, улмаар (шилжилтийн аксиомоор) <span class="math inline">\(x = \sin(z^2)\)</span> болно. Мөн орлуулах аксиомын хоёр дахь хэлбэрийг ашиглан <span class="math inline">\(x = \sin(z^2)\)</span> гэсэн дүгнэлтийг илүү шууд гаргаж болно.</p>
+</div>
+</div>
+<p>Иймд логикийн үүднээс бид объектын класс дээр тэнцлийг хүссэнээрээ тодорхойлж болно, хэрэв энэ нь рефлексив, тэгш хэмт, шилжилтийн аксиомуудыг хангаж, тухайн объектын класс дээрх бусад бүх үйлдэлтэй нийцэж, ө.х. орлуулах аксиом тэдгээр бүх үйлдлийн хувьд үнэн байвал. Жишээлбэл, хэрэв нэг өдөр бүхэл тоонуудыг <span class="math inline">\(12\)</span> нь одоо <span class="math inline">\(2\)</span>-той тэнцүү болгохоор өөрчлөхөөр шийдвэл, зөвхөн <span class="math inline">\(2\)</span> нь одоо <span class="math inline">\(12\)</span>-той тэнцүү, мөн өөрчлөгдсөн бүхэл тоонууд дээрх дурын <span class="math inline">\(f\)</span> үйлдлийн хувьд <span class="math inline">\(f(2) = f(12)\)</span> байхыг баталгаажуулж байж л үүнийг хийж болно. Жишээлбэл, одоо <span class="math inline">\(2 + 5\)</span> нь <span class="math inline">\(12 + 5\)</span>-тай тэнцүү байх ёстой. (Энэ чиглэлээр үндэслэлээ үргэлжлүүлбэл эцэст нь модуль 10-ын арифметикт хүрнэ.)</p>
+<p>Анализын ихэнх хэрэглээнд өөр өөр төрлийн объектуудыг харьцуулах шаардлагагүй: жишээлбэл, <span class="math inline">\(x\)</span> нь олонлог, <span class="math inline">\(y\)</span> нь тоо бол <span class="math inline">\(x = y\)</span> үнэн эсвэл худал гэсэн асуудлыг авч үзэх шаардлагагүй. Харин олонлогийн теори хийх зорилгоор <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span> нь өөр өөр төрлийн объект бол <span class="math inline">\(x = y\)</span> гэсэн өгүүлбэр автоматаар худал гэсэн конвенц баримтлах нь тохиромжтой; жишээлбэл, натурал тоо ба векторыг өөр өөр төрлийн объект гэж үзвэл натурал тоо нь вектортой тэнцүү байхгүй. Гэхдээ заримдаа бид нэг төрлийн объектыг өөр төрлийн зарим объекттой адилтгаж энэ конвенцийг давдаг, жишээлбэл, натурал тоонуудыг бүхэл тоонууд дахь харгалзах объектуудтай, бүхэл тоонуудыг рационал тоонууд дахь харгалзах объектуудтай адилтгадаг. Энэ нь техникийн хувьд “тэмдэглэгээгээр хэтрүүлэх” (abuse of notation) боловч үүгээр тэнцлийн аксиомыг зөрчихгүй гэдгийг баталгаажуулж байвал хүлээн зөвшөөрч болно. Бид заримдаа <span class="math inline">\(x \equiv y\)</span> гэсэн тэмдэглэгээг ашиглан математик объект <span class="math inline">\(x\)</span>-ийг математик объект <span class="math inline">\(y\)</span>-тэй адилтгаж байгааг илэрхийлнэ.</p>
+<section id="дасгалууд-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-2">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал A.7.1.</strong> <span class="math inline">\(a, b, c, d\)</span> нь дөрвөн бодит тоо бөгөөд <span class="math inline">\(a = b\)</span>, <span class="math inline">\(c = d\)</span> гэдгийг мэдэж байна гэж үзье. Дээрх дөрвөн аксиомыг ашиглан <span class="math inline">\(a + d = b + c\)</span> гэж дүгнэ.</li>
+</ul>
+
+
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Илүү нарийн хэлбэл, чөлөөт хувьсагчгүй өгүүлбэрүүд л үнэн эсвэл худал байна. Чөлөөт хувьсагчийн тухай бид энэ хавсралтын дараа ярина.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./11.html" class="pagination-link" aria-label="Риманы интеграл">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Риманы интеграл</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./append-b.html" class="pagination-link" aria-label="Хавсралт B. Аравтын систем">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Хавсралт B. Аравтын систем</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
