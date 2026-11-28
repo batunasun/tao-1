@@ -4,16 +4,24 @@ project:
 lang: mn
 
 book:
-  title: "Номын гарчиг"
-  subtitle: "Дэд гарчиг"
-  author: "Д.Батнасан"
+  title: "Анализ I"
+  #subtitle: "Дэд гарчиг"
+  #author: "Д.Батнасан"
   #cover-image: images/cover.png
   #favicon: images/must-logo.png
-  sidebar:
-    logo: images/must-logo.png
+  #sidebar:
+  #  logo: images/must-logo.png
   chapters:
     - index.qmd
-    #- 01-introduction.qmd
+    - 1.qmd
+    - 2.qmd
+    - 3.qmd
+    - 4.qmd
+    - 5.qmd
+    - 6.qmd
+    - 7.qmd
+    - 8.qmd
+    - 9.qmd
     #- appendix.qmd
 
 format:
