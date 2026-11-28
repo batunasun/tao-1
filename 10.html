@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; Функцийн уламжлал – Анализ I</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./9.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Функцийн уламжлал</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Анализ I</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Анхны хэвлэлийн өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Удиртгал</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Эхнээс нь эхлэх нь: Натурал тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Олонлогийн онол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Бүхэл ба рационал тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Бодит тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Дарааллын хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Төгсгөлгүй олонлогууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\mathbf{R}\)</span> дээрх тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Функцийн уламжлал</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#үндсэн-тодорхойлолтууд" id="toc-үндсэн-тодорхойлолтууд" class="nav-link active" data-scroll-target="#үндсэн-тодорхойлолтууд"><span class="header-section-number">10.1</span> Үндсэн тодорхойлолтууд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-10.1" id="toc-дасгалууд-10.1" class="nav-link" data-scroll-target="#дасгалууд-10.1">Дасгалууд — 10.1</a></li>
+  </ul></li>
+  <li><a href="#локал-максимум-локал-минимум-ба-уламжлал" id="toc-локал-максимум-локал-минимум-ба-уламжлал" class="nav-link" data-scroll-target="#локал-максимум-локал-минимум-ба-уламжлал"><span class="header-section-number">10.2</span> 10.2. Локал максимум, локал минимум ба уламжлал</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-10.2" id="toc-дасгалууд-10.2" class="nav-link" data-scroll-target="#дасгалууд-10.2">Дасгалууд — 10.2</a></li>
+  </ul></li>
+  <li><a href="#монотон-функцүүд-ба-уламжлал" id="toc-монотон-функцүүд-ба-уламжлал" class="nav-link" data-scroll-target="#монотон-функцүүд-ба-уламжлал"><span class="header-section-number">10.3</span> 10.3. Монотон функцүүд ба уламжлал</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-10.3" id="toc-дасгалууд-10.3" class="nav-link" data-scroll-target="#дасгалууд-10.3">Дасгалууд — 10.3</a></li>
+  </ul></li>
+  <li><a href="#урвуу-функц-ба-уламжлал" id="toc-урвуу-функц-ба-уламжлал" class="nav-link" data-scroll-target="#урвуу-функц-ба-уламжлал"><span class="header-section-number">10.4</span> 10.4. Урвуу функц ба уламжлал</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-10.4" id="toc-дасгалууд-10.4" class="nav-link" data-scroll-target="#дасгалууд-10.4">Дасгалууд — 10.4</a></li>
+  </ul></li>
+  <li><a href="#лопиталийн-дүрэм" id="toc-лопиталийн-дүрэм" class="nav-link" data-scroll-target="#лопиталийн-дүрэм"><span class="header-section-number">10.5</span> 10.5. Лопиталийн дүрэм</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-10.5" id="toc-дасгалууд-10.5" class="nav-link" data-scroll-target="#дасгалууд-10.5">Дасгалууд — 10.5</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Функцийн уламжлал</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="үндсэн-тодорхойлолтууд" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="үндсэн-тодорхойлолтууд"><span class="header-section-number">10.1</span> Үндсэн тодорхойлолтууд</h2>
+<p>Одоо бид тооцооллын онолыг нухацтай эхлүүлж, уламжлалын ойлголтоос эхэлье. Одоо бид уламжлалыг геометрийн тодорхойлолт болох шүргэгч ашиглахаас ялгаатайгаар, хязгаар ашиглан аналитик байдлаар тодорхойлж чадна. Аналитик байдлаар ажиллахын давуу тал нь: (а) бид геометрийн аксиомуудыг мэдэх шаардлагагүй, (б) эдгээр тодорхойлолтыг олон хувьсагчийн функцүүд эсвэл скаляр биш вектор утгатай функцүүдэд тохируулан өөрчилж болно. Түүнчлэн гурваас дээш хэмжээст орон зайд геометрийн зөн совиндоо найдах нь хэцүү болдог. (Харин эсрэгээрээ, аналитик нарийн байдлын туршлагаа ашиглан геометрийн зөн совингоо ийм хийсвэр орчинд өргөтгөж болно; өмнө дурдсанчлан, эдгээр хоёр үзэл бодол бие биенээ нөхдөг бөгөөд эсрэгцдэггүй.)</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 10.1.1 (Цэг дээрх уламжлалтай байдал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(x_0 \in X\)</span> нь <span class="math inline">\(X\)</span>-ийн хязгаарын цэг байх <span class="math inline">\(X\)</span>-ийн элемент, <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь функц байг. Хэрэв <span class="math display">\[\lim_{x \to x_0; \, x \in X \setminus \{x_0\}} \frac{f(x) - f(x_0)}{x - x_0}\]</span> хязгаар ямар нэг бодит <span class="math inline">\(L\)</span> рүү нийлбэл, бид <span class="math inline">\(f\)</span> нь <span class="math inline">\(X\)</span> дээр <span class="math inline">\(x_0\)</span> цэг дээр <strong>уламжлалтай</strong> ба <strong>уламжлал нь <span class="math inline">\(L\)</span></strong> гээд <span class="math inline">\(f'(x_0) := L\)</span> гэж бичнэ. Хэрэв хязгаар оршин байхгүй, эсвэл <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(X\)</span>-ийн элемент биш эсвэл <span class="math inline">\(X\)</span>-ийн хязгаарын цэг биш бол бид <span class="math inline">\(f'(x_0)\)</span>-ийг тодорхойлогдоогүй орхиж, <span class="math inline">\(f\)</span> нь <span class="math inline">\(X\)</span> дээр <span class="math inline">\(x_0\)</span> цэг дээр <strong>уламжлалгүй</strong> гэнэ.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 10.1.2.</strong> Бидэнд <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(X \setminus \{x_0\}\)</span>-д наалдамхай байхын тулд <span class="math inline">\(x_0\)</span> нь хязгаарын цэг байх шаардлагатайг анхаар; эс бөгөөс <span class="math display">\[\lim_{x \to x_0; \, x \in X \setminus \{x_0\}} \frac{f(x) - f(x_0)}{x - x_0}\]</span> хязгаар автоматаар тодорхойлогдоогүй болно. Ялангуяа бид тусгаарлагдсан цэг дээр функцийн уламжлалыг тодорхойлдоггүй; жишээлбэл, <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span>, <span class="math inline">\(f(x) := x^2\)</span> функцийг <span class="math inline">\(X := [1, 2] \cup \{3\}\)</span> муж дээр хязгаарлавал тэр функц <span class="math inline">\(3\)</span> цэг дээр уламжлалгүй болно. (Гэхдээ доорх Дасгал 10.1.1-ийг үзнэ үү.) Практикт <span class="math inline">\(X\)</span> муж нь бараг үргэлж завсар байх бөгөөд Лемм 9.1.21-ээр <span class="math inline">\(X\)</span>-ийн бүх <span class="math inline">\(x_0\)</span> элемент автоматаар хязгаарын цэг болох тул бид эдгээр асуудалд их санаа зовох шаардлагагүй.</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 10.1.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := x^2\)</span> функц, <span class="math inline">\(x_0\)</span> нь дурын бодит тоо байг. <span class="math inline">\(f\)</span> нь <span class="math inline">\(\mathbf{R}\)</span> дээр <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай эсэхийг харахын тулд бид <span class="math display">\[\lim_{x \to x_0; \, x \in \mathbf{R} \setminus \{x_0\}} \frac{f(x) - f(x_0)}{x - x_0}
+= \lim_{x \to x_0; \, x \in \mathbf{R} \setminus \{x_0\}} \frac{x^2 - x_0^2}{x - x_0}\]</span> хязгаарыг тооцоолно. Бид хүртвэрийг <span class="math inline">\(x^2 - x_0^2 = (x - x_0)(x + x_0)\)</span> гэж үржигдэхүүн болгон задалж болно. <span class="math inline">\(x \in \mathbf{R} \setminus \{x_0\}\)</span> тул бид <span class="math inline">\(x - x_0\)</span> үржигдэхүүнийг хурааж, дээрх хязгаарыг <span class="math display">\[\lim_{x \to x_0; \, x \in \mathbf{R} \setminus \{x_0\}} (x + x_0)\]</span> гэж бичиж болно; хязгаарын хуулиудаар энэ нь <span class="math inline">\(2x_0\)</span>-той тэнцүү. Иймд <span class="math inline">\(f(x)\)</span> функц <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай бөгөөд тэндхийн уламжлал нь <span class="math inline">\(2x_0\)</span> байна.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 10.1.4.</strong> Энэ нь өчүүхэн зүйл боловч дурдах нь зүйтэй: хэрэв <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math inline">\(g : X \to \mathbf{R}\)</span> нь <span class="math inline">\(f\)</span>-тэй ижил (ө.х. бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(g(x) = f(x)\)</span>) бол <span class="math inline">\(g\)</span> нь мөн <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math inline">\(g'(x_0) = f'(x_0)\)</span> (яагаад?). Харин хэрэв <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> хоёр функц зөвхөн <span class="math inline">\(x_0\)</span> цэг дээр ижил утгатай, ө.х. <span class="math inline">\(g(x_0) = f(x_0)\)</span> бол энэ нь <span class="math inline">\(g'(x_0) = f'(x_0)\)</span> гэдгийг заавал дагуулахгүй. (Эсрэг жишээ харж байна уу?) Иймд хоёр функц бүхэл мужид тэнцүү байх ба зөвхөн нэг цэг дээр тэнцүү байх хоёрын хооронд том ялгаа бий.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 10.1.5.</strong> Заримдаа <span class="math inline">\(f'\)</span>-ийн оронд <span class="math inline">\(\frac{df}{dx}\)</span> гэж бичдэг. Энэ тэмдэглэгээ нь мэдээж маш танил бөгөөд тохиромжтой боловч бага зэрэг болгоомжтой байх хэрэгтэй, учир нь <span class="math inline">\(x\)</span> нь <span class="math inline">\(f\)</span>-ийн оролтыг төлөөлөх цор ганц хувьсагч байх үед л үүнийг ашиглах нь аюулгүй; эс бөгөөс олон төрлийн төвөгтэй асуудалд орж болно. Жишээлбэл, <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span>, <span class="math inline">\(f(x) := x^2\)</span> функцийн уламжлал <span class="math inline">\(\frac{df}{dx} = 2x\)</span> боловч <span class="math inline">\(g : \mathbf{R} \to \mathbf{R}\)</span>, <span class="math inline">\(g(y) := y^2\)</span> функцийн хувьд <span class="math inline">\(y\)</span> ба <span class="math inline">\(x\)</span> нь бие даасан хувьсагчид гэж үзвэл <span class="math inline">\(\frac{dg}{dx} = 0\)</span> мэт харагдана; гэхдээ <span class="math inline">\(g\)</span> ба <span class="math inline">\(f\)</span> нь яг ижил функц юм. Энэ нь төөрөгдөл үүсгэх боломжтой тул бид <span class="math inline">\(\frac{df}{dx}\)</span> тэмдэглэгээг төөрөгдөл үүсгэж болзошгүй газраас зайлсхийнэ. (Энэ төөрөгдөл олон хувьсагчийн тооцоололд улам дорддог бөгөөд <span class="math inline">\(\frac{\partial f}{\partial x}\)</span> гэсэн стандарт тэмдэглэгээ ноцтой хоёрдмол утга үүсгэж болно. Эдгээр хоёрдмол утгыг шийдвэрлэх аргууд бий, ялангуяа вектор талбарын дагуух уламжлал гэсэн ойлголтыг оруулснаар, гэхдээ энэ нь энэ номын хүрээнээс гадуур.)</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 10.1.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := |x|\)</span> функц, <span class="math inline">\(x_0 = 0\)</span> байг. <span class="math inline">\(f\)</span> нь <span class="math inline">\(\mathbf{R}\)</span> дээр <span class="math inline">\(0\)</span> цэг дээр уламжлалтай эсэхийг харахын тулд бид <span class="math display">\[\lim_{x \to 0; \, x \in \mathbf{R} \setminus \{0\}} \frac{f(x) - f(0)}{x - 0}
+= \lim_{x \to 0; \, x \in \mathbf{R} \setminus \{0\}} \frac{|x|}{x}\]</span> хязгаарыг тооцоолно. Одоо зүүн ба баруун хязгаарыг авч үзье. Баруун хязгаар нь <span class="math display">\[\lim_{x \to 0; \, x \in (0, \infty)} \frac{|x|}{x}
+= \lim_{x \to 0; \, x \in (0, \infty)} \frac{x}{x}
+= \lim_{x \to 0; \, x \in (0, \infty)} 1 = 1,\]</span> харин зүүн хязгаар нь <span class="math display">\[\lim_{x \to 0; \, x \in (-\infty, 0)} \frac{|x|}{x}
+= \lim_{x \to 0; \, x \in (-\infty, 0)} \frac{-x}{x}
+= \lim_{x \to 0; \, x \in (-\infty, 0)} (-1) = -1\]</span> байна; эдгээр хязгаар хоорондоо тохирохгүй байна. Иймд <span class="math inline">\(\lim_{x \to 0; \, x \in \mathbf{R} \setminus \{0\}} \frac{|x|}{x}\)</span> оршин байхгүй бөгөөд <span class="math inline">\(f\)</span> нь <span class="math inline">\(\mathbf{R}\)</span> дээр <span class="math inline">\(0\)</span> цэг дээр уламжлалгүй. Гэхдээ <span class="math inline">\(f\)</span>-ийг <span class="math inline">\([0, \infty)\)</span> дээр хязгаарлавал үүссэн <span class="math inline">\(f|_{[0, \infty)}\)</span> функц нь <span class="math inline">\([0, \infty)\)</span> дээр <span class="math inline">\(0\)</span> цэг дээр уламжлалтай, уламжлал нь <span class="math inline">\(1\)</span> байна: <span class="math display">\[\lim_{x \to 0; \, x \in [0, \infty) \setminus \{0\}} \frac{f(x) - f(0)}{x - 0}
+= \lim_{x \to 0; \, x \in (0, \infty)} \frac{|x|}{x} = 1.\]</span> Үүнтэй адилаар <span class="math inline">\(f\)</span>-ийг <span class="math inline">\((-\infty, 0]\)</span> дээр хязгаарлавал үүссэн <span class="math inline">\(f|_{(-\infty, 0]}\)</span> функц нь <span class="math inline">\((-\infty, 0]\)</span> дээр <span class="math inline">\(0\)</span> цэг дээр уламжлалтай, уламжлал нь <span class="math inline">\(-1\)</span> байна. Иймд функц уламжлалгүй байсан ч функцийн тодорхойлогдох мужийг хязгаарлах замаар заримдаа уламжлалтай байдлыг сэргээж болно.</p>
+</div>
+</div>
+<p>Хэрэв функц <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай бол тэр нь <span class="math inline">\(x_0\)</span>-ийн ойролцоо ойролцоогоор шугаман байна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 10.1.7 (Ньютоны ойролцоолол)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(x_0 \in X\)</span> нь <span class="math inline">\(X\)</span>-ийн хязгаарын цэг, <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь функц, <span class="math inline">\(L\)</span> нь бодит тоо байг. Тэгвэл дараах өгүүлбэрүүд логикийн хувьд эквивалент байна:</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(f\)</span> нь <span class="math inline">\(X\)</span> дээр <span class="math inline">\(x_0\)</span> цэг дээр <span class="math inline">\(L\)</span> уламжлалтай.</li>
+<li><strong>(б)</strong> Дурын <span class="math inline">\(\varepsilon &gt; 0\)</span>-ийн хувьд <span class="math inline">\(x \in X\)</span> нь <span class="math inline">\(x_0\)</span>-д <span class="math inline">\(\delta\)</span>-ойр байх бүрд <span class="math inline">\(f(x)\)</span> нь <span class="math inline">\(f(x_0) + L(x - x_0)\)</span>-д <span class="math inline">\(\varepsilon|x - x_0|\)</span>-ойр байхаар <span class="math inline">\(\delta &gt; 0\)</span> оршин байна; ө.х. <span class="math display">\[|f(x) - (f(x_0) + L(x - x_0))| \le \varepsilon|x - x_0|\]</span> нь <span class="math inline">\(x \in X\)</span> ба <span class="math inline">\(|x - x_0| \le \delta\)</span> байх бүрд биелнэ.</li>
+</ul>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 10.1.8.</strong> Ньютоны ойролцоолол нь дифференциал ба интеграл тооцооллыг үндэслэгчдийн нэг болох агуу эрдэмтэн, математикч Исаак Ньютон (1642–1727)-ын нэрэмжит юм.</p>
+</blockquote>
+<p><strong>Баталгаа.</strong> Дасгал 10.1.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 10.1.9.</strong> Бид Өгүүлбэр 10.1.7-г илүү чөлөөтэйгээр ингэж хэлж болно: хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай бол <span class="math inline">\(f(x) \approx f(x_0) + f'(x_0)(x - x_0)\)</span> гэсэн ойролцоолол биелэх ба эсрэгээрээ мөн адил.</p>
+</blockquote>
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span>, <span class="math inline">\(f(x) := |x|\)</span> функцийн жишээнээс харвал функц нэг цэг дээр тасралтгүй байх боловч тэр цэг дээр уламжлалгүй байж болно. Харин эсрэг нь үнэн:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 10.1.10 (Уламжлалтай байдал нь тасралтгүй байдлыг дагуулна)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(x_0 \in X\)</span> нь <span class="math inline">\(X\)</span>-ийн хязгаарын цэг, <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь функц байг. Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай бол <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр тасралтгүй байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 10.1.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 10.1.11 (Муж дээрх уламжлалтай байдал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь функц байг. Хэрэв <span class="math inline">\(X\)</span>-ийн хязгаарын цэг <span class="math inline">\(x_0\)</span> бүрийн хувьд <span class="math inline">\(f\)</span> нь <span class="math inline">\(X\)</span> дээр <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай бол <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(X\)</span> дээр <strong>уламжлалтай</strong> гэнэ.</p>
+</div>
+</div>
+<p>Өгүүлбэр 10.1.10 ба дээрх тодорхойлолт, мөн функц нь өөрийн тодорхойлогдох мужийн тусгаарлагдсан цэг бүр дээр автоматаар тасралтгүй байдаг гэдгээс шууд дараах мөрдөлгөө гарна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 10.1.12
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь <span class="math inline">\(X\)</span> дээр уламжлалтай функц байг. Тэгвэл <span class="math inline">\(f\)</span> нь <span class="math inline">\(X\)</span> дээр мөн тасралтгүй байна.</p>
+</div>
+</div>
+<p>Одоо бид та бүхний мэддэг уламжлалын үндсэн шинж чанаруудыг томьёолъё.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 10.1.13 (Дифференциал тооцоолол)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(x_0 \in X\)</span> нь <span class="math inline">\(X\)</span>-ийн хязгаарын цэг, <span class="math inline">\(f : X \to \mathbf{R}\)</span> ба <span class="math inline">\(g : X \to \mathbf{R}\)</span> нь функцүүд байг.</p>
+<ul>
+<li><strong>(а)</strong> Хэрэв <span class="math inline">\(f\)</span> нь тогтмол функц, ө.х. бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(f(x) = c\)</span> байх бодит <span class="math inline">\(c\)</span> оршин байвал <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math inline">\(f'(x_0) = 0\)</span>.</li>
+<li><strong>(б)</strong> Хэрэв <span class="math inline">\(f\)</span> нь ижилтгэл функц, ө.х. бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(f(x) = x\)</span> бол <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math inline">\(f'(x_0) = 1\)</span>.</li>
+<li><strong>(в)</strong> (Нийлбэрийн дүрэм) Хэрэв <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай бол <span class="math inline">\(f + g\)</span> нь мөн <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math inline">\((f + g)'(x_0) = f'(x_0) + g'(x_0)\)</span>.</li>
+<li><strong>(г)</strong> (Үржвэрийн дүрэм) Хэрэв <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай бол <span class="math inline">\(fg\)</span> нь мөн <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math inline">\((fg)'(x_0) = f'(x_0)g(x_0) + f(x_0)g'(x_0)\)</span>.</li>
+<li><strong>(д)</strong> Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math inline">\(c\)</span> нь бодит тоо бол <span class="math inline">\(cf\)</span> нь мөн <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math inline">\((cf)'(x_0) = cf'(x_0)\)</span>.</li>
+<li><strong>(е)</strong> (Ялгаврын дүрэм) Хэрэв <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай бол <span class="math inline">\(f - g\)</span> нь мөн <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math inline">\((f - g)'(x_0) = f'(x_0) - g'(x_0)\)</span>.</li>
+<li><strong>(ж)</strong> Хэрэв <span class="math inline">\(g\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math inline">\(g\)</span> нь <span class="math inline">\(X\)</span> дээр тэг биш (ө.х. бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(g(x) \neq 0\)</span>) бол <span class="math inline">\(1/g\)</span> нь мөн <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math display">\[\left(\frac{1}{g}\right)'(x_0) = -\frac{g'(x_0)}{g(x_0)^2}.\]</span></li>
+<li><strong>(з)</strong> (Ногдврын дүрэм) Хэрэв <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math inline">\(g\)</span> нь <span class="math inline">\(X\)</span> дээр тэг биш бол <span class="math inline">\(f/g\)</span> нь мөн <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math display">\[\left(\frac{f}{g}\right)'(x_0) = \frac{f'(x_0)g(x_0) - f(x_0)g'(x_0)}{g(x_0)^2}.\]</span></li>
+</ul>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 10.1.14.</strong> Үржвэрийн дүрмийг мөн Готфрид Лейбниц (1646–1716)-ийн нэрэмжит <strong>Лейбницийн дүрэм</strong> гэдэг; тэрээр Ньютоны хажуугаар дифференциал ба интеграл тооцооллыг үндэслэгч байсан.</p>
+</blockquote>
+<p><strong>Баталгаа.</strong> Дасгал 10.1.4-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Та бүхний сайн мэддэгчлэн, дээрх дүрмүүд нь олон уламжлалыг хялбар тооцоолох боломж олгодог. Жишээлбэл, хэрэв <span class="math inline">\(f : \mathbf{R} \setminus \{1\} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := \frac{x - 2}{x - 1}\)</span> функц бол дээрх дүрмүүдийг ашиглан бүх <span class="math inline">\(x_0 \in \mathbf{R} \setminus \{1\}\)</span>-ийн хувьд <span class="math inline">\(f'(x_0) = \frac{1}{(x_0 - 1)^2}\)</span> гэдгийг харуулахад амархан. (Яагаад? <span class="math inline">\(\mathbf{R} \setminus \{1\}\)</span>-ийн <span class="math inline">\(x_0\)</span> цэг бүр <span class="math inline">\(\mathbf{R} \setminus \{1\}\)</span>-ийн хязгаарын цэг гэдгийг анхаар.)</p>
+<p>Уламжлалтай функцүүдийн өөр нэг үндсэн шинж чанар нь дараах байдалтай байна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 10.1.15 (Гинжин дүрэм)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X, Y\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлогууд, <span class="math inline">\(x_0 \in X\)</span> нь <span class="math inline">\(X\)</span>-ийн хязгаарын цэг, <span class="math inline">\(y_0 \in Y\)</span> нь <span class="math inline">\(Y\)</span>-ийн хязгаарын цэг байг. <span class="math inline">\(f : X \to Y\)</span> нь <span class="math inline">\(f(x_0) = y_0\)</span> байх, <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай функц байг. <span class="math inline">\(g : Y \to \mathbf{R}\)</span> нь <span class="math inline">\(y_0\)</span> цэг дээр уламжлалтай функц гэж үзье. Тэгвэл <span class="math inline">\(g \circ f : X \to \mathbf{R}\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math display">\[(g \circ f)'(x_0) = g'(y_0)f'(x_0).\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 10.1.7-г үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 10.1.16
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(f : \mathbf{R} \setminus \{1\} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := \frac{x - 2}{x - 1}\)</span> функц, <span class="math inline">\(g : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(g(y) := y^2\)</span> функц бол <span class="math inline">\((g \circ f)(x) = \left(\frac{x - 2}{x - 1}\right)^2\)</span> байх ба гинжин дүрмээр <span class="math display">\[(g \circ f)'(x_0) = 2\left(\frac{x_0 - 2}{x_0 - 1}\right)\frac{1}{(x_0 - 1)^2}\]</span> болно.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 10.1.17.</strong> Хэрэв <span class="math inline">\(f(x)\)</span>-ийн оронд <span class="math inline">\(y\)</span>, <span class="math inline">\(g(y)\)</span>-ийн оронд <span class="math inline">\(z\)</span> гэж бичвэл гинжин дүрмийг <span class="math inline">\(\frac{dz}{dx} = \frac{dz}{dy}\frac{dy}{dx}\)</span> гэсэн илүү харагдахуйц хэлбэрээр бичиж болно. Гэхдээ энэ тэмдэглэгээ нь төөрөгдүүлэх боломжтой (жишээлбэл, энэ нь хамааралтай ба бие даасан хувьсагчийн ялгааг, ялангуяа <span class="math inline">\(y\)</span>-ийн хувьд бүдгэрүүлдэг) бөгөөд <span class="math inline">\(dz\)</span>, <span class="math inline">\(dy\)</span>, <span class="math inline">\(dx\)</span> хэмжигдэхүүнүүдийг бодит тоо мэт үйлдэж болно гэсэн буруу ойлголтод хүргэдэг. Харин эдгээр хэмжигдэхүүн нь бодит тоо биш (үнэндээ бид тэдгээрт ямар ч утга өгөөгүй) бөгөөд тэдгээрийг бодит тоо мэт үйлдэх нь ирээдүйд асуудалд хүргэж болно. Жишээлбэл, хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(t\)</span>-ээс хамаарах <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>-ээс хамаардаг бол олон хувьсагчийн гинжин дүрэм нь <span class="math inline">\(\frac{df}{dt} = \frac{\partial f}{\partial x_1}\frac{dx_1}{dt} + \frac{\partial f}{\partial x_2}\frac{dx_2}{dt}\)</span> гэж баталдаг боловч <span class="math inline">\(df\)</span>, <span class="math inline">\(dt\)</span> гэх мэтийг бодит тоо мэт үйлдвэл энэ дүрэм эргэлзээтэй мэт санагдаж болно. Хэрэв хүн юу хийж байгаагаа мэддэг бол <span class="math inline">\(dy\)</span>, <span class="math inline">\(dx\)</span> гэх мэтийг “хязгааргүй бага бодит тоо” гэж үзэж болно, гэхдээ дөнгөж анализ судалж эхэлж буй хүнд би энэ аргыг, ялангуяа хатуу ажиллахыг хүсвэл, зөвлөхгүй. (Олон хувьсагчийн тооцоололд ч гэсэн энэ бүгдийг хатуу болгох арга бий, гэхдээ энэ нь шүргэгч векторын болон уламжлалын буулгалтын ойлголтыг шаарддаг бөгөөд энэ номын хүрээнээс гадуур.)</p>
+</blockquote>
+<section id="дасгалууд-10.1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-10.1">Дасгалууд — 10.1</h3>
+<ul>
+<li><strong>Дасгал 10.1.1.</strong> <span class="math inline">\(X\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(X\)</span>-ийн хязгаарын цэг, <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай функц байг. <span class="math inline">\(Y \subseteq X\)</span> нь <span class="math inline">\(x_0 \in Y\)</span> байх ба <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(Y\)</span>-ийн хязгаарын цэг байх олонлог байг. <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(Y\)</span> дээрх <span class="math inline">\(f|_Y : Y \to \mathbf{R}\)</span> хязгаарлалт нь мөн <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай бөгөөд <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(x_0\)</span> цэг дээрх уламжлалтай ижил уламжлалтай гэдгийг батал. Энэ нь Тэмдэглэл 10.1.2 дахь хэлэлцүүлэлттэй зөрчилдөхгүй байгаа шалтгааныг тайлбарла.</li>
+<li><strong>Дасгал 10.1.2.</strong> Өгүүлбэр 10.1.7-г батал. <em>(Зөвлөмж: <span class="math inline">\(x = x_0\)</span> ба <span class="math inline">\(x \neq x_0\)</span> гэсэн тохиолдлуудыг тус тусад нь авч үзэх хэрэгтэй.)</em></li>
+<li><strong>Дасгал 10.1.3.</strong> Өгүүлбэр 10.1.10-ыг батал. <em>(Зөвлөмж: хязгаарын хуулиудыг (Өгүүлбэр 9.3.14) ашиглах эсвэл Өгүүлбэр 10.1.7-ыг ашигла.)</em></li>
+<li><strong>Дасгал 10.1.4.</strong> Теорем 10.1.13-ыг батал. <em>(Зөвлөмж: Өгүүлбэр 9.3.14 дахь хязгаарын хуулиудыг ашигла. Энэ теоремын өмнөх хэсгүүдийг ашиглан дараагийнхыг батал. Үржвэрийн дүрмийн хувьд <span class="math display">\[f(x)g(x) - f(x_0)g(x_0) = f(x)g(x) - f(x)g(x_0) + f(x)g(x_0) - f(x_0)g(x_0) = f(x)(g(x) - g(x_0)) + (f(x) - f(x_0))g(x_0)\]</span> гэсэн ижилтгэлийг ашигла; завсрын гишүүнийг нэмж, хасах энэ аргыг заримдаа “зуучлагч” арга гэдэг бөгөөд анализд маш хэрэгтэй.)</em></li>
+<li><strong>Дасгал 10.1.5.</strong> <span class="math inline">\(n\)</span> нь натурал тоо, <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := x^n\)</span> функц байг. <span class="math inline">\(f\)</span> нь <span class="math inline">\(\mathbf{R}\)</span> дээр уламжлалтай ба бүх <span class="math inline">\(x \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(f'(x) = nx^{n-1}\)</span> гэдгийг харуул; <span class="math inline">\(n = 0\)</span> үед <span class="math inline">\(nx^{n-1}\)</span> нь <span class="math inline">\(0\)</span> гэж үзнэ. <em>(Зөвлөмж: Теорем 10.1.13 ба индукцийг ашигла.)</em></li>
+<li><strong>Дасгал 10.1.6.</strong> <span class="math inline">\(n\)</span> нь сөрөг бүхэл тоо, <span class="math inline">\(f : \mathbf{R} \setminus \{0\} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := x^n\)</span> функц байг. <span class="math inline">\(f\)</span> нь <span class="math inline">\(\mathbf{R} \setminus \{0\}\)</span> дээр уламжлалтай ба бүх <span class="math inline">\(x \in \mathbf{R} \setminus \{0\}\)</span>-ийн хувьд <span class="math inline">\(f'(x) = nx^{n-1}\)</span> гэдгийг харуул. <em>(Зөвлөмж: Теорем 10.1.13 ба Дасгал 10.1.5-ыг ашигла.)</em></li>
+<li><strong>Дасгал 10.1.7.</strong> Теорем 10.1.15-ыг батал. <em>(Зөвлөмж: нэг арга нь Ньютоны ойролцоолол болох Өгүүлбэр 10.1.7-ыг ашиглах юм. Өөр нэг арга нь Өгүүлбэр 9.3.9 ба Өгүүлбэр 10.1.10-ыг ашиглан энэ бодлогыг дарааллын хязгаарын бодлого болгон хувиргах юм; гэхдээ сүүлийн аргаар <span class="math inline">\(f'(x_0) = 0\)</span> тохиолдлыг тусад нь авч үзэх шаардлагатай, учир нь тэр тохиолдолд тэгээр хуваах нарийн асуудал гарч болно.)</em></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="локал-максимум-локал-минимум-ба-уламжлал" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="локал-максимум-локал-минимум-ба-уламжлал"><span class="header-section-number">10.2</span> 10.2. Локал максимум, локал минимум ба уламжлал</h2>
+<p>Та бүхний үндсэн тооцооллын хичээлээс мэддэгчлэн, уламжлал ашиглах нэг нийтлэг хэрэглээ бол максимум ба минимумыг олох явдал юм. Одоо бид энэ материалыг дахин, гэхдээ энэ удаад хатуу чанд байдлаар танилцуулна.</p>
+<p><span class="math inline">\(f : X \to \mathbf{R}\)</span> функц <span class="math inline">\(x_0 \in X\)</span> цэг дээр максимум эсвэл минимум авах ойлголтыг Тодорхойлолт 9.6.5-д тодорхойлсон. Одоо бид энэ тодорхойлолтыг локал болгоно:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 10.2.1 (Локал максимум ба локал минимум)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь функц, <span class="math inline">\(x_0 \in X\)</span> байг. Хэрэв <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(X \cap (x_0 - \delta, x_0 + \delta)\)</span> дээрх <span class="math inline">\(f|_{X \cap (x_0 - \delta, x_0 + \delta)}\)</span> хязгаарлалт <span class="math inline">\(x_0\)</span> цэг дээр максимум авдаг байх <span class="math inline">\(\delta &gt; 0\)</span> оршин байвал <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр <strong>локал максимум</strong> авна гэнэ. Хэрэв <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(X \cap (x_0 - \delta, x_0 + \delta)\)</span> дээрх <span class="math inline">\(f|_{X \cap (x_0 - \delta, x_0 + \delta)}\)</span> хязгаарлалт <span class="math inline">\(x_0\)</span> цэг дээр минимум авдаг байх <span class="math inline">\(\delta &gt; 0\)</span> оршин байвал <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр <strong>локал минимум</strong> авна гэнэ.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 10.2.2.</strong> Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр максимум авбал заримдаа үүнийг энд тодорхойлсон локал максимумаас ялгахын тулд <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр <strong>глобал максимум</strong> авна гэж хэлдэг. Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр глобал максимум авбал энэ <span class="math inline">\(x_0\)</span> цэг дээр локал максимум ч авна. Минимумын хувьд ч мөн адил.</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 10.2.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := x^2 - x^4\)</span> функц байг. Энэ функц <span class="math inline">\(0\)</span> цэг дээр глобал минимум авдаггүй, учир нь жишээлбэл <span class="math inline">\(f(2) = -12 &lt; 0 = f(0)\)</span>; гэхдээ <span class="math inline">\(0\)</span> цэг дээр локал минимум авна. Үнэхээр, <span class="math inline">\(\delta := 1\)</span> гэж сонгож, <span class="math inline">\(f\)</span>-ийг <span class="math inline">\((-1, 1)\)</span> завсар дээр хязгаарлавал бүх <span class="math inline">\(x \in (-1, 1)\)</span>-ийн хувьд <span class="math inline">\(x^4 \le x^2\)</span> ба улмаар <span class="math inline">\(f(x) = x^2 - x^4 \ge 0 = f(0)\)</span> байх тул <span class="math inline">\(f|_{(-1, 1)}\)</span> нь <span class="math inline">\(0\)</span> цэг дээр (глобал) минимумтай байна.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 10.2.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{Z} \to \mathbf{R}\)</span> нь зөвхөн бүхэл тоонууд дээр тодорхойлогдсон <span class="math inline">\(f(x) = x\)</span> функц байг. Тэгвэл <span class="math inline">\(f\)</span> нь глобал максимум ч, глобал минимум ч авдаггүй (яагаад?), харин бүхэл <span class="math inline">\(n\)</span> бүр дээр локал максимум ба локал минимум хоёуланг нь авна (яагаад?).</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 10.2.5.</strong> Хэрэв <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь <span class="math inline">\(x_0 \in X\)</span> цэг дээр локал максимум авч, <span class="math inline">\(Y \subseteq X\)</span> нь <span class="math inline">\(x_0\)</span>-ийг агуулсан дэд олонлог бол <span class="math inline">\(f|_Y : Y \to \mathbf{R}\)</span> хязгаарлалт нь мөн <span class="math inline">\(x_0\)</span> цэг дээр локал максимум авна (яагаад?). Минимумын хувьд ч мөн адил.</p>
+</blockquote>
+<p>Локал максимум, минимум ба уламжлалын хоорондын холбоо нь дараах байдалтай байна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 10.2.6 (Локал экстремум нь стационар)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a &lt; b\)</span> нь бодит тоонууд, <span class="math inline">\(f : (a, b) \to \mathbf{R}\)</span> нь функц байг. Хэрэв <span class="math inline">\(x_0 \in (a, b)\)</span>, <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай, мөн <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр локал максимум эсвэл локал минимумын аль нэгийг авбал <span class="math inline">\(f'(x_0) = 0\)</span> байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 10.2.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Энэ өгүүлбэр ажиллахын тулд <span class="math inline">\(f\)</span> нь уламжлалтай байх ёстойг анхаар; Дасгал 10.2.2-ыг үзнэ үү. Мөн нээлттэй <span class="math inline">\((a, b)\)</span> завсрыг хаалттай <span class="math inline">\([a, b]\)</span> завсраар сольсон тохиолдолд энэ өгүүлбэр ажиллахгүй. Жишээлбэл, <span class="math inline">\(f : [1, 2] \to \mathbf{R}\)</span>, <span class="math inline">\(f(x) := x\)</span> функц нь <span class="math inline">\(x_0 = 2\)</span> цэг дээр локал максимум, <span class="math inline">\(x_0 = 1\)</span> цэг дээр локал минимумтай (үнэндээ эдгээр локал экстремум нь глобал экстремум), гэхдээ хоёр цэг дээр уламжлал нь <span class="math inline">\(f'(x_0) = 1\)</span> бөгөөд <span class="math inline">\(0\)</span> биш. Иймд уламжлал тэг биш байсан ч завсрын төгсгөлийн цэгүүд локал максимум эсвэл минимум байж болно. Эцэст нь, энэ өгүүлбэрийн эсрэг нь худал (Дасгал 10.2.3).</p>
+<p>Өгүүлбэр 10.2.6-г максимумын зарчимтай нэгтгэснээр дараах теоремыг гаргаж болно:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 10.2.7 (Роллийн теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a &lt; b\)</span> нь бодит тоонууд, <span class="math inline">\(g : [a, b] \to \mathbf{R}\)</span> нь <span class="math inline">\([a, b]\)</span> дээр тасралтгүй, <span class="math inline">\((a, b)\)</span> дээр уламжлалтай функц байг. Мөн <span class="math inline">\(g(a) = g(b)\)</span> гэж үзье. Тэгвэл <span class="math inline">\(g'(x) = 0\)</span> байх <span class="math inline">\(x \in (a, b)\)</span> оршин байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 10.2.4-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 10.2.8.</strong> Бид зөвхөн <span class="math inline">\(g\)</span> нь нээлттэй <span class="math inline">\((a, b)\)</span> завсар дээр уламжлалтай гэж үзэж байгааг анхаар; мэдээж хэрэв <span class="math inline">\(g\)</span> нь хаалттай <span class="math inline">\([a, b]\)</span> завсар дээр уламжлалтай гэж үзвэл теорем мөн биелнэ, учир нь <span class="math inline">\([a, b]\)</span> нь <span class="math inline">\((a, b)\)</span>-ээс том.</p>
+</blockquote>
+<p>Роллийн теорем нь чухал мөрдөлгөөтэй.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 10.2.9 (Дундаж утгын теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a &lt; b\)</span> нь бодит тоонууд, <span class="math inline">\(f : [a, b] \to \mathbf{R}\)</span> нь <span class="math inline">\([a, b]\)</span> дээр тасралтгүй, <span class="math inline">\((a, b)\)</span> дээр уламжлалтай функц байг. Тэгвэл <span class="math display">\[f'(x) = \frac{f(b) - f(a)}{b - a}\]</span> байх <span class="math inline">\(x \in (a, b)\)</span> оршин байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 10.2.5-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-10.2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-10.2">Дасгалууд — 10.2</h3>
+<ul>
+<li><strong>Дасгал 10.2.1.</strong> Өгүүлбэр 10.2.6-г батал.</li>
+<li><strong>Дасгал 10.2.2.</strong> <span class="math inline">\((-1, 1) \to \mathbf{R}\)</span> буулгах, тасралтгүй, <span class="math inline">\(0\)</span> цэг дээр глобал максимум авдаг боловч <span class="math inline">\(0\)</span> цэг дээр уламжлалгүй <span class="math inline">\(f\)</span> функцийн жишээ гарга. Энэ нь Өгүүлбэр 10.2.6-тай зөрчилдөхгүй байгаа шалтгааныг тайлбарла.</li>
+<li><strong>Дасгал 10.2.3.</strong> <span class="math inline">\((-1, 1) \to \mathbf{R}\)</span> буулгах, уламжлалтай, <span class="math inline">\(0\)</span> цэг дээр уламжлал нь <span class="math inline">\(0\)</span>-тэй тэнцүү боловч <span class="math inline">\(0\)</span> нь локал минимум ч, локал максимум ч биш <span class="math inline">\(f\)</span> функцийн жишээ гарга. Энэ нь Өгүүлбэр 10.2.6-тай зөрчилдөхгүй байгаа шалтгааныг тайлбарла.</li>
+<li><strong>Дасгал 10.2.4.</strong> Теорем 10.2.7-г батал. <em>(Зөвлөмж: максимумын зарчим болох Өгүүлбэр 9.6.7, дараа нь Өгүүлбэр 10.2.6-г ашигла. Максимумын зарчим нь максимум эсвэл минимум нь нээлттэй <span class="math inline">\((a, b)\)</span> завсар дотор байх эсвэл <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> төгсгөлийн цэгүүдийн аль нэг дээр байх эсэхийг хэлж өгөхгүй тул тохиолдлуудад хувааж, <span class="math inline">\(g(a) = g(b)\)</span> нөхцлийг ямар нэг байдлаар ашиглах хэрэгтэй.)</em></li>
+<li><strong>Дасгал 10.2.5.</strong> Теорем 10.2.7-г ашиглан Мөрдөлгөө 10.2.9-ийг батал. <em>(Зөвлөмж: тохирох бодит <span class="math inline">\(c\)</span>-ийн хувьд <span class="math inline">\(f(x) - cx\)</span> хэлбэрийн функцийг авч үз.)</em></li>
+<li><strong>Дасгал 10.2.6.</strong> <span class="math inline">\(M &gt; 0\)</span>, <span class="math inline">\(f : [a, b] \to \mathbf{R}\)</span> нь <span class="math inline">\([a, b]\)</span> дээр тасралтгүй, <span class="math inline">\((a, b)\)</span> дээр уламжлалтай, мөн бүх <span class="math inline">\(x \in (a, b)\)</span>-ийн хувьд <span class="math inline">\(|f'(x)| \le M\)</span> (ө.х. <span class="math inline">\(f\)</span>-ийн уламжлал зааглагдсан) функц байг. Дурын <span class="math inline">\(x, y \in [a, b]\)</span>-ийн хувьд <span class="math inline">\(|f(x) - f(y)| \le M|x - y|\)</span> тэнцэтгэлгүй байдал биелэхийг харуул. <em>(Зөвлөмж: дундаж утгын теорем (Мөрдөлгөө 10.2.9)-ыг <span class="math inline">\(f\)</span>-ийн тохирох хязгаарлалтад хэрэглэ.)</em> <span class="math inline">\(|f(x) - f(y)| \le M|x - y|\)</span> хязгаарыг хангадаг функцүүдийг <strong>Липшицын тогтмол <span class="math inline">\(M\)</span>-тай Липшиц тасралтгүй функцүүд</strong> гэдэг; иймд энэ дасгал нь зааглагдсан уламжлалтай функцүүд Липшиц тасралтгүй байдгийг харуулна.</li>
+<li><strong>Дасгал 10.2.7.</strong> <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f'\)</span> зааглагдсан уламжлалтай функц байг. <span class="math inline">\(f\)</span> нь жигд тасралтгүй гэдгийг харуул. <em>(Зөвлөмж: өмнөх дасгалыг ашигла.)</em></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="монотон-функцүүд-ба-уламжлал" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="монотон-функцүүд-ба-уламжлал"><span class="header-section-number">10.3</span> 10.3. Монотон функцүүд ба уламжлал</h2>
+<p>Та бүхний энгийн тооцооллын хичээлээр эерэг уламжлал нь өсөх функцийг, сөрөг уламжлал нь буурах функцийг илэрхийлдэг гэсэн мэдэгдэлтэй таарч байсан байх. Энэ мэдэгдэл бүрэн нарийн биш боловч үнэндээ нэлээд ойрхон; одоо бид эдгээр мэдэгдлийн нарийн хувилбарыг доор өгүүлэв.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 10.3.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(x_0 \in X\)</span> нь <span class="math inline">\(X\)</span>-ийн хязгаарын цэг, <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь функц байг. Хэрэв <span class="math inline">\(f\)</span> нь монотон өсөх ба <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай бол <span class="math inline">\(f'(x_0) \ge 0\)</span>. Хэрэв <span class="math inline">\(f\)</span> нь монотон буурах ба <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай бол <span class="math inline">\(f'(x_0) \le 0\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 10.3.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 10.3.2.</strong> Бид <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай гэж үзэх ёстой; үргэлж уламжлалтай байдаггүй монотон функцүүд бий (Дасгал 10.3.2-ыг үзнэ үү), мэдээж хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалгүй бол <span class="math inline">\(f'(x_0) \ge 0\)</span> эсвэл <span class="math inline">\(f'(x_0) \le 0\)</span> гэж дүгнэж чадахгүй.</p>
+</blockquote>
+<p>Хэрэв <span class="math inline">\(f\)</span> нь хатуу монотон өсөх ба <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай бол уламжлал нь зүгээр сөрөг биш байхын оронд хатуу эерэг байна гэж энгийнээр таамаглаж болох юм. Харамсалтай нь энэ нь үргэлж тийм байдаггүй (Дасгал 10.3.3).</p>
+<p>Нөгөө талаас, бидэнд эсрэг чиглэлийн үр дүн бий: хэрэв функц хатуу эерэг уламжлалтай бол тэр нь заавал хатуу монотон өсөх байна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 10.3.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a &lt; b\)</span>, <span class="math inline">\(f : [a, b] \to \mathbf{R}\)</span> нь уламжлалтай функц байг. Хэрэв бүх <span class="math inline">\(x \in [a, b]\)</span>-ийн хувьд <span class="math inline">\(f'(x) &gt; 0\)</span> бол <span class="math inline">\(f\)</span> нь хатуу монотон өсөх байна. Хэрэв бүх <span class="math inline">\(x \in [a, b]\)</span>-ийн хувьд <span class="math inline">\(f'(x) &lt; 0\)</span> бол <span class="math inline">\(f\)</span> нь хатуу монотон буурах байна. Хэрэв бүх <span class="math inline">\(x \in [a, b]\)</span>-ийн хувьд <span class="math inline">\(f'(x) = 0\)</span> бол <span class="math inline">\(f\)</span> нь тогтмол функц байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 10.3.4-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-10.3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-10.3">Дасгалууд — 10.3</h3>
+<ul>
+<li><strong>Дасгал 10.3.1.</strong> Өгүүлбэр 10.3.1-ийг батал.</li>
+<li><strong>Дасгал 10.3.2.</strong> <span class="math inline">\((-1, 1) \to \mathbf{R}\)</span> буулгах, тасралтгүй ба монотон өсөх боловч <span class="math inline">\(0\)</span> цэг дээр уламжлалгүй <span class="math inline">\(f\)</span> функцийн жишээ гарга. Энэ нь Өгүүлбэр 10.3.1-тэй зөрчилдөхгүй байгаа шалтгааныг тайлбарла.</li>
+<li><strong>Дасгал 10.3.3.</strong> <span class="math inline">\(\mathbf{R} \to \mathbf{R}\)</span> буулгах, хатуу монотон өсөх ба уламжлалтай, <span class="math inline">\(0\)</span> цэг дээр уламжлал нь <span class="math inline">\(0\)</span> байх <span class="math inline">\(f\)</span> функцийн жишээ гарга. Энэ нь Өгүүлбэр 10.3.1 эсвэл Өгүүлбэр 10.3.3-тай зөрчилдөхгүй байгаа шалтгааныг тайлбарла. <em>(Зөвлөмж: Дасгал 10.2.3-ыг үз.)</em></li>
+<li><strong>Дасгал 10.3.4.</strong> Өгүүлбэр 10.3.3-ыг батал. <em>(Зөвлөмж: танд одоохондоо интеграл эсвэл тооцооллын үндсэн теорем байхгүй тул эдгээр хэрэгслийг ашиглаж болохгүй. Харин дундаж утгын теорем болох Мөрдөлгөө 10.2.9-өөр дамжуулан ажиллаж болно.)</em></li>
+<li><strong>Дасгал 10.3.5.</strong> <span class="math inline">\(X \subseteq \mathbf{R}\)</span> дэд олонлог ба <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь <span class="math inline">\(X\)</span> дээр уламжлалтай, бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(f'(x) &gt; 0\)</span> боловч <span class="math inline">\(f\)</span> нь хатуу монотон өсөх биш функц байх жишээ гарга. <em>(Зөвлөмж: энд нөхцлүүд Өгүүлбэр 10.3.3-ынхаас бага зэрэг өөр байна. Ялгаа нь юу вэ, тэр ялгааг хэрхэн ашиглаж жишээ гаргах вэ?)</em></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="урвуу-функц-ба-уламжлал" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="урвуу-функц-ба-уламжлал"><span class="header-section-number">10.4</span> 10.4. Урвуу функц ба уламжлал</h2>
+<p>Одоо бид дараах асуултыг тавьж байна: хэрэв <span class="math inline">\(f : X \to Y\)</span> функц уламжлалтай бөгөөд <span class="math inline">\(f^{-1} : Y \to X\)</span> урвуу функцтэй бол <span class="math inline">\(f^{-1}\)</span>-ийн уламжлалтай байдлын талаар юу хэлж болох вэ? Энэ нь олон хэрэглээнд, жишээлбэл <span class="math inline">\(f(x) := x^{1/n}\)</span> функцийг уламжлахыг хүсвэл, ашигтай байх болно.</p>
+<p>Бид эхлээд нэг урьдчилсан үр дүнгээр эхэлье.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 10.4.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X, Y\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлогууд, <span class="math inline">\(f : X \to Y\)</span> нь урвуулагдах функц, урвуу нь <span class="math inline">\(f^{-1} : Y \to X\)</span> байг. <span class="math inline">\(x_0 \in X\)</span> ба <span class="math inline">\(y_0 \in Y\)</span> нь харгалзан <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>-ийн хязгаарын цэгүүд ба <span class="math inline">\(y_0 = f(x_0)\)</span> (энэ нь мөн <span class="math inline">\(x_0 = f^{-1}(y_0)\)</span> гэсэн үг) гэж үзье. Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math inline">\(f^{-1}\)</span> нь <span class="math inline">\(y_0\)</span> цэг дээр уламжлалтай бол <span class="math display">\[(f^{-1})'(y_0) = \frac{1}{f'(x_0)}.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Гинжин дүрмээр (Теорем 10.1.15) <span class="math display">\[(f^{-1} \circ f)'(x_0) = (f^{-1})'(y_0)f'(x_0).\]</span> Гэхдээ <span class="math inline">\(f^{-1} \circ f\)</span> нь <span class="math inline">\(X\)</span> дээрх ижилтгэл функц тул Теорем 10.1.13(б)-өөр <span class="math inline">\((f^{-1} \circ f)'(x_0) = 1\)</span>. Эндээс батламж гарна. <span class="math inline">\(\square\)</span></p>
+<p>Лемм 10.4.1-ийн нэгэн тусгай мөрдөлгөө нь дараах байдалтай байна: хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай ба <span class="math inline">\(f'(x_0) = 0\)</span> бол <span class="math inline">\(f^{-1}\)</span> нь <span class="math inline">\(y_0 = f(x_0)\)</span> цэг дээр уламжлалтай байж чадахгүй, учир нь <span class="math inline">\(1/f'(x_0)\)</span> тодорхойлогдоогүй. Жишээлбэл, <span class="math inline">\(g : [0, \infty) \to [0, \infty)\)</span>, <span class="math inline">\(g(y) := y^{1/3}\)</span> функц <span class="math inline">\(0\)</span> цэг дээр уламжлалтай байж чадахгүй, учир нь энэ функц нь <span class="math inline">\(f : [0, \infty) \to [0, \infty)\)</span>, <span class="math inline">\(f(x) := x^3\)</span> функцийн урвуу <span class="math inline">\(g = f^{-1}\)</span> бөгөөд <span class="math inline">\(f\)</span> нь <span class="math inline">\(f^{-1}(0) = 0\)</span> цэг дээр <span class="math inline">\(0\)</span> уламжлалтай.</p>
+<p>Хэрэв <span class="math inline">\(y = f(x)\)</span> гэж бичвэл <span class="math inline">\(x = f^{-1}(y)\)</span> байх бөгөөд Лемм 10.4.1-ийн дүгнэлтийг илүү сэтгэл татам байдлаар <span class="math inline">\(dx/dy = 1/(dy/dx)\)</span> гэж бичиж болно. Гэхдээ өмнө дурдсанчлан энэ бичиглэл нь тохиромжтой, санахад хялбар боловч болгоомжгүй хэрэглэвэл төөрөгдүүлж, алдаа гаргаж болно (ялангуяа олон хувьсагчийн тооцоололд ажиллаж эхлэх үед).</p>
+<p>Лемм 10.4.1 нь функцийн урвууг хэрхэн уламжлах вэ гэсэн асуултад хариулж байгаа мэт боловч нэг чухал дутагдалтай: лемм нь <span class="math inline">\(f^{-1}\)</span> нь уламжлалтай гэж урьдчилан үзсэн тохиолдолд л ажиллана. Иймд хэрэв <span class="math inline">\(f^{-1}\)</span> уламжлалтай гэдгийг аль хэдийн мэдэхгүй бол <span class="math inline">\(f^{-1}\)</span>-ийн уламжлалыг тооцоолохдоо Лемм 10.4.1-ийг ашиглаж чадахгүй.</p>
+<p>Харин дараах сайжруулсан хувилбар нь <span class="math inline">\(f^{-1}\)</span>-д тавих шаардлагыг уламжлалтай байдлаас тасралтгүй байдал болгон сулруулснаар үүнийг нөхнө.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 10.4.2 (Урвуу функцийн теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X, Y\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлогууд, <span class="math inline">\(f : X \to Y\)</span> нь урвуулагдах функц, урвуу нь <span class="math inline">\(f^{-1} : Y \to X\)</span> байг. <span class="math inline">\(x_0 \in X\)</span> ба <span class="math inline">\(y_0 \in Y\)</span> нь харгалзан <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>-ийн хязгаарын цэгүүд бөгөөд <span class="math inline">\(f(x_0) = y_0\)</span> гэж үзье. Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай, <span class="math inline">\(f^{-1}\)</span> нь <span class="math inline">\(y_0\)</span> цэг дээр тасралтгүй, <span class="math inline">\(f'(x_0) \neq 0\)</span> бол <span class="math inline">\(f^{-1}\)</span> нь <span class="math inline">\(y_0\)</span> цэг дээр уламжлалтай ба <span class="math display">\[(f^{-1})'(y_0) = \frac{1}{f'(x_0)}.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Бид <span class="math display">\[\lim_{y \to y_0; \, y \in Y \setminus \{y_0\}} \frac{f^{-1}(y) - f^{-1}(y_0)}{y - y_0} = \frac{1}{f'(x_0)}\]</span> гэдгийг харуулах ёстой. Өгүүлбэр 9.3.9-өөр <span class="math inline">\(Y \setminus \{y_0\}\)</span>-ийн элементүүдээс тогтох, <span class="math inline">\(y_0\)</span> рүү нийлэх дурын <span class="math inline">\((y_n)_{n=1}^\infty\)</span> дарааллын хувьд <span class="math display">\[\lim_{n \to \infty} \frac{f^{-1}(y_n) - f^{-1}(y_0)}{y_n - y_0} = \frac{1}{f'(x_0)}\]</span> гэдгийг харуулахад хангалттай.</p>
+<p>Үүнийг батлахын тулд <span class="math inline">\(x_n := f^{-1}(y_n)\)</span> гэж тавьж үзье. Тэгвэл <span class="math inline">\((x_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(X \setminus \{x_0\}\)</span> доторх дараалал болно. (Яагаад? <span class="math inline">\(f^{-1}\)</span> нь биектив буулгалт гэдгийг анхаар.) <span class="math inline">\(f^{-1}\)</span> нь таамаглалаар тасралтгүй тул <span class="math inline">\(n \to \infty\)</span> үед <span class="math inline">\(x_n = f^{-1}(y_n)\)</span> нь <span class="math inline">\(f^{-1}(y_0) = x_0\)</span> рүү нийлнэ. Иймд <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай тул (Өгүүлбэр 9.3.9-ийг дахин ашиглавал) <span class="math display">\[\lim_{n \to \infty} \frac{f(x_n) - f(x_0)}{x_n - x_0} = f'(x_0).\]</span> Гэхдээ <span class="math inline">\(x_n \neq x_0\)</span> ба <span class="math inline">\(f\)</span> нь биектив тул <span class="math inline">\(\frac{f(x_n) - f(x_0)}{x_n - x_0}\)</span> бутархай нь тэг биш. Мөн таамаглалаар <span class="math inline">\(f'(x_0)\)</span> нь тэг биш. Иймд хязгаарын хуулиудаар <span class="math display">\[\lim_{n \to \infty} \frac{x_n - x_0}{f(x_n) - f(x_0)} = \frac{1}{f'(x_0)}.\]</span> Гэхдээ <span class="math inline">\(x_n = f^{-1}(y_n)\)</span> ба <span class="math inline">\(x_0 = f^{-1}(y_0)\)</span> тул <span class="math display">\[\lim_{n \to \infty} \frac{f^{-1}(y_n) - f^{-1}(y_0)}{y_n - y_0} = \frac{1}{f'(x_0)}\]</span> болно; энэ нь хүссэн үр дүн юм. <span class="math inline">\(\square\)</span></p>
+<p>Бид урвуу функцийн теоремын зарим хэрэглээг доорх дасгалуудад өгнө.</p>
+<section id="дасгалууд-10.4" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-10.4">Дасгалууд — 10.4</h3>
+<ul>
+<li><strong>Дасгал 10.4.1.</strong> <span class="math inline">\(n \ge 1\)</span> нь натурал тоо, <span class="math inline">\(g : (0, \infty) \to (0, \infty)\)</span> нь <span class="math inline">\(g(x) := x^{1/n}\)</span> функц байг. (а) <span class="math inline">\(g\)</span> нь <span class="math inline">\((0, \infty)\)</span> дээр тасралтгүй гэдгийг харуул. <em>(Зөвлөмж: Өгүүлбэр 9.4.11-ийг ашигла.)</em> (б) <span class="math inline">\(g\)</span> нь <span class="math inline">\((0, \infty)\)</span> дээр уламжлалтай ба бүх <span class="math inline">\(x \in (0, \infty)\)</span>-ийн хувьд <span class="math inline">\(g'(x) = \frac{1}{n}x^{\frac{1}{n} - 1}\)</span> гэдгийг харуул. <em>(Зөвлөмж: урвуу функцийн теорем ба (а)-ыг ашигла.)</em></li>
+<li><strong>Дасгал 10.4.2.</strong> <span class="math inline">\(q\)</span> нь рационал тоо, <span class="math inline">\(f : (0, \infty) \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) = x^q\)</span> функц байг. (а) <span class="math inline">\(f\)</span> нь <span class="math inline">\((0, \infty)\)</span> дээр уламжлалтай ба <span class="math inline">\(f'(x) = qx^{q-1}\)</span> гэдгийг харуул. <em>(Зөвлөмж: Дасгал 10.4.1 ба Теорем 10.1.13, Теорем 10.1.15 дахь дифференциал тооцооллын хуулиудыг ашигла.)</em> (б) Рационал <span class="math inline">\(q\)</span> бүрийн хувьд <span class="math inline">\(\lim_{x \to 1; \, x \in (0, \infty) \setminus \{1\}} \frac{x^q - 1}{x - 1} = q\)</span> гэдгийг харуул. <em>(Зөвлөмж: (а) ба Тодорхойлолт 10.1.1-ийг ашигла. Өөр нэг арга нь дараагийн хэсэг дэх Лопиталийн дүрмийг ашиглах юм.)</em></li>
+<li><strong>Дасгал 10.4.3.</strong> <span class="math inline">\(\alpha\)</span> нь бодит тоо, <span class="math inline">\(f : (0, \infty) \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) = x^\alpha\)</span> функц байг. (а) <span class="math inline">\(\lim_{x \to 1; \, x \in (0, \infty) \setminus \{1\}} \frac{x^\alpha - 1}{x - 1} = \alpha\)</span> гэдгийг харуул. <em>(Зөвлөмж: Дасгал 10.4.2 ба харьцуулалтын зарчмыг ашигла; баруун ба зүүн хязгаарыг тусад нь авч үзэх шаардлагатай байж магадгүй. Өгүүлбэр 5.4.14 ч хэрэг болж болно.)</em> (б) <span class="math inline">\(f\)</span> нь <span class="math inline">\((0, \infty)\)</span> дээр уламжлалтай ба <span class="math inline">\(f'(x) = \alpha x^{\alpha - 1}\)</span> гэдгийг харуул. <em>(Зөвлөмж: (а), зэрэгт дэвшүүлэх үйлдлийн хуулиуд (Өгүүлбэр 6.7.3) ба Тодорхойлолт 10.1.1-ийг ашигла.)</em></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="лопиталийн-дүрэм" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="лопиталийн-дүрэм"><span class="header-section-number">10.5</span> 10.5. Лопиталийн дүрэм</h2>
+<p>Эцэст нь бид та бүхний сайн мэддэг нэг дүрмийн хувилбарыг танилцуулъя.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 10.5.1 (Лопиталийн дүрэм I)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(f : X \to \mathbf{R}\)</span> ба <span class="math inline">\(g : X \to \mathbf{R}\)</span> нь функцүүд, <span class="math inline">\(x_0 \in X\)</span> нь <span class="math inline">\(X\)</span>-ийн хязгаарын цэг байг. <span class="math inline">\(f(x_0) = g(x_0) = 0\)</span>, <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр уламжлалтай, гэхдээ <span class="math inline">\(g'(x_0) \neq 0\)</span> гэж үзье. Тэгвэл <span class="math inline">\(x \in (X \cap (x_0 - \delta, x_0 + \delta)) \setminus \{x_0\}\)</span> бүрийн хувьд <span class="math inline">\(g(x) \neq 0\)</span> байх <span class="math inline">\(\delta &gt; 0\)</span> оршин байх ба <span class="math display">\[\lim_{x \to x_0; \, x \in (X \cap (x_0 - \delta, x_0 + \delta)) \setminus \{x_0\}} \frac{f(x)}{g(x)} = \frac{f'(x_0)}{g'(x_0)}.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 10.5.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Энд <span class="math inline">\(\delta\)</span>-ийн орших нь бага зэрэг хачирхалтай санагдаж болох ч энэ нь зайлшгүй шаардлагатай, учир нь <span class="math inline">\(g(x)\)</span> нь <span class="math inline">\(x_0\)</span>-ээс бусад цэгүүд дээр тэг болж болох бөгөөд тэгвэл <span class="math inline">\(\frac{f(x)}{g(x)}\)</span> ногдвор <span class="math inline">\(X \setminus \{x_0\}\)</span>-ийн бүх цэг дээр тодорхойлогдохгүй байж болно.</p>
+<p>Лопиталийн дүрмийн илүү нарийн хувилбар нь дараах байдалтай байна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 10.5.2 (Лопиталийн дүрэм II)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a &lt; b\)</span> нь бодит тоонууд, <span class="math inline">\(f : [a, b] \to \mathbf{R}\)</span> ба <span class="math inline">\(g : [a, b] \to \mathbf{R}\)</span> нь <span class="math inline">\([a, b]\)</span> дээр тасралтгүй, <span class="math inline">\((a, b)\)</span> дээр уламжлалтай функцүүд байг. <span class="math inline">\(f(a) = g(a) = 0\)</span>, <span class="math inline">\(g'\)</span> нь <span class="math inline">\((a, b)\)</span> дээр тэг биш (ө.х. бүх <span class="math inline">\(x \in (a, b)\)</span>-ийн хувьд <span class="math inline">\(g'(x) \neq 0\)</span>), мөн <span class="math inline">\(\lim_{x \to a; \, x \in (a, b)} \frac{f'(x)}{g'(x)}\)</span> хязгаар оршин байх ба <span class="math inline">\(L\)</span>-тэй тэнцүү гэж үзье. Тэгвэл бүх <span class="math inline">\(x \in (a, b)\)</span>-ийн хувьд <span class="math inline">\(g(x) \neq 0\)</span> байх ба <span class="math inline">\(\lim_{x \to a; \, x \in (a, b)} \frac{f(x)}{g(x)}\)</span> хязгаар оршин байх ба <span class="math inline">\(L\)</span>-тэй тэнцүү.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 10.5.3.</strong> Энэ өгүүлбэр зөвхөн <span class="math inline">\(a\)</span>-ийн баруун талын хязгаарыг авч үздэг боловч <span class="math inline">\(a\)</span>-ийн зүүн талын хязгаар эсвэл <span class="math inline">\(a\)</span>-ийн хоёр талын хязгаарын хувьд ижил төстэй өгүүлбэрийг амархан томьёолж, баталж болно. Маш албан бусаар хэлбэл, өгүүлбэр нь <span class="math display">\[\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}\]</span> гэж баталж байна, гэхдээ Лопиталийн дүрмийг хэрэглэхийн өмнө өгүүлбэрийн бүх нөхцөл, ялангуяа <span class="math inline">\(f(a) = g(a) = 0\)</span> ба баруун гар талын хязгаар оршин байх нөхцөл биелж байгаа эсэхийг шалгах ёстой.</p>
+</blockquote>
+<p><strong>Баталгаа (заавал бус).</strong> Бид эхлээд бүх <span class="math inline">\(x \in (a, b]\)</span>-ийн хувьд <span class="math inline">\(g(x) \neq 0\)</span> гэдгийг харуулъя. Зөрчилд хүргэхийн тулд зарим <span class="math inline">\(x \in (a, b]\)</span> үед <span class="math inline">\(g(x) = 0\)</span> гэж үзье. Гэхдээ <span class="math inline">\(g(a)\)</span> ч мөн тэг тул Роллийн теоремыг ашиглан зарим <span class="math inline">\(a &lt; y &lt; x\)</span> байх <span class="math inline">\(y\)</span>-ийн хувьд <span class="math inline">\(g'(y) = 0\)</span> гэж олно; энэ нь <span class="math inline">\(g'\)</span> нь <span class="math inline">\((a, b)\)</span> дээр тэг биш гэсэн таамаглалтай зөрчилдөж байна.</p>
+<p>Одоо <span class="math inline">\(\lim_{x \to a; \, x \in (a, b)} \frac{f(x)}{g(x)} = L\)</span> гэдгийг харуулъя. Өгүүлбэр 9.3.9-өөр <span class="math inline">\((a, b]\)</span>-ийн утгуудыг авч, <span class="math inline">\(a\)</span> рүү нийлэх дурын <span class="math inline">\((x_n)_{n=1}^\infty\)</span> дарааллын хувьд <span class="math display">\[\lim_{n \to \infty} \frac{f(x_n)}{g(x_n)} = L\]</span> гэдгийг харуулахад хангалттай.</p>
+<p>Нэг <span class="math inline">\(x_n\)</span>-ийг авч үзээд <span class="math inline">\(h_n : [a, x_n] \to \mathbf{R}\)</span> функцийг <span class="math display">\[h_n(x) := f(x)g(x_n) - g(x)f(x_n)\]</span> гэж тодорхойлъё. <span class="math inline">\(h_n\)</span> нь <span class="math inline">\([a, x_n]\)</span> дээр тасралтгүй, <span class="math inline">\(a\)</span> ба <span class="math inline">\(x_n\)</span> хоёр цэг дээр <span class="math inline">\(0\)</span>-тэй тэнцүү, <span class="math inline">\((a, x_n)\)</span> дээр уламжлалтай ба уламжлал нь <span class="math display">\[h_n'(x) = f'(x)g(x_n) - g'(x)f(x_n)\]</span> байна. (<span class="math inline">\(f(x_n)\)</span> ба <span class="math inline">\(g(x_n)\)</span> нь <span class="math inline">\(x\)</span>-ийн хувьд тогтмол гэдгийг анхаар.) Роллийн теоремоор <span class="math inline">\(h_n'(y_n) = 0\)</span> байх <span class="math inline">\(y_n \in (a, x_n)\)</span> олдох ба үүнээс <span class="math display">\[\frac{f(x_n)}{g(x_n)} = \frac{f'(y_n)}{g'(y_n)}\]</span> гарна. Бүх <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(y_n \in (a, x_n)\)</span> байх ба <span class="math inline">\(x_n\)</span> нь <span class="math inline">\(a\)</span> рүү нийлэх тул шахалтын шалгуураар (Мөрдөлгөө 6.4.14) <span class="math inline">\(y_n\)</span> ч мөн <span class="math inline">\(a\)</span> рүү нийлнэ. Иймд <span class="math inline">\(\frac{f'(y_n)}{g'(y_n)}\)</span> нь <span class="math inline">\(L\)</span> рүү нийлэх ба улмаар <span class="math inline">\(\frac{f(x_n)}{g(x_n)}\)</span> ч мөн <span class="math inline">\(L\)</span> рүү нийлнэ; энэ нь хүссэн үр дүн юм. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-10.5" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-10.5">Дасгалууд — 10.5</h3>
+<ul>
+<li><strong>Дасгал 10.5.1.</strong> Өгүүлбэр 10.5.1-ийг батал. <em>(Зөвлөмж: <span class="math inline">\(x_0\)</span>-ийн ойролцоо <span class="math inline">\(g(x) \neq 0\)</span> гэдгийг харуулахдаа Ньютоны ойролцоолол (Өгүүлбэр 10.1.7)-ыг ашиглах нь зүйтэй. Өгүүлбэрийн үлдсэн хэсэгт хязгаарын хуулиуд, Өгүүлбэр 9.3.14-ийг ашигла.)</em></li>
+<li><strong>Дасгал 10.5.2.</strong> Жишээ 1.2.12 нь энэ хэсгийн аль ч өгүүлбэртэй зөрчилдөхгүй байгаа шалтгааныг тайлбарла.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./9.html" class="pagination-link" aria-label="$\mathbf{R}$ дээрх тасралтгүй функцүүд">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title"><span class="math inline">\(\mathbf{R}\)</span> дээрх тасралтгүй функцүүд</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
