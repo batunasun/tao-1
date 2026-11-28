@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Дарааллын хязгаар – Анализ I</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./7.html" rel="next">
+<link href="./5.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./6.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Дарааллын хязгаар</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Анализ I</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Анхны хэвлэлийн өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Удиртгал</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Эхнээс нь эхлэх нь: Натурал тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Олонлогийн онол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Бүхэл ба рационал тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Бодит тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Дарааллын хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">7.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">8.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">9.html</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#нийлэлт-ба-хязгаарын-хуулиуд" id="toc-нийлэлт-ба-хязгаарын-хуулиуд" class="nav-link active" data-scroll-target="#нийлэлт-ба-хязгаарын-хуулиуд"><span class="header-section-number">6.1</span> Нийлэлт ба хязгаарын хуулиуд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-6.1" id="toc-дасгалууд-6.1" class="nav-link" data-scroll-target="#дасгалууд-6.1">Дасгалууд — 6.1</a></li>
+  </ul></li>
+  <li><a href="#өргөтгөсөн-бодит-тоон-систем" id="toc-өргөтгөсөн-бодит-тоон-систем" class="nav-link" data-scroll-target="#өргөтгөсөн-бодит-тоон-систем"><span class="header-section-number">6.2</span> Өргөтгөсөн бодит тоон систем</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-6.2" id="toc-дасгалууд-6.2" class="nav-link" data-scroll-target="#дасгалууд-6.2">Дасгалууд — 6.2</a></li>
+  </ul></li>
+  <li><a href="#дарааллын-супремум-ба-инфимум" id="toc-дарааллын-супремум-ба-инфимум" class="nav-link" data-scroll-target="#дарааллын-супремум-ба-инфимум"><span class="header-section-number">6.3</span> Дарааллын супремум ба инфимум</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-6.3" id="toc-дасгалууд-6.3" class="nav-link" data-scroll-target="#дасгалууд-6.3">Дасгалууд — 6.3</a></li>
+  </ul></li>
+  <li><a href="#дээд-хязгаар-доод-хязгаар-ба-хязгаарын-цэгүүд" id="toc-дээд-хязгаар-доод-хязгаар-ба-хязгаарын-цэгүүд" class="nav-link" data-scroll-target="#дээд-хязгаар-доод-хязгаар-ба-хязгаарын-цэгүүд"><span class="header-section-number">6.4</span> Дээд хязгаар, доод хязгаар ба хязгаарын цэгүүд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-6.4" id="toc-дасгалууд-6.4" class="nav-link" data-scroll-target="#дасгалууд-6.4">Дасгалууд — 6.4</a></li>
+  </ul></li>
+  <li><a href="#зарим-стандарт-хязгаарууд" id="toc-зарим-стандарт-хязгаарууд" class="nav-link" data-scroll-target="#зарим-стандарт-хязгаарууд"><span class="header-section-number">6.5</span> Зарим стандарт хязгаарууд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-6.5" id="toc-дасгалууд-6.5" class="nav-link" data-scroll-target="#дасгалууд-6.5">Дасгалууд — 6.5</a></li>
+  </ul></li>
+  <li><a href="#дэд-дарааллууд" id="toc-дэд-дарааллууд" class="nav-link" data-scroll-target="#дэд-дарааллууд"><span class="header-section-number">6.6</span> Дэд дарааллууд</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Дарааллын хязгаар</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="нийлэлт-ба-хязгаарын-хуулиуд" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="нийлэлт-ба-хязгаарын-хуулиуд"><span class="header-section-number">6.1</span> Нийлэлт ба хязгаарын хуулиуд</h2>
+<p>Өмнөх бүлэгт бид бодит тоонуудыг рационал (Кошийн) дарааллуудын формал хязгаар болгон тодорхойлж, улмаар бодит тоонууд дээр төрөл бүрийн үйлдлүүдийг тодорхойлсон[cite: 146]. Гэсэн хэдий ч бүхэл тоонуудыг (эцсийн дүндээ формал ялгавруудыг бодит ялгавраар сольсон) болон рационал тоонуудыг (эцсийн дүндээ формал ногдворуудыг бодит ногдвороор сольсон) байгуулах ажлаасаа ялгаатай нь бид бодит тоонуудыг байгуулах ажлаа бүрэн дуусгаагүй, учир нь формал хязгаар <span class="math inline">\(\operatorname{LIM}_{n \to \infty} a_n\)</span>-ийг бодит хязгаар <span class="math inline">\(\lim_{n \to \infty} a_n\)</span>-ээр солих ажилд хараахан хүрээгүй байсан[cite: 146]. Үнэндээ бид хязгаарыг огт тодорхойлоогүй байгаа билээ[cite: 146]. Одоо үүнийг залруулах болно[cite: 146].</p>
+<p>Бид <span class="math inline">\(\varepsilon\)</span>-ойр дарааллууд гэх мэтийн ихэнх хэрэгслийг дахин давтахаас эхэлнэ — гэхдээ энэ удаад рационал тоонуудын бус харин <em>бодит</em> тоонуудын дарааллуудын хувьд хийнэ[cite: 146]. Иймд энэхүү хэлэлцүүлэг нь өмнөх бүлэгт бидний хийсэн зүйлсийг орлох болно[cite: 146]. Эхлээд бид бодит тоонуудын хувьд зайг тодорхойлъё[cite: 146]:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.1.1 (Хоёр бодит тооны хоорондох зай)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хоёр бодит тоо <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span> өгөгдсөн үед бид тэдгээрийн хоорондох <strong>зай</strong> <span class="math inline">\(d(x, y)\)</span>-ийг <span class="math inline">\(d(x, y) := |x - y|\)</span> гэж тодорхойлно[cite: 146].</p>
+</div>
+</div>
+<p>Энэ тодорхойлолт нь Тодорхойлолт 4.3.2-той нийцтэй байгаа нь тодорхой[cite: 146]. Цаашилбал, бодит тоонууд нь рационал тоонуудын хангадаг алгебрын бүх дүрмийг хангадаг тул Өгүүлбэр 4.3.3 нь рационал тоонуудын нэгэн адил бодит тоонуудын хувьд ч яг адилхан ажиллана[cite: 146].</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.1.2 (<span class="math inline">\(\varepsilon\)</span>-ойр бодит тоонууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\varepsilon &gt; 0\)</span> нь бодит тоо байг[cite: 146]. <span class="math inline">\(d(y, x) \le \varepsilon\)</span> биелж байх үед л бид <span class="math inline">\(x, y\)</span> хоёр бодит тоог <strong><span class="math inline">\(\varepsilon\)</span>-ойр</strong> (<span class="math inline">\(\varepsilon\)</span>-close) гэж хэлнэ[cite: 146].</p>
+</div>
+</div>
+<p>Дахин хэлэхэд, <span class="math inline">\(\varepsilon\)</span>-ойр байх энэхүү тодорхойлолт нь Тодорхойлолт 4.3.4-тэй нийцтэй байгаа нь тодорхой[cite: 146].</p>
+<p>Одоо <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь <em>бодит</em> тоонуудын дараалал байг; өөрөөр хэлбэл, бид <span class="math inline">\(n \ge m\)</span> байх бүхэл тоо <span class="math inline">\(n\)</span> бүрд <span class="math inline">\(a_n\)</span> бодит тоог онооно[cite: 146]. Эхлэх индекс <span class="math inline">\(m\)</span> нь ямар нэгэн бүхэл тоо байна; ихэвчлэн энэ нь <span class="math inline">\(1\)</span> байх боловч зарим тохиолдолд бид <span class="math inline">\(1\)</span>-ээс өөр ямар нэгэн индексээс эхэлнэ[cite: 146]. <em>(Энэ дарааллыг индекслэхэд ашигласан тэмдэглэгээний сонголт чухал биш; жишээлбэл бид <span class="math inline">\((a_k)_{k=m}^\infty\)</span>-ийг ашиглаж болох ба энэ нь <span class="math inline">\((a_n)_{n=m}^\infty\)</span>-тэй яг ижил дарааллыг илэрхийлнэ[cite: 146].)</em> Бид Кошийн дарааллын ойлголтыг өмнөхтэйгөө ижил аргаар тодорхойлж чадна[cite: 146].</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.1.3 (Бодит тоонуудын Кошийн дарааллууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\varepsilon &gt; 0\)</span> нь бодит тоо байг[cite: 147]. Ямар нэгэн бүхэл тоон индекс <span class="math inline">\(N\)</span>-ээс эхэлсэн бодит тоонуудын <span class="math inline">\((a_n)_{n=N}^\infty\)</span> дарааллыг <span class="math inline">\(j, k \ge N\)</span> бүрийн хувьд <span class="math inline">\(a_j\)</span> ба <span class="math inline">\(a_k\)</span> нь <span class="math inline">\(\varepsilon\)</span>-ойр байх үед л <strong><span class="math inline">\(\varepsilon\)</span>-тогтвортой</strong> (<span class="math inline">\(\varepsilon\)</span>-steady) гэнэ[cite: 147]. Ямар нэгэн бүхэл тоон индекс <span class="math inline">\(m\)</span>-ээс эхэлсэн <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дарааллыг <span class="math inline">\((a_n)_{n=N}^\infty\)</span> нь <span class="math inline">\(\varepsilon\)</span>-тогтвортой байхаар <span class="math inline">\(N \ge m\)</span> оршиж байх үед л <strong>эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-тогтвортой</strong> (eventually <span class="math inline">\(\varepsilon\)</span>-steady) гэнэ[cite: 147]. <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-тогтвортой байх үед л <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дарааллыг <strong>Кошийн дараалал</strong> (Cauchy sequence) гэнэ[cite: 147].</p>
+</div>
+</div>
+<p>Өөрөөр хэлбэл, бодит <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд бүх <span class="math inline">\(n, n' \ge N\)</span>-ийн хувьд <span class="math inline">\(|a_n - a_{n'}| \le \varepsilon\)</span> байх <span class="math inline">\(N \ge m\)</span> оршиж байвал бодит тоонуудын <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дараалал нь Кошийн дараалал болно[cite: 147]. Эдгээр тодорхойлолт нь рационал тоонуудын харгалзах тодорхойлолтуудтай (Тодорхойлолт 5.1.3, 5.1.6, 5.1.8) нийцтэй боловч Кошийн дарааллуудын хувьд нийцтэй байдлыг шалгахад бага зэрэг анхаарал шаардагдана[cite: 147].</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 6.1.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь ямар нэгэн бүхэл тоон индекс <span class="math inline">\(m\)</span>-ээс эхэлсэн рационал тоонуудын дараалал байг[cite: 147]. Тэгвэл <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь Тодорхойлолт 5.1.8-ын утгаар Кошийн дараалал байх нь Тодорхойлолт 6.1.3-ын утгаар Кошийн дараалал байхтай зайлшгүй бөгөөд хүрэлцээтэй[cite: 147].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Эхлээд <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь Тодорхойлолт 6.1.3-ын утгаар Кошийн дараалал гэж үзье; тэгвэл энэ нь <em>бодит</em> <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-тогтвортой байна[cite: 147]. Тухайлбал, энэ нь <em>рационал</em> <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-тогтвортой байх тул Тодорхойлолт 5.1.8-ын утгаар Кошийн дараалал болно[cite: 147].</p>
+<p>Одоо <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь Тодорхойлолт 5.1.8-ын утгаар Кошийн дараалал гэж үзье; тэгвэл энэ нь <em>рационал</em> <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-тогтвортой байна[cite: 147]. Хэрэв <span class="math inline">\(\varepsilon &gt; 0\)</span> нь бодит тоо бол Өгүүлбэр 5.4.12 ёсоор <span class="math inline">\(\varepsilon\)</span>-ээс бага байх рационал <span class="math inline">\(\varepsilon' &gt; 0\)</span> оршино[cite: 147]. <span class="math inline">\(\varepsilon'\)</span> нь рационал тул <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь эцсийн дүндээ <span class="math inline">\(\varepsilon'\)</span>-тогтвортой гэдгийг бид мэднэ; <span class="math inline">\(\varepsilon' &lt; \varepsilon\)</span> тул эндээс <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-тогтвортой болох нь мөрдөн гарна[cite: 147]. <span class="math inline">\(\varepsilon\)</span> нь дурын эерэг бодит тоо байсан тул <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь Тодорхойлолт 6.1.3-ын утгаар Кошийн дараалал болохыг ийнхүү харлаа[cite: 147]. <span class="math inline">\(\square\)</span></p>
+<p>Энэ өгүүлбэрийн ачаар бид Тодорхойлолт 5.1.8 болон Тодорхойлолт 6.1.3 хоёрын ялгаанд цаашид санаа зовохгүй бөгөөд Кошийн дарааллын ойлголтыг нэгдмэл ганц ойлголт гэж авч үзнэ[cite: 147].</p>
+<p>Одоо бид бодит тоонуудын дараалал ямар нэгэн <span class="math inline">\(L\)</span> хязгаар руу нийлэх гэдэг нь юу болох тухай ярилцъя[cite: 147].</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.1.5 (Дарааллын нийлэлт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\varepsilon &gt; 0\)</span> нь бодит тоо байг, мөн <span class="math inline">\(L\)</span> нь бодит тоо байг[cite: 147]. Бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд <span class="math inline">\(a_n\)</span> нь <span class="math inline">\(L\)</span>-д <span class="math inline">\(\varepsilon\)</span>-ойр байх, өөрөөр хэлбэл бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд <span class="math inline">\(|a_n - L| \le \varepsilon\)</span> байх үед л бодит тоонуудын <span class="math inline">\((a_n)_{n=N}^\infty\)</span> дарааллыг <strong><span class="math inline">\(L\)</span>-д <span class="math inline">\(\varepsilon\)</span>-ойр</strong> (<span class="math inline">\(\varepsilon\)</span>-close to <span class="math inline">\(L\)</span>) гэнэ[cite: 147]. <span class="math inline">\((a_n)_{n=N}^\infty\)</span> нь <span class="math inline">\(L\)</span>-д <span class="math inline">\(\varepsilon\)</span>-ойр байхаар <span class="math inline">\(N \ge m\)</span> оршиж байх үед л <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дарааллыг <strong><span class="math inline">\(L\)</span>-д эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-ойр</strong> (eventually <span class="math inline">\(\varepsilon\)</span>-close to <span class="math inline">\(L\)</span>) гэнэ[cite: 147]. Бодит <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math inline">\(L\)</span>-д эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-ойр байх үед л <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дарааллыг <strong><span class="math inline">\(L\)</span> рүү нийлнэ</strong> (converges to <span class="math inline">\(L\)</span>) гэнэ[cite: 147].</p>
+</div>
+</div>
+<p>Энд буй бүх тодорхойлолтыг задлаад нийлэлтийн ойлголтыг илүү шууд байдлаар бичиж болно; Дасгал 6.1.2-ыг үзнэ үү[cite: 147].</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.1.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[0.9, \, 0.99, \, 0.999, \, 0.9999, \dots\]</span> дараалал нь <span class="math inline">\(1\)</span>-д <span class="math inline">\(0.1\)</span>-ойр боловч дарааллын эхний элементээс болж <span class="math inline">\(1\)</span>-д <span class="math inline">\(0.01\)</span>-ойр биш[cite: 147, 148]. Гэсэн хэдий ч энэ нь <span class="math inline">\(1\)</span>-д эцсийн дүндээ <span class="math inline">\(0.01\)</span>-ойр байна[cite: 148]. Үнэндээ бодит <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд энэ дараалал <span class="math inline">\(1\)</span>-д эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-ойр байх тул <span class="math inline">\(1\)</span> рүү нийлнэ[cite: 148].</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 6.1.7 (Хязгаарын цор ганц байдал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь ямар нэгэн бүхэл тоон индекс <span class="math inline">\(m\)</span>-ээс эхэлсэн бодит дараалал байг ба <span class="math inline">\(L \neq L'\)</span> нь хоёр ялгаатай бодит тоо байг[cite: 148]. Тэгвэл <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь <span class="math inline">\(L\)</span> рүү нийлэхийн зэрэгцээ <span class="math inline">\(L'\)</span> рүү нийлэх боломжгүй[cite: 148].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Зөрчилд хүрэхийн тулд <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь <span class="math inline">\(L\)</span> ба <span class="math inline">\(L'\)</span> хоёулан руу нь нийлж байсан гэж үзье[cite: 148]. <span class="math inline">\(\varepsilon = |L - L'|/3\)</span> гэж авъя; <span class="math inline">\(L \neq L'\)</span> тул <span class="math inline">\(\varepsilon\)</span> нь эерэг болохыг анхаарна уу[cite: 148]. <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь <span class="math inline">\(L\)</span> рүү нийлдэг тул <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь <span class="math inline">\(L\)</span>-д эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-ойр гэдгийг бид мэднэ; иймд бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд <span class="math inline">\(d(a_n, L) \le \varepsilon\)</span> байх <span class="math inline">\(N \ge m\)</span> оршино[cite: 148]. Үүнтэй адилаар бүх <span class="math inline">\(n \ge M\)</span>-ийн хувьд <span class="math inline">\(d(a_n, L') \le \varepsilon\)</span> байх <span class="math inline">\(M \ge m\)</span> оршино[cite: 148]. Тухайлбал, хэрэв бид <span class="math inline">\(n := \max(N, M)\)</span> гэж авбал бидэнд <span class="math inline">\(d(a_n, L) \le \varepsilon\)</span> ба <span class="math inline">\(d(a_n, L') \le \varepsilon\)</span> байх тул гурвалжны тэнцэтгэл бишээр <span class="math inline">\(d(L, L') \le 2\varepsilon = 2|L - L'|/3\)</span> болно[cite: 148]. Гэвч тэгвэл бидэнд <span class="math inline">\(|L - L'| \le 2|L - L'|/3\)</span> болох бөгөөд энэ нь <span class="math inline">\(|L - L'| &gt; 0\)</span> гэдэгтэй зөрчилдөнө[cite: 148]. Иймд <span class="math inline">\(L\)</span> ба <span class="math inline">\(L'\)</span> хоёулан руу нь нийлэх боломжгүй[cite: 148]. <span class="math inline">\(\square\)</span></p>
+<p>Хязгаар цор ганц байдгийг мэдсэн тул одоо бид тэдгээрийг тэмдэглэх тэмдэглэгээг тогтоож чадна[cite: 148]:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.1.8 (Дарааллын хязгаар)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дараалал ямар нэгэн бодит тоо <span class="math inline">\(L\)</span> рүү нийлж байвал бид <span class="math inline">\((a_n)_{n=m}^\infty\)</span>-ийг <strong>нийлэгч</strong> (convergent) бөгөөд түүний <strong>хязгаар</strong> нь <span class="math inline">\(L\)</span> гэж хэлээд, энэ баримтыг тэмдэглэхдээ <span class="math display">\[L = \lim_{n \to \infty} a_n\]</span> гэж бичнэ[cite: 148]. Хэрэв <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дараалал ямар ч бодит тоо <span class="math inline">\(L\)</span> рүү нийлэхгүй бол бид <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дарааллыг <strong>сарнигч</strong> (divergent) гээд <span class="math inline">\(\lim_{n \to \infty} a_n\)</span>-ийг тодорхойлогдоогүй орхино[cite: 148].</p>
+</div>
+</div>
+<p>Өгүүлбэр 6.1.7 нь дараалал хамгийн ихдээ ганц хязгаартай байхыг баталгаажуулдаг болохыг анхаарна уу[cite: 148]. Иймд хэрэв хязгаар оршин байвал тэр нь ганц бодит тоо байх ба эсрэг тохиолдолд тодорхойлогдоогүй байна[cite: 148].</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.1.9.</strong> <span class="math inline">\(\lim_{n \to \infty} a_n\)</span> тэмдэглэгээ нь дарааллын эхлэх индекс <span class="math inline">\(m\)</span>-ийн талаар ямар ч заалт өгдөггүй боловч эхлэх индекс нь ач холбогдолгүй (Дасгал 6.1.3)[cite: 148]. Иймд энэ хэлэлцүүлгийн үлдсэн хэсэгт бид голчлон хязгаар дээр нь анхаарлаа төвлөрүүлэх тул эдгээр дараалал хаанаас эхэлж байгаад хэт их анхаарал хандуулахгүй[cite: 148].</p>
+</blockquote>
+<p>Бид заримдаа “<span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь <span class="math inline">\(x\)</span> рүү нийлнэ” гэдэг өгүүлбэрийг бичих өөр нэг арга болгон “<span class="math inline">\(n \to \infty\)</span> үед <span class="math inline">\(a_n \to x\)</span>” гэдэг хэллэгийг ашигладаг[cite: 148]. Гэхдээ <span class="math inline">\(a_n \to x\)</span> ба <span class="math inline">\(n \to \infty\)</span> гэсэн тусдаа өгүүлбэрүүдэд ямар ч хатуу утга байхгүй гэдгийг санаарай; энэ хэллэг нь мэдээж маш их зөн совин төрүүлдэг боловч зүгээр л нэг тохиролцоо юм[cite: 148].</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.1.10.</strong> Индексийг тэмдэглэхэд ашигласан үсгийн (энэ тохиолдолд <span class="math inline">\(n\)</span>) яг аль сонголт байх нь ач холбогдолгүй: жишээлбэл, <span class="math inline">\(\lim_{n \to \infty} a_n\)</span> гэдэг хэллэг нь <span class="math inline">\(\lim_{k \to \infty} a_k\)</span>-тай яг ижил утгатай[cite: 148]. Заримдаа тэмдэглэгээний мөргөлдөөнөөс зайлсхийхийн тулд индексийн тэмдэглэгээг солих нь тохиромжтой байдаг; жишээлбэл <span class="math inline">\(n\)</span> нь нэгэн зэрэг өөр зорилгоор ашиглагдаж байгаа тул төөрөгдлийг багасгах үүднээс <span class="math inline">\(n\)</span>-ийг <span class="math inline">\(k\)</span> болгож өөрчилж болно[cite: 148]. Дасгал 6.1.4-ийг үзнэ үү[cite: 148].</p>
+</blockquote>
+<p>Хязгаарын жишээ болгон бид дараах өгүүлбэрийг толилуулъя[cite: 149]:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 6.1.11
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бидэнд <span class="math inline">\(\lim_{n \to \infty} 1/n = 0\)</span> байна[cite: 149].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(a_n := 1/n\)</span> байх <span class="math inline">\((a_n)_{n=1}^\infty\)</span> дараалал <span class="math inline">\(0\)</span> рүү нийлдэг болохыг бид харуулах ёстой[cite: 149]. Өөрөөр хэлбэл, <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math inline">\((a_n)_{n=1}^\infty\)</span> дараалал <span class="math inline">\(0\)</span>-д эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-ойр болохыг харуулах шаардлагатай[cite: 149]. Иймд <span class="math inline">\(\varepsilon &gt; 0\)</span> нь дурын бодит тоо байг[cite: 149]. Бид <span class="math inline">\(n \ge N\)</span> бүрийн хувьд <span class="math inline">\(|a_n - 0| \le \varepsilon\)</span> байх <span class="math inline">\(N\)</span>-ийг олох ёстой[cite: 149]. Гэвч хэрэв <span class="math inline">\(n \ge N\)</span> бол бидэнд <span class="math display">\[|a_n - 0| = |1/n - 0| = 1/n \le 1/N\]</span> байна[cite: 149]. Иймд хэрэв бид <span class="math inline">\(N &gt; 1/\varepsilon\)</span>-ийг сонговол (Архимедийн зарчмаар бид үүнийг хийж чадна), <span class="math inline">\(1/N &lt; \varepsilon\)</span> болох ба <span class="math inline">\((a_n)_{n=N}^\infty\)</span> нь <span class="math inline">\(0\)</span>-д <span class="math inline">\(\varepsilon\)</span>-ойр болно[cite: 149]. Тиймээс <span class="math inline">\((a_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(0\)</span>-д эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-ойр байна[cite: 149]. <span class="math inline">\(\varepsilon\)</span> нь дурын байсан тул <span class="math inline">\((a_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(0\)</span> рүү нийлнэ[cite: 149]. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 6.1.12 (Нийлэгч дарааллууд Кошийнх байдаг)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь бодит тоонуудын нийлэгч дараалал гэж үзье[cite: 149]. Тэгвэл <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь мөн Кошийн дараалал байна[cite: 149].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.1.5-ыг үзнэ үү[cite: 149]. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.1.13
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(1, -1, 1, -1, 1, -1, \dots\)</span> дараалал нь Кошийн дараалал биш (учир нь эцсийн дүндээ <span class="math inline">\(1\)</span>-тогтвортой биш), иймд Өгүүлбэр 6.1.12 ёсоор нийлэгч дараалал биш байна[cite: 149].</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.1.14.</strong> Өгүүлбэр 6.1.12-ын урвуу өгүүлбэрийг Теорем 6.4.18-аас үзнэ үү[cite: 149].</p>
+</blockquote>
+<p>Бүхэл тоонуудыг байгуулах үед формал хасах үйлдэл бодит хасах үйлдлээр солигдож, рационал тоонуудыг байгуулах үед формал хуваах үйлдэл бодит хуваах үйлдлээр солигдсоны нэгэн адил одоо бид формал хязгааруудыг бодит хязгааруудаар сольж болохыг харуулъя[cite: 149].</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 6.1.15 (Формал хязгаарууд бол жинхэнэ хязгаарууд мөн)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=1}^\infty\)</span> нь рационал тоонуудын Кошийн дараалал гэж үзье[cite: 149]. Тэгвэл <span class="math inline">\((a_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(\operatorname{LIM}_{n \to \infty} a_n\)</span> рүү нийлнэ, өөрөөр хэлбэл: <span class="math display">\[\operatorname{LIM}_{n \to \infty} a_n = \lim_{n \to \infty} a_n.\]</span>[cite: 149]</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.1.6-г үзнэ үү[cite: 149]. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.1.16 (Зааглагдсан дарааллууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бүх <span class="math inline">\(n \ge m\)</span>-ийн хувьд <span class="math inline">\(|a_n| \le M\)</span> байх үед л бодит тоонуудын <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дарааллыг <span class="math inline">\(M\)</span> бодит тоогоор <strong>зааглагдсан</strong> гэнэ[cite: 149]. Ямар нэгэн бодит тоо <span class="math inline">\(M &gt; 0\)</span>-ээр зааглагдсан байх үед л <span class="math inline">\((a_n)_{n=m}^\infty\)</span>-ийг <strong>зааглагдсан</strong> (bounded) гэнэ[cite: 149].</p>
+</div>
+</div>
+<p>Энэ тодорхойлолт нь Тодорхойлолт 5.1.12-той нийцтэй байна; Дасгал 6.1.7-г үзнэ үү[cite: 149]. Лемм 5.1.15-аас рационал тоонуудын Кошийн дараалал бүр зааглагдсан байдгийг эргэн саная[cite: 149]. Тэр леммийн баталгааг шалгаж үзвэл ижил үндэслэл бодит тоонуудын хувьд ч ажилладгийг харуулна; бодит тоонуудын Кошийн дараалал бүр зааглагдсан байдаг[cite: 149]. Тухайлбал, Өгүүлбэр 6.1.12-оос бидэнд дараах мөрдөлгөө гарна[cite: 149]:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 6.1.17
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бодит тоонуудын нийлэгч дараалал бүр зааглагдсан байна[cite: 150].</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.1.18
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(1, 2, 3, 4, 5, \dots\)</span> дараалал нь зааглагдаагүй тул нийлэгч биш байна[cite: 150].</p>
+</div>
+</div>
+<p>Одоо бид хязгаарын ердийн хуулиудыг баталж чадна[cite: 150].</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 6.1.19 (Хязгаарын хуулиуд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=m}^\infty\)</span> ба <span class="math inline">\((b_n)_{n=m}^\infty\)</span> нь бодит тоонуудын нийлэгч дарааллууд байг ба <span class="math inline">\(x, y\)</span> нь <span class="math inline">\(x := \lim_{n \to \infty} a_n\)</span> ба <span class="math inline">\(y := \lim_{n \to \infty} b_n\)</span> бодит тоонууд байг[cite: 150].</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\((a_n + b_n)_{n=m}^\infty\)</span> дараалал <span class="math inline">\(x + y\)</span> рүү нийлнэ; өөрөөр хэлбэл, <span class="math display">\[\lim_{n \to \infty} (a_n + b_n) = \lim_{n \to \infty} a_n + \lim_{n \to \infty} b_n.\]</span></li>
+<li><strong>(б)</strong> <span class="math inline">\((a_n b_n)_{n=m}^\infty\)</span> дараалал <span class="math inline">\(xy\)</span> рүү нийлнэ; өөрөөр хэлбэл, <span class="math display">\[\lim_{n \to \infty} (a_n b_n) = \left(\lim_{n \to \infty} a_n\right)\left(\lim_{n \to \infty} b_n\right).\]</span></li>
+<li><strong>(в)</strong> Дурын бодит тоо <span class="math inline">\(c\)</span>-ийн хувьд <span class="math inline">\((c a_n)_{n=m}^\infty\)</span> дараалал <span class="math inline">\(cx\)</span> рүү нийлнэ; өөрөөр хэлбэл, <span class="math display">\[\lim_{n \to \infty} (c a_n) = c \lim_{n \to \infty} a_n.\]</span></li>
+<li><strong>(г)</strong> <span class="math inline">\((a_n - b_n)_{n=m}^\infty\)</span> дараалал <span class="math inline">\(x - y\)</span> рүү нийлнэ; өөрөөр хэлбэл, <span class="math display">\[\lim_{n \to \infty} (a_n - b_n) = \lim_{n \to \infty} a_n - \lim_{n \to \infty} b_n.\]</span></li>
+<li><strong>(д)</strong> <span class="math inline">\(y \neq 0\)</span> бөгөөд бүх <span class="math inline">\(n \ge m\)</span>-ийн хувьд <span class="math inline">\(b_n \neq 0\)</span> гэж үзье. Тэгвэл <span class="math inline">\((b_n^{-1})_{n=m}^\infty\)</span> дараалал <span class="math inline">\(y^{-1}\)</span> рүү нийлнэ; өөрөөр хэлбэл, <span class="math display">\[\lim_{n \to \infty} b_n^{-1} = \left(\lim_{n \to \infty} b_n\right)^{-1}.\]</span></li>
+<li><strong>(е)</strong> <span class="math inline">\(y \neq 0\)</span> бөгөөд бүх <span class="math inline">\(n \ge m\)</span>-ийн хувьд <span class="math inline">\(b_n \neq 0\)</span> гэж үзье. Тэгвэл <span class="math inline">\((a_n / b_n)_{n=m}^\infty\)</span> дараалал <span class="math inline">\(x / y\)</span> рүү нийлнэ; өөрөөр хэлбэл, <span class="math display">\[\lim_{n \to \infty} \frac{a_n}{b_n} = \frac{\lim_{n \to \infty} a_n}{\lim_{n \to \infty} b_n}.\]</span></li>
+<li><strong>(ё)</strong> <span class="math inline">\((\max(a_n, b_n))_{n=m}^\infty\)</span> дараалал<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <span class="math inline">\(\max(x, y)\)</span> рүү нийлнэ; өөрөөр хэлбэл, <span class="math display">\[\lim_{n \to \infty} \max(a_n, b_n) = \max\left(\lim_{n \to \infty} a_n, \, \lim_{n \to \infty} b_n\right).\]</span></li>
+<li><strong>(ж)</strong> <span class="math inline">\((\min(a_n, b_n))_{n=m}^\infty\)</span> дараалал <span class="math inline">\(\min(x, y)\)</span> рүү нийлнэ; өөрөөр хэлбэл, <span class="math display">\[\lim_{n \to \infty} \min(a_n, b_n) = \min\left(\lim_{n \to \infty} a_n, \, \lim_{n \to \infty} b_n\right).\]</span>[cite: 150, 151]</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.1.8-ыг үзнэ үү[cite: 151]. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-6.1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-6.1">Дасгалууд — 6.1</h3>
+<ul>
+<li><strong>Дасгал 6.1.1.</strong> <span class="math inline">\((a_n)_{n=0}^\infty\)</span> нь натурал тоо <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(a_{n+1} &gt; a_n\)</span> байх бодит тоонуудын дараалал байг[cite: 151]. <span class="math inline">\(m &gt; n\)</span> байх натурал тоонууд <span class="math inline">\(n\)</span> ба <span class="math inline">\(m\)</span> бүрийн хувьд бидэнд <span class="math inline">\(a_m &gt; a_n\)</span> байдгийг батал[cite: 151]. <em>(Бид эдгээр дарааллыг <strong>эрс өсөх дарааллууд</strong> — strictly increasing sequences гэж нэрлэдэг[cite: 151].)</em></li>
+<li><strong>Дасгал 6.1.2.</strong> <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь бодит тоонуудын дараалал, <span class="math inline">\(L\)</span> нь бодит тоо байг[cite: 151]. <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь <span class="math inline">\(L\)</span> рүү нийлэх нь дурын бодит <span class="math inline">\(\varepsilon &gt; 0\)</span> өгөгдсөн үед бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд <span class="math inline">\(|a_n - L| \le \varepsilon\)</span> байх <span class="math inline">\(N \ge m\)</span>-ийг олж чадахтай зайлшгүй бөгөөд хүрэлцээтэй болохыг харуул[cite: 151].</li>
+<li><strong>Дасгал 6.1.3.</strong> <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь бодит тоонуудын дараалал, <span class="math inline">\(c\)</span> нь бодит тоо, <span class="math inline">\(m' \ge m\)</span> нь бүхэл тоо байг[cite: 151]. <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь <span class="math inline">\(c\)</span> рүү нийлэх нь <span class="math inline">\((a_n)_{n=m'}^\infty\)</span> нь <span class="math inline">\(c\)</span> рүү нийлэхтэй зайлшгүй бөгөөд хүрэлцээтэй болохыг харуул[cite: 151].</li>
+<li><strong>Дасгал 6.1.4.</strong> <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь бодит тоонуудын дараалал, <span class="math inline">\(c\)</span> нь бодит тоо, <span class="math inline">\(k \ge 0\)</span> нь сөрөг биш бүхэл тоо байг[cite: 151]. <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь <span class="math inline">\(c\)</span> рүү нийлэх нь <span class="math inline">\((a_{n+k})_{n=m}^\infty\)</span> нь <span class="math inline">\(c\)</span> рүү нийлэхтэй зайлшгүй бөгөөд хүрэлцээтэй болохыг харуул[cite: 151].</li>
+<li><strong>Дасгал 6.1.5.</strong> Өгүүлбэр 6.1.12-ыг батал[cite: 151]. <em>(Зөвлөмж: гурвалжны тэнцэтгэл биш эсвэл Өгүүлбэр 4.3.7-г ашигла[cite: 151].)</em></li>
+<li><strong>Дасгал 6.1.6.</strong> Дараах тоймыг ашиглан Өгүүлбэр 6.1.15-ыг батал[cite: 151]. <span class="math inline">\((a_n)_{n=1}^\infty\)</span> нь рационал тоонуудын Кошийн дараалал байг ба <span class="math inline">\(L := \operatorname{LIM}_{n \to \infty} a_n\)</span> гэж бичье[cite: 151]. Бид <span class="math inline">\((a_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(L\)</span> рүү нийлдгийг харуулах ёстой[cite: 151]. <span class="math inline">\(\varepsilon &gt; 0\)</span> байг[cite: 151]. Зөрчилд хүрэхийн тулд <span class="math inline">\(a_n\)</span> дараалал <span class="math inline">\(L\)</span>-д эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-ойр <em>биш</em> гэж үзье[cite: 151]. Үүнийг болон <span class="math inline">\((a_n)_{n=1}^\infty\)</span> нь Кошийнх гэдгийг ашиглан бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд <span class="math inline">\(a_n &gt; L + \varepsilon/2\)</span> эсвэл бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд <span class="math inline">\(a_n &lt; L - \varepsilon/2\)</span> байх <span class="math inline">\(N \ge m\)</span> оршдогийг харуул[cite: 151]. Дараа нь Дасгал 5.4.8-ыг ашигла[cite: 151].</li>
+<li><strong>Дасгал 6.1.7.</strong> Тодорхойлолт 6.1.16 нь Тодорхойлолт 5.1.12-той нийцтэй болохыг харуул (өөрөөр хэлбэл, Кошийн дарааллын оронд зааглагдсан дарааллуудын хувьд Өгүүлбэр 6.1.4-ийн аналогийг батал)[cite: 151].</li>
+<li><strong>Дасгал 6.1.8.</strong> Теорем 6.1.19-ийг батал[cite: 151]. <em>(Зөвлөмж: теоремын зарим хэсгийг ашиглан бусдыг нь баталж болно, жишээлбэл (б)-г ашиглан (в)-г; (а), (в)-г ашиглан (г)-г; мөн (б), (д)-г ашиглан (е)-г баталж болно[cite: 151]. Баталгаа нь Лемм 5.3.6, Өгүүлбэр 5.3.10, болон Лемм 5.3.15-тай төстэй[cite: 151]. (д)-ийн хувьд эхлээд элементүүд нь тэг биш бөгөөд тэг биш хязгаар руу нийлдэг дурын дараалал нь тэгээс зааглагдсан байдаг туслах үр дүнг батлах шаардлага гарч магадгүй[cite: 151].)</em></li>
+<li><strong>Дасгал 6.1.9.</strong> Хуваарийн хязгаар <span class="math inline">\(0\)</span> байх үед Теорем 6.1.19(е) яагаад биелэхээ больдгийг тайлбарла[cite: 151]. <em>(Тэр асуудлыг засахад Лопиталийн дүрэм шаардлагатай; 10.5-р хэсгийг үзнэ үү[cite: 151].)</em></li>
+<li><strong>Дасгал 6.1.10.</strong> Хэрэв <span class="math inline">\(\varepsilon\)</span>-ийг эерэг рационал тооны оронд эерэг бодит тоо байхыг шаардвал Тодорхойлолт 5.2.6-д тодорхойлсон эквивалент Кошийн дарааллын ойлголт өөрчлөгдөхгүй болохыг харуул[cite: 151]. Илүү нарийвчилбал, хэрэв <span class="math inline">\((a_n)_{n=0}^\infty\)</span> ба <span class="math inline">\((b_n)_{n=0}^\infty\)</span> нь бодит тоонуудын дарааллууд бол <span class="math inline">\((a_n)_{n=0}^\infty\)</span> ба <span class="math inline">\((b_n)_{n=0}^\infty\)</span> нь рационал <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-ойр байх нь бодит <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-ойр байхтай зайлшгүй бөгөөд хүрэлцээтэй болохыг харуул[cite: 151]. <em>(Зөвлөмж: Өгүүлбэр 6.1.4-ийн баталгааг өөрчил[cite: 151].)</em></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="өргөтгөсөн-бодит-тоон-систем" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="өргөтгөсөн-бодит-тоон-систем"><span class="header-section-number">6.2</span> Өргөтгөсөн бодит тоон систем</h2>
+<p>Ямар ч бодит тоо руу нийлдэггүй боловч оронд нь <span class="math inline">\(+\infty\)</span> эсвэл <span class="math inline">\(-\infty\)</span> рүү нийлэхийг хүсэж буй мэт харагддаг зарим дараалал байдаг[cite: 152]. Жишээлбэл, зөн совингоор <span class="math display">\[1, \, 2, \, 3, \, 4, \, 5, \dots\]</span> дараалал нь <span class="math inline">\(+\infty\)</span> рүү нийлэх ёстой бол <span class="math display">\[-1, \, -2, \, -3, \, -4, \, -5, \dots\]</span> нь <span class="math inline">\(-\infty\)</span> рүү нийлэх ёстой[cite: 152]. Харин <span class="math display">\[1, \, -1, \, 1, \, -1, \, 1, \dots\]</span> дараалал нь юу руу ч нийлэхгүй байгаа мэт харагдаж байна (хэдийгээр хожим бид үүнийг <span class="math inline">\(+1\)</span> ба <span class="math inline">\(-1\)</span> гэсэн “хязгаарын цэгүүд”-тэй болохыг харах боловч — доороос үзнэ үү)[cite: 152]. Үүнтэй адилаар <span class="math display">\[1, \, -2, \, 3, \, -4, \, 5, \, -6, \dots\]</span> дараалал нь ямар ч бодит тоо руу нийлэхгүй бөгөөд <span class="math inline">\(+\infty\)</span> рүү нийлэх эсвэл <span class="math inline">\(-\infty\)</span> рүү нийлэх шинж мөн харагдахгүй байна[cite: 152]. Үүнийг нарийвчлалтай болгохын тулд бид <strong>өргөтгөсөн бодит тоон систем</strong> (extended real number system) хэмээх зүйлийн тухай ярих хэрэгтэй[cite: 152].</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.2.1 (Өргөтгөсөн бодит тоон систем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Өргөтгөсөн бодит тоон систем</strong> <span class="math inline">\(\mathbf{R}^*\)</span> гэдэг нь <span class="math inline">\(+\infty\)</span> ба <span class="math inline">\(-\infty\)</span> гэж нэрлэгдэх хоёр нэмэлт элемент залгасан бодит шулуун <span class="math inline">\(\mathbf{R}\)</span> юм[cite: 152]. Эдгээр элемент нь бие биенээсээ ялгаатай бөгөөд бодит тоо бүрээс мөн ялгаатай[cite: 152]. Өргөтгөсөн бодит тоо <span class="math inline">\(x\)</span>-ийг бодит тоо байх үед л <strong>төгсгөлөг</strong> (finite), харин <span class="math inline">\(+\infty\)</span> эсвэл <span class="math inline">\(-\infty\)</span>-тэй тэнцүү байх үед л <strong>төгсгөлгүй</strong> (infinite) гэнэ[cite: 152]. <em>(Энэ тодорхойлолт нь 3.6-р хэсэг дэх төгсгөлөг ба төгсгөлгүй олонлогийн ойлголттой шууд холбоогүй боловч мэдээж үзэл санааны хувьд төстэй[cite: 152].)</em></p>
+</div>
+</div>
+<p>Эдгээр шинэ тэмдэгт болох <span class="math inline">\(+\infty\)</span> ба <span class="math inline">\(-\infty\)</span>-д одоогийн байдлаар тэдгээртэй ажиллах ямар ч үйлдэл (тэнцүү байх <span class="math inline">\(=\)</span> болон тэнцүү биш байх <span class="math inline">\(\neq\)</span>-ээс бусад) байхгүй тул тийм ч их утга агуулагдаагүй байна[cite: 152]. Энд авч үзсэн бусад олон математик ойлголтын нэгэн адил <span class="math inline">\(+\infty\)</span> ба <span class="math inline">\(-\infty\)</span>-ийн нарийн байгуулалт нь тийм ч чухал биш боловч (Дасгал 3.2.2 ёсоор) хэрэв хүсвэл жишээлбэл <span class="math inline">\(+\infty := \{\mathbf{R}\}\)</span> ба <span class="math inline">\(-\infty := \{\mathbf{R} \cup \{\infty\}\}\)</span> гэж тогтоож болно[cite: 152]. Одоо бид өргөтгөсөн бодит тоон систем дээр цөөн хэдэн үйлдэл тодорхойлъё[cite: 152].</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.2.2 (Өргөтгөсөн бодит тоонуудын эсрэг тоо)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathbf{R}\)</span> дээрх <span class="math inline">\(x \mapsto -x\)</span> эсрэг тоо олох үйлдлийг бид <span class="math inline">\(-(+\infty) := -\infty\)</span> ба <span class="math inline">\(-(-\infty) := +\infty\)</span> гэж тодорхойлох замаар <span class="math inline">\(\mathbf{R}^*\)</span> руу өргөтгөнө[cite: 152].</p>
+</div>
+</div>
+<p>Ийнхүү өргөтгөсөн бодит тоо <span class="math inline">\(x\)</span> бүр эсрэг тоотой бөгөөд <span class="math inline">\(-(-x)\)</span> нь үргэлж <span class="math inline">\(x\)</span>-тэй тэнцүү байна[cite: 152].</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.2.3 (Өргөтгөсөн бодит тоонуудын эрэмбэ)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span> нь өргөтгөсөн бодит тоонууд байг[cite: 152]. Дараах гурван өгүүлбэрийн аль нэг нь үнэн байх үед л бид <span class="math inline">\(x \le y\)</span> буюу <span class="math inline">\(x\)</span> нь <span class="math inline">\(y\)</span>-ээс бага буюу тэнцүү гэж хэлнэ[cite: 152]:</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span> нь бодит тоонууд бөгөөд бодит тоонуудын хувьд <span class="math inline">\(x \le y\)</span>.</li>
+<li><strong>(б)</strong> <span class="math inline">\(y = +\infty\)</span>.</li>
+<li><strong>(в)</strong> <span class="math inline">\(x = -\infty\)</span>[cite: 153].</li>
+</ul>
+<p>Бид <span class="math inline">\(x \le y\)</span> бөгөөд <span class="math inline">\(x \neq y\)</span> байх үед <span class="math inline">\(x &lt; y\)</span> гэж хэлнэ[cite: 153]. Бид заримдаа <span class="math inline">\(x &lt; y\)</span>-ийг <span class="math inline">\(y &gt; x\)</span> гэж, <span class="math inline">\(x \le y\)</span>-ийг <span class="math inline">\(y \ge x\)</span> гэж бичнэ[cite: 153].</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.2.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(3 \le 5\)</span>, <span class="math inline">\(3 &lt; +\infty\)</span>, ба <span class="math inline">\(-\infty &lt; +\infty\)</span> боловч <span class="math inline">\(3 \not\le -\infty\)</span> байна[cite: 153].</p>
+</div>
+</div>
+<p>Өргөтгөсөн бодит тоон систем дээрх эрэмбэ болон эсрэг тоо олох үйлдлийн зарим үндсэн шинж чанар[cite: 153]:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 6.2.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(x, y, z\)</span> нь өргөтгөсөн бодит тоонууд байг[cite: 153]. Тэгвэл дараах өгүүлбэрүүд үнэн байна[cite: 153]:</p>
+<ul>
+<li><strong>(а)</strong> <em>(Рефлексив чанар)</em> Бидэнд <span class="math inline">\(x \le x\)</span> байна.</li>
+<li><strong>(б)</strong> <em>(Трихотоми)</em> <span class="math inline">\(x &lt; y\)</span>, <span class="math inline">\(x = y\)</span>, эсвэл <span class="math inline">\(x &gt; y\)</span> гэсэн гурван өгүүлбэрийн яг нэг нь үнэн байна.</li>
+<li><strong>(в)</strong> <em>(Транзитив чанар)</em> Хэрэв <span class="math inline">\(x \le y\)</span> ба <span class="math inline">\(y \le z\)</span> бол <span class="math inline">\(x \le z\)</span> байна.</li>
+<li><strong>(г)</strong> <em>(Эсрэг тоо авах нь эрэмбийг эсрэгээр эргүүлнэ)</em> Хэрэв <span class="math inline">\(x \le y\)</span> бол <span class="math inline">\(-y \le -x\)</span> байна[cite: 153].</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.2.1-ийг үзнэ үү[cite: 153]. <span class="math inline">\(\square\)</span></p>
+<p>Мөн өргөтгөсөн бодит тоон систем дээр нэмэх, үржүүлэх зэрэг бусад үйлдлүүдийг оруулж ирж болох юм[cite: 153]. Гэсэн хэдий ч эдгээр үйлдэл алгебрын танил дүрмүүдийг зөрчих нь бараг гарцаагүй тул энэ нь зарим талаараа аюултай[cite: 153]. Жишээлбэл, нэмэх үйлдлийг тодорхойлохын тулд (хязгааргүйн тухай зөн совингийн ойлголтдоо тулгуурлан) <span class="math inline">\(+\infty + 5 = +\infty\)</span> ба <span class="math inline">\(+\infty + 3 = +\infty\)</span> гэж тогтоох нь үндэслэлтэй мэт санагдах боловч эндээс <span class="math inline">\(5 \neq 3\)</span> байхад <span class="math inline">\(+\infty + 5 = +\infty + 3\)</span> болж хувирна[cite: 153]. Тиймээс хязгааргүйг оролцуулан үйлдэл хийхийг оролдоход хураах хууль зэрэг зүйлс эвдэрч эхэлдэг[cite: 153]. Эдгээр асуудлаас зайлсхийхийн тулд бид өргөтгөсөн бодит тоон систем дээр эсрэг тоо олох болон эрэмбэлэх үйлдлээс өөр ямар ч арифметик үйлдэл тодорхойлохгүй[cite: 153].</p>
+<p>Бодит тоонуудын <span class="math inline">\(E\)</span> олонлогийн супремум буюу хамгийн бага дээд заагийн ойлголтыг бид тодорхойлсныг санаарай; энэ нь төгсгөлөг эсвэл төгсгөлгүй байж болох <span class="math inline">\(\sup(E)\)</span> өргөтгөсөн бодит тоог өгсөн[cite: 153]. Одоо бид энэ ойлголтыг бага зэрэг өргөтгөе[cite: 153].</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.2.6 (Өргөтгөсөн бодит тоонуудын олонлогийн супремум)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^*\)</span>-ийн дэд олонлог байг[cite: 153]. Тэгвэл бид <span class="math inline">\(E\)</span>-ийн <strong>супремум</strong> <span class="math inline">\(\sup(E)\)</span> буюу <strong>хамгийн бага дээд зааг</strong>-ийг дараах дүрмээр тодорхойлно[cite: 153]:</p>
+<ul>
+<li><strong>(а)</strong> Хэрэв <span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}\)</span> дотор агуулагддаг бол (өөрөөр хэлбэл, <span class="math inline">\(+\infty\)</span> ба <span class="math inline">\(-\infty\)</span> нь <span class="math inline">\(E\)</span>-ийн элементүүд биш бол) бид <span class="math inline">\(\sup(E)\)</span>-ийг Тодорхойлолт 5.5.10-т тодорхойлсноор авна.</li>
+<li><strong>(б)</strong> Хэрэв <span class="math inline">\(E\)</span> нь <span class="math inline">\(+\infty\)</span>-ийг агуулдаг бол бид <span class="math inline">\(\sup(E) := +\infty\)</span> гэж тогтооно.</li>
+<li><strong>(в)</strong> Хэрэв <span class="math inline">\(E\)</span> нь <span class="math inline">\(+\infty\)</span>-ийг агуулдаггүй боловч <span class="math inline">\(-\infty\)</span>-ийг агуулдаг бол бид <span class="math inline">\(\sup(E) := \sup(E \setminus \{-\infty\})\)</span> гэж тогтооно (энэ нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог тул (а) тохиолдолд хамаарна)[cite: 153].</li>
+</ul>
+<p>Бид мөн <span class="math inline">\(E\)</span>-ийн <strong>инфимум</strong> <span class="math inline">\(\inf(E)\)</span>-ийг (мөн <span class="math inline">\(E\)</span>-ийн <strong>хамгийн их доод зааг</strong> гэгдэнэ) <span class="math display">\[\inf(E) := -\sup(-E)\]</span> томьёогоор тодорхойлно, энд <span class="math inline">\(-E\)</span> нь <span class="math inline">\(-E := \{-x : x \in E\}\)</span> олонлог юм[cite: 153].</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.2.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(-\infty\)</span>-ийг оролцуулсан сөрөг бүхэл тоонуудын олонлог байг: <span class="math display">\[E = \{-1, -2, -3, -4, \dots\} \cup \{-\infty\}.\]</span> Тэгвэл <span class="math inline">\(\sup(E) = \sup(E \setminus \{-\infty\}) = -1\)</span> болох бол <span class="math display">\[\inf(E) = -\sup(-E) = -(+\infty) = -\infty\]</span> байна[cite: 154].</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.2.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\{0.9, 0.99, 0.999, 0.9999, \dots\}\)</span> олонлог нь <span class="math inline">\(0.9\)</span> инфимум болон <span class="math inline">\(1\)</span> супремумтай[cite: 154]. Энэ тохиолдолд супремум нь уг олонлогт бодитоор харьяалагдахгүй боловч ямар нэгэн утгаараа түүнд баруун талаас нь “хүрч” байгааг анхаарна уу[cite: 154].</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.2.9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\{1, 2, 3, 4, 5, \dots\}\)</span> олонлог нь <span class="math inline">\(1\)</span> инфимум болон <span class="math inline">\(+\infty\)</span> супремумтай[cite: 154].</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.2.10
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь хоосон олонлог байг[cite: 154]. Тэгвэл <span class="math inline">\(\sup(E) = -\infty\)</span> ба <span class="math inline">\(\inf(E) = +\infty\)</span> байна (яагаад?)[cite: 154]. Энэ бол супремум нь инфимумаасаа бага байж болох цорын ганц тохиолдол юм (яагаад?)[cite: 154].</p>
+</div>
+</div>
+<p><span class="math inline">\(E\)</span>-ийн супремумыг дараах байдлаар зөн совингоор төсөөлж болно[cite: 154]. Бодит шулууны алс баруун талд <span class="math inline">\(+\infty\)</span>, алс зүүн талд <span class="math inline">\(-\infty\)</span> байрласан гэж төсөөлье[cite: 154]. <span class="math inline">\(+\infty\)</span> дээр байгаа поршень <span class="math inline">\(E\)</span> олонлогт тулж зогсох хүртлээ зүүн тийш хөдөлж байна гэж төсөөл; түүний зогссон газар нь <span class="math inline">\(E\)</span>-ийн супремум юм[cite: 154]. Үүнтэй адилаар <span class="math inline">\(-\infty\)</span> дээр байгаа поршень <span class="math inline">\(E\)</span> олонлогт тулж зогсох хүртлээ баруун тийш хөдөлж байна гэж төсөөлбөл түүний зогссон газар нь <span class="math inline">\(E\)</span>-ийн инфимум болно[cite: 154]. <span class="math inline">\(E\)</span> хоосон олонлог байх тохиолдолд поршнууд бие биенийхээ хажуугаар зөрөн өнгөрч, супремум нь <span class="math inline">\(-\infty\)</span> дээр, инфимум нь <span class="math inline">\(+\infty\)</span> дээр бууна[cite: 154].</p>
+<p>Дараах теорем нь “хамгийн бага дээд зааг” болон “хамгийн их доод зааг” гэсэн нэр томьёог зөвтгөдөг[cite: 154]:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 6.2.11
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^*\)</span>-ийн дэд олонлог байг[cite: 154]. Тэгвэл дараах өгүүлбэрүүд үнэн байна[cite: 154]:</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(x \in E\)</span> бүрийн хувьд бидэнд <span class="math inline">\(x \le \sup(E)\)</span> ба <span class="math inline">\(x \ge \inf(E)\)</span> байна.</li>
+<li><strong>(б)</strong> <span class="math inline">\(M \in \mathbf{R}^*\)</span> нь <span class="math inline">\(E\)</span>-ийн дээд зааг гэж үзье, өөрөөр хэлбэл бүх <span class="math inline">\(x \in E\)</span>-ийн хувьд <span class="math inline">\(x \le M\)</span> байна. Тэгвэл бидэнд <span class="math inline">\(\sup(E) \le M\)</span> байна.</li>
+<li><strong>(в)</strong> <span class="math inline">\(M \in \mathbf{R}^*\)</span> нь <span class="math inline">\(E\)</span>-ийн доод зааг гэж үзье, өөрөөр хэлбэл бүх <span class="math inline">\(x \in E\)</span>-ийн хувьд <span class="math inline">\(x \ge M\)</span> байна. Тэгвэл бидэнд <span class="math inline">\(\inf(E) \ge M\)</span> байна[cite: 154].</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.2.2-ыг үзнэ үү[cite: 154]. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-6.2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-6.2">Дасгалууд — 6.2</h3>
+<ul>
+<li><strong>Дасгал 6.2.1.</strong> Өгүүлбэр 6.2.5-ыг батал[cite: 154]. <em>(Зөвлөмж: танд Өгүүлбэр 5.4.7 хэрэг болж магадгүй[cite: 154].)</em></li>
+<li><strong>Дасгал 6.2.2.</strong> Теорем 6.2.11-ийг батал[cite: 154]. <em>(Зөвлөмж: <span class="math inline">\(+\infty\)</span> эсвэл <span class="math inline">\(-\infty\)</span> нь <span class="math inline">\(E\)</span>-д харьяалагдах эсэхээс хамааруулан тохиолдлуудад хуваах шаардлага гарч магадгүй[cite: 154]. <span class="math inline">\(E\)</span> нь зөвхөн бодит тоонуудаас бүрдсэн нөхцөлд та мэдээж Тодорхойлолт 5.5.10-ыг ашиглаж болно[cite: 154].)</em></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="дарааллын-супремум-ба-инфимум" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="дарааллын-супремум-ба-инфимум"><span class="header-section-number">6.3</span> Дарааллын супремум ба инфимум</h2>
+<p>Бодит тоонуудын олонлогийн супремум ба инфимумын ойлголтыг тодорхойлсны дараа бид одоо дарааллын супремум ба инфимумын тухай мөн ярьж чадна[cite: 155].</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.3.1 (Дарааллын супремум ба инфимум)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь бодит тоонуудын дараалал байг[cite: 155]. Тэгвэл бид <span class="math inline">\(\sup(a_n)_{n=m}^\infty\)</span>-ийг <span class="math inline">\(\{a_n : n \ge m\}\)</span> олонлогийн супремумаар, харин <span class="math inline">\(\inf(a_n)_{n=m}^\infty\)</span>-ийг мөн тэрхүү <span class="math inline">\(\{a_n : n \ge m\}\)</span> олонлогийн инфимумаар тодорхойлно[cite: 155].</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.3.2.</strong> <span class="math inline">\(\sup(a_n)_{n=m}^\infty\)</span> ба <span class="math inline">\(\inf(a_n)_{n=m}^\infty\)</span> хэмжигдэхүүнүүдийг заримдаа харгалзан <span class="math inline">\(\sup_{n \ge m} a_n\)</span> ба <span class="math inline">\(\inf_{n \ge m} a_n\)</span> гэж бичдэг[cite: 155].</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.3.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a_n := (-1)^n\)</span> байг; иймд <span class="math inline">\((a_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(-1, 1, -1, 1, \dots\)</span> дараалал юм[cite: 155]. Тэгвэл <span class="math inline">\(\{a_n : n \ge 1\}\)</span> олонлог нь зүгээр л хоёр элементтэй <span class="math inline">\(\{-1, 1\}\)</span> олонлог болох тул <span class="math inline">\(\sup(a_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(1\)</span>-тэй тэнцүү байна[cite: 155]. Үүнтэй адилаар <span class="math inline">\(\inf(a_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(-1\)</span>-тэй тэнцүү байна[cite: 155].</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.3.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a_n := 1/n\)</span> байг; иймд <span class="math inline">\((a_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(1, 1/2, 1/3, \dots\)</span> дараалал юм[cite: 155]. Тэгвэл <span class="math inline">\(\{a_n : n \ge 1\}\)</span> олонлог нь зүгээр л тоологдох <span class="math inline">\(\{1, 1/2, 1/3, 1/4, \dots\}\)</span> олонлог болно[cite: 155]. Иймд <span class="math inline">\(\sup(a_n)_{n=1}^\infty = 1\)</span> ба <span class="math inline">\(\inf(a_n)_{n=1}^\infty = 0\)</span> байна (Дасгал 6.3.1)[cite: 155]. Энд дарааллын инфимум нь үнэндээ уг дарааллын гишүүн биш боловч эцсийн дүндээ дараалалд маш ойрхон болдог болохыг анхаарна уу[cite: 155]. <em>(Иймд супремум ба инфимумыг харгалзан “дарааллын хамгийн их элемент” болон “дарааллын хамгийн бага элемент” гэж бодох нь бага зэрэг алдаатай юм[cite: 155].)</em></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.3.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a_n := n\)</span> байг; иймд <span class="math inline">\((a_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(1, 2, 3, 4, \dots\)</span> дараалал юм[cite: 155]. Тэгвэл <span class="math inline">\(\{a_n : n \ge 1\}\)</span> олонлог нь зүгээр л эерэг бүхэл тоонууд <span class="math inline">\(\{1, 2, 3, 4, \dots\}\)</span> болно[cite: 155]. Тэгвэл <span class="math inline">\(\sup(a_n)_{n=1}^\infty = +\infty\)</span> ба <span class="math inline">\(\inf(a_n)_{n=1}^\infty = 1\)</span> байна[cite: 155].</p>
+</div>
+</div>
+<p>Сүүлийн жишээнээс харахад дарааллын супремум эсвэл инфимум нь <span class="math inline">\(+\infty\)</span> эсвэл <span class="math inline">\(-\infty\)</span> байх боломжтой[cite: 155]. Гэсэн хэдий ч хэрэв <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дараалал зааглагдсан, тухайлбал <span class="math inline">\(M\)</span>-ээр зааглагдсан бол дарааллын бүх <span class="math inline">\(a_n\)</span> элемент нь <span class="math inline">\(-M\)</span> ба <span class="math inline">\(M\)</span>-ийн хооронд орших тул <span class="math inline">\(\{a_n : n \ge m\}\)</span> олонлог нь <span class="math inline">\(M\)</span> гэсэн дээд заагтай, <span class="math inline">\(-M\)</span> гэсэн доод заагтай байна[cite: 155]. Энэ олонлог хоосон биш гэдэг нь тодорхой тул зааглагдсан дарааллын супремум ба инфимум нь бодит тоонууд байна (өөрөөр хэлбэл, <span class="math inline">\(+\infty\)</span> ба <span class="math inline">\(-\infty\)</span> биш) гэж дүгнэж чадна[cite: 155].</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 6.3.6 (Хамгийн бага дээд заагийн чанар)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь бодит тоонуудын дараалал байг ба <span class="math inline">\(x\)</span> нь <span class="math inline">\(x := \sup(a_n)_{n=m}^\infty\)</span> өргөтгөсөн бодит тоо байг[cite: 155]. Тэгвэл бүх <span class="math inline">\(n \ge m\)</span>-ийн хувьд бидэнд <span class="math inline">\(a_n \le x\)</span> байна[cite: 155]. Мөн <span class="math inline">\(M \in \mathbf{R}^*\)</span> нь <span class="math inline">\(a_n\)</span>-ийн дээд зааг байх бүрд (өөрөөр хэлбэл, бүх <span class="math inline">\(n \ge m\)</span>-ийн хувьд <span class="math inline">\(a_n \le M\)</span>) бидэнд <span class="math inline">\(x \le M\)</span> байна[cite: 155]. Эцэст нь, <span class="math inline">\(y &lt; x\)</span> байх өргөтгөсөн бодит тоо <span class="math inline">\(y\)</span> бүрийн хувьд <span class="math inline">\(y &lt; a_n \le x\)</span> байх дор хаяж нэг <span class="math inline">\(n \ge m\)</span> оршино[cite: 155].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.3.2-ыг үзнэ үү[cite: 155]. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.3.7.</strong> Инфимумын хувьд үүнд харгалзах өгүүлбэр байгаа боловч эрэмбэд хамаарах бүх заалт нь эсрэгээрээ эргэсэн байна, жишээлбэл бүх дээд зааг нь одоо доод зааг болох гэх мэт[cite: 155]. Баталгаа нь яг ижил байна[cite: 155].</p>
+</blockquote>
+<p>Одоо бид супремум болон инфимумын эдгээр ойлголтын нэг хэрэглээг өгье[cite: 154]. Өмнөх хэсэгт бид бүх нийлэгч дараалал зааглагдсан байдгийг харсан[cite: 154]. Үүний урвуу өгүүлбэр үнэн эсэхийг асуух нь жам ёсны хэрэг: бүх зааглагдсан дараалал нийлэгч байдаг уу[cite: 154]? Хариулт нь үгүй; жишээлбэл, <span class="math inline">\(1, -1, 1, -1, \dots\)</span> дараалал нь зааглагдсан боловч Кошийнх биш тул нийлэгч биш юм[cite: 154]. Гэсэн хэдий ч хэрэв бид дарааллыг зааглагдсан бөгөөд <strong>монотон</strong> (monotone — өөрөөр хэлбэл, өсөх эсвэл буурах) байлгавал тэр нь заавал нийлэх ёстой гэдэг нь үнэн байна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 6.3.8 (Зааглагдсан монотон дарааллууд нийлдэг)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь ямар нэгэн төгсгөлөг дээд зааг <span class="math inline">\(M \in \mathbf{R}\)</span>-тэй бөгөөд мөн өсөх (өөрөөр хэлбэл, бүх <span class="math inline">\(n \ge m\)</span>-ийн хувьд <span class="math inline">\(a_{n+1} \ge a_n\)</span> байх) бодит тоонуудын дараалал байг[cite: 154]. Тэгвэл <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь нийлэгч бөгөөд үнэндээ <span class="math display">\[\lim_{n \to \infty} a_n = \sup(a_n)_{n=m}^\infty \le M\]</span> байна[cite: 154].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.3.3-ыг үзнэ үү[cite: 154]. <span class="math inline">\(\square\)</span></p>
+<p>Хэрэв <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дараалал доороосоо зааглагдсан бөгөөд буурах (өөрөөр хэлбэл, <span class="math inline">\(a_{n+1} \le a_n\)</span>) бол тэр нь нийлэгч бөгөөд хязгаар нь инфимумтай тэнцүү байдгийг үүнтэй адилаар баталж болно[cite: 154].</p>
+<p>Хэрэв дараалал өсөх эсвэл буурах аль нэг нь байвал түүнийг <strong>монотон</strong> гэнэ[cite: 154]. Өгүүлбэр 6.3.8 болон Мөрдөлгөө 6.1.17-оос харахад монотон дараалал нь зааглагдсан байх үед л нийлнэ[cite: 154].</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.3.9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(3, \, 3.1, \, 3.14, \, 3.141, \, 3.1415, \dots\)</span> дараалал нь өсөх бөгөөд дээрээсээ <span class="math inline">\(4\)</span>-өөр зааглагдсан[cite: 154]. Иймд Өгүүлбэр 6.3.8 ёсоор түүнд хязгаар заавал орших ба энэ нь <span class="math inline">\(4\)</span>-өөс бага буюу тэнцүү бодит тоо байна[cite: 154].</p>
+</div>
+</div>
+<p>Өгүүлбэр 6.3.8 нь монотон дарааллын хязгаар оршин байдаг гэж баталдаг боловч тэр хязгаар чухам юу болохыг шууд хэлдэггүй[cite: 154]. Гэсэн хэдий ч хязгаар оршин байдаг нь нэгэнт өгөгдсөн үед бага зэрэг нэмэлт ажил хийснээр тэр хязгаарыг ихэвчлэн олж чадна[cite: 154]. Жишээлбэл:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 6.3.10
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(0 &lt; x &lt; 1\)</span> байг[cite: 154]. Тэгвэл бидэнд <span class="math inline">\(\lim_{n \to \infty} x^n = 0\)</span> байна[cite: 154].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(0 &lt; x &lt; 1\)</span> тул <span class="math inline">\((x^n)_{n=1}^\infty\)</span> дараалал буурах болохыг харуулж болно (яагаад?)[cite: 154]. Нөгөө талаас, <span class="math inline">\((x^n)_{n=1}^\infty\)</span> дараалал нь <span class="math inline">\(0\)</span> гэсэн доод заагтай байна[cite: 154]. Иймд Өгүүлбэр 6.3.8-аар (супремумын оронд инфимум авч үзвэл) <span class="math inline">\((x^n)_{n=1}^\infty\)</span> дараалал нь ямар нэгэн <span class="math inline">\(L\)</span> хязгаар руу нийлнэ[cite: 154]. <span class="math inline">\(x^{n+1} = x \times x^n\)</span> тул хязгаарын хуулиудаас (Теорем 6.1.19) <span class="math inline">\((x^{n+1})_{n=1}^\infty\)</span> дараалал <span class="math inline">\(xL\)</span> рүү нийлдэгийг бид харна[cite: 154]. Гэвч <span class="math inline">\((x^{n+1})_{n=1}^\infty\)</span> дараалал нь зүгээр л нэгээр шилжүүлсэн <span class="math inline">\((x^n)_{n=2}^\infty\)</span> дараалал тул тэдгээр нь ижил хязгаартай байх ёстой (яагаад?)[cite: 154]. Иймд <span class="math inline">\(xL = L\)</span> болно[cite: 154]. <span class="math inline">\(x \neq 1\)</span> тул <span class="math inline">\(L\)</span>-ийг олбол <span class="math inline">\(L = 0\)</span> гарна[cite: 154]. Тиймээс <span class="math inline">\((x^n)_{n=1}^\infty\)</span> нь <span class="math inline">\(0\)</span> рүү нийлнэ[cite: 154]. <span class="math inline">\(\square\)</span></p>
+<p><span class="math inline">\(x &gt; 1\)</span> үед энэ баталгаа ажиллахгүй болохыг анхаарна уу (Дасгал 6.3.4)[cite: 154].</p>
+<section id="дасгалууд-6.3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-6.3">Дасгалууд — 6.3</h3>
+<ul>
+<li><strong>Дасгал 6.3.1.</strong> Жишээ 6.3.4 дэх батламжийг шалга[cite: 154].</li>
+<li><strong>Дасгал 6.3.2.</strong> Өгүүлбэр 6.3.6-г батал[cite: 154]. <em>(Зөвлөмж: Теорем 6.2.11-ийг ашигла[cite: 154].)</em></li>
+<li><strong>Дасгал 6.3.3.</strong> Өгүүлбэр 6.3.8-ыг батал[cite: 154]. <em>(Зөвлөмж: <span class="math inline">\(a_n\)</span> өсөх гэсэн таамаглалын хамт Өгүүлбэр 6.3.6-г ашиглан <span class="math inline">\(a_n\)</span> нь <span class="math inline">\(\sup(a_n)_{n=m}^\infty\)</span> рүү нийлдэгийг харуул[cite: 154].)</em></li>
+<li><strong>Дасгал 6.3.4.</strong> <span class="math inline">\(x &gt; 1\)</span> үед Өгүүлбэр 6.3.10 яагаад биелэхээ больдгийг тайлбарла[cite: 155]. Үнэндээ <span class="math inline">\(x &gt; 1\)</span> үед <span class="math inline">\((x^n)_{n=1}^\infty\)</span> дараалал сарнидаг болохыг харуул[cite: 155]. <em>(Зөвлөмж: эсрэгээс нь баталж, <span class="math inline">\((1/x)^n x^n = 1\)</span> адилтгал болон Теорем 6.1.19 дэх хязгаарын хуулиудыг ашигла[cite: 155].)</em> Үүнийг Жишээ 1.2.3 дахь үндэслэлтэй харьцуул; тэр жишээн дэх үндэслэлийн алдааг та одоо тайлбарлаж чадах уу[cite: 155]?</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="дээд-хязгаар-доод-хязгаар-ба-хязгаарын-цэгүүд" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="дээд-хязгаар-доод-хязгаар-ба-хязгаарын-цэгүүд"><span class="header-section-number">6.4</span> Дээд хязгаар, доод хязгаар ба хязгаарын цэгүүд</h2>
+<p>Дараах дарааллыг авч үзье[cite: 155]: <span class="math display">\[1.1, \, -1.01, \, 1.001, \, -1.0001, \, 1.00001, \dots.\]</span></p>
+<p>Хэрэв энэ дарааллыг график дээр дүрсэлбэл энэ дараалал нийлдэггүй болохыг (албан бусаар мэдээж) харна; дарааллын хагас хугацаанд <span class="math inline">\(1\)</span> рүү ойртож, хагас хугацаанд <span class="math inline">\(-1\)</span> рүү ойртож байгаа боловч аль нэг рүү нь ч нийлэхгүй байна; жишээлбэл, энэ нь хэзээ ч эцсийн дүндээ <span class="math inline">\(1\)</span>-д <span class="math inline">\(1/2\)</span>-ойр болдоггүй бөгөөд хэзээ ч эцсийн дүндээ <span class="math inline">\(-1\)</span>-д <span class="math inline">\(1/2\)</span>-ойр болдоггүй[cite: 155]. Гэсэн хэдий ч <span class="math inline">\(-1\)</span> болон <span class="math inline">\(+1\)</span> нь энэ дарааллын яг хязгаар биш хэдий ч ямар нэгэн бүрхэг утгаар тэдгээр нь хязгаар байхыг “хүсэж” буй мэт харагдаж байна[cite: 155]. Энэ ойлголтыг нарийвчлалтай болгохын тулд бид <strong>хязгаарын цэг</strong> (limit point)-ийн ойлголтыг оруулж ирье[cite: 155].</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.4.1 (Хязгаарын цэгүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь бодит тоонуудын дараалал, <span class="math inline">\(x\)</span> нь бодит тоо, мөн <span class="math inline">\(\varepsilon &gt; 0\)</span> нь бодит тоо байг[cite: 155]. <span class="math inline">\(a_n\)</span> нь <span class="math inline">\(x\)</span>-д <span class="math inline">\(\varepsilon\)</span>-ойр байх <span class="math inline">\(n \ge m\)</span> оршиж байх үед л бид <span class="math inline">\(x\)</span>-ийг <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дараалалд <strong><span class="math inline">\(\varepsilon\)</span>-наалдамхай</strong> (<span class="math inline">\(\varepsilon\)</span>-adherent) гэнэ[cite: 155]. <span class="math inline">\(N \ge m\)</span> бүрийн хувьд <span class="math inline">\(x\)</span> нь <span class="math inline">\((a_n)_{n=N}^\infty\)</span> дараалалд <span class="math inline">\(\varepsilon\)</span>-наалдамхай байх үед л бид <span class="math inline">\(x\)</span>-ийг <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дараалалд <strong>тасралтгүй <span class="math inline">\(\varepsilon\)</span>-наалдамхай</strong> (continually <span class="math inline">\(\varepsilon\)</span>-adherent) гэнэ[cite: 155]. Бодит <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дараалалд тасралтгүй <span class="math inline">\(\varepsilon\)</span>-наалдамхай байх үед л бид <span class="math inline">\(x\)</span>-ийг <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дарааллын <strong>хязгаарын цэг</strong> (limit point) эсвэл <strong>наалдамхай цэг</strong> (adherent point) гэнэ[cite: 155].</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.4.2.</strong> “наалдах” (to adhere) гэдэг үйл үг нь “наалдан тогтох” (to stick to) гэсэнтэй бараг ижил утгатай; иймд “наалдамхай” гэсэн нэр томьёо үүсжээ[cite: 155].</p>
+</blockquote>
+<p>Бүх тодорхойлолтыг задлан харвал, дурын <span class="math inline">\(\varepsilon &gt; 0\)</span> болон дурын <span class="math inline">\(N \ge m\)</span>-ийн хувьд <span class="math inline">\(|a_n - x| \le \varepsilon\)</span> байх <span class="math inline">\(n \ge N\)</span> оршиж байх үед л <span class="math inline">\(x\)</span> нь <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дарааллын хязгаарын цэг болохыг бид харна[cite: 155]. <em>(Энэ нь яагаад ижил тодорхойлолт болж байна вэ?)</em> Дараалал <span class="math inline">\(L\)</span>-д <span class="math inline">\(\varepsilon\)</span>-ойр байх (энэ нь дарааллын <em>бүх</em> элемент <span class="math inline">\(L\)</span>-ээс <span class="math inline">\(\varepsilon\)</span> зайд байх гэсэн үг) болон <span class="math inline">\(L\)</span> нь дараалалд <span class="math inline">\(\varepsilon\)</span>-наалдамхай байх (энэ нь дарааллын <em>зөвхөн ганц</em> элемент л <span class="math inline">\(L\)</span>-ээс <span class="math inline">\(\varepsilon\)</span> зайд байхыг шаардана) хоёрын ялгааг анхаарна уу[cite: 155]. Мөн <span class="math inline">\(L\)</span> нь <span class="math inline">\((a_n)_{n=m}^\infty\)</span>-д тасралтгүй <span class="math inline">\(\varepsilon\)</span>-наалдамхай байхын тулд <em>бүх</em> <span class="math inline">\(N \ge m\)</span>-ийн хувьд <span class="math inline">\((a_n)_{n=N}^\infty\)</span>-д <span class="math inline">\(\varepsilon\)</span>-наалдамхай байх ёстой бол, <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь <span class="math inline">\(L\)</span>-д эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-ойр байхын тулд <em>ямар нэгэн</em> <span class="math inline">\(N \ge m\)</span>-ийн хувьд <span class="math inline">\((a_n)_{n=N}^\infty\)</span> нь <span class="math inline">\(L\)</span>-д <span class="math inline">\(\varepsilon\)</span>-ойр байхад л хангалттай[cite: 155]. Ийнхүү хязгаар болон хязгаарын цэгийн хооронд кванторуудын хувьд зарим нарийн ялгаа бий[cite: 155].</p>
+<p>Хязгаарын цэгүүд нь зөвхөн төгсгөлөг бодит тоонуудын хувьд л тодорхойлогддог болохыг анхаарна уу[cite: 155]. <span class="math inline">\(+\infty\)</span> эсвэл <span class="math inline">\(-\infty\)</span> хязгаарын цэг байх ойлголтыг мөн хатуу тодорхойлох боломжтой; Дасгал 6.4.8-ыг үзнэ үү[cite: 155].</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.4.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=1}^\infty\)</span> нь <span class="math display">\[0.9, \, 0.99, \, 0.999, \, 0.9999, \, 0.99999, \dots\]</span> дарааллыг тэмдэглэж байг[cite: 155].</p>
+</div>
+</div>
+<p><span class="math inline">\(0.8\)</span> тоо нь энэ дараалалд <span class="math inline">\(0.1\)</span>-наалдамхай, учир нь <span class="math inline">\(0.8\)</span> нь энэ дарааллын гишүүн болох <span class="math inline">\(0.9\)</span>-д <span class="math inline">\(0.1\)</span>-ойр байна[cite: 146]. Гэвч энэ нь энэ дараалалд тасралтгүй <span class="math inline">\(0.1\)</span>-наалдамхай <em>биш</em>, учир нь энэ дарааллын эхний элементийг хасмагц <span class="math inline">\(0.8\)</span>-д <span class="math inline">\(0.1\)</span>-ойр байх дарааллын гишүүн байхгүй болно[cite: 146]. Тухайлбал, <span class="math inline">\(0.8\)</span> нь энэ дарааллын хязгаарын цэг биш юм[cite: 146]. Нөгөө талаас, <span class="math inline">\(1\)</span> тоо нь энэ дараалалд <span class="math inline">\(0.1\)</span>-наалдамхай бөгөөд үнэндээ энэ дараалалд тасралтгүй <span class="math inline">\(0.1\)</span>-наалдамхай байна, учир нь дарааллын эхний хэдэн гишүүнийг хассан ч <span class="math inline">\(1\)</span>-д <span class="math inline">\(0.1\)</span>-ойр байх зүйл байсаар байна[cite: 146]. Үнэндээ энэ нь <span class="math inline">\(\varepsilon\)</span> бүрийн хувьд энэ дараалалд тасралтгүй <span class="math inline">\(\varepsilon\)</span>-наалдамхай тул энэ дарааллын хязгаарын цэг болно[cite: 146].</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.4.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Одоо <span class="math display">\[1.1, \, -1.01, \, 1.001, \, -1.0001, \, 1.00001, \dots\]</span> дарааллыг авч үзье[cite: 146].</p>
+</div>
+</div>
+<p><span class="math inline">\(1\)</span> тоо нь энэ дараалалд <span class="math inline">\(0.1\)</span>-наалдамхай; үнэндээ тасралтгүй <span class="math inline">\(0.1\)</span>-наалдамхай, учир нь дарааллын хэдэн ч элементийг хассан бай <span class="math inline">\(1\)</span>-д <span class="math inline">\(0.1\)</span>-ойр байх дарааллын зарим элемент байсаар байна[cite: 146]. <em>(Өмнө хэлэлцсэнчлэн, </em>бүх* элемент <span class="math inline">\(1\)</span>-д <span class="math inline">\(0.1\)</span>-ойр байх албагүй, зөвхөн зарим нь л байхад хангалттай; иймд <span class="math inline">\(0.1\)</span>-наалдамхай байх нь <span class="math inline">\(0.1\)</span>-ойр байхаас сул, харин тасралтгүй <span class="math inline">\(0.1\)</span>-наалдамхай байх нь эцсийн дүндээ <span class="math inline">\(0.1\)</span>-ойр байхаас ялгаатай ойлголт юм[cite: 146].)* Үнэндээ бодит <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math inline">\(1\)</span> тоо нь энэ дараалалд тасралтгүй <span class="math inline">\(\varepsilon\)</span>-наалдамхай тул энэ дарааллын хязгаарын цэг болно[cite: 146]. Үүнтэй адилаар <span class="math inline">\(-1\)</span> нь энэ дарааллын хязгаарын цэг; харин жишээлбэл <span class="math inline">\(0\)</span> нь хязгаарын цэг <em>биш</em>, учир нь түүнд тасралтгүй <span class="math inline">\(0.1\)</span>-наалдамхай биш юм[cite: 146].</p>
+<p>Мэдээж хязгаарууд нь хязгаарын цэгүүдийн нэг тусгай тохиолдол юм:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 6.4.5 (Хязгаарууд бол хязгаарын цэгүүд мөн)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь <span class="math inline">\(c\)</span> бодит тоо руу нийлдэг дараалал байг[cite: 146]. Тэгвэл <span class="math inline">\(c\)</span> нь <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дарааллын хязгаарын цэг болох ба үнэндээ <span class="math inline">\((a_n)_{n=m}^\infty\)</span>-ийн цорын ганц хязгаарын цэг байна[cite: 146].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.4.1-ийг үзнэ үү[cite: 146]. <span class="math inline">\(\square\)</span></p>
+<p>Одоо бид хязгаарын цэгүүдийн хоёр тусгай төрөл болох <strong>дээд хязгаар</strong> (limit superior — <span class="math inline">\(\limsup\)</span>) болон <strong>доод хязгаар</strong> (limit inferior — <span class="math inline">\(\liminf\)</span>)-ыг авч үзье[cite: 146].</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.4.6 (Дээд хязгаар ба доод хязгаар)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь дараалал гэж үзье[cite: 146]. Бид <span class="math display">\[a_N^+ := \sup(a_n)_{n=N}^\infty\]</span> томьёогоор шинэ <span class="math inline">\((a_N^+)_{N=m}^\infty\)</span> дарааллыг тодорхойлно[cite: 146]. Илүү албан бусаар, <span class="math inline">\(a_N^+\)</span> нь <span class="math inline">\(a_N\)</span>-ээс эхэлсэн дарааллын бүх элементийн супремум юм[cite: 146]. Дараа нь бид <span class="math inline">\(\limsup_{n \to \infty} a_n\)</span> гэж тэмдэглэгдэх <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дарааллын <strong>дээд хязгаар</strong>-ыг <span class="math display">\[\limsup_{n \to \infty} a_n := \inf(a_N^+)_{N=m}^\infty\]</span> томьёогоор тодорхойлно[cite: 146]. Үүнтэй адилаар бид <span class="math display">\[a_N^- := \inf(a_n)_{n=N}^\infty\]</span> гэж тодорхойлж, <span class="math inline">\(\liminf_{n \to \infty} a_n\)</span> гэж тэмдэглэгдэх <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дарааллын <strong>доод хязгаар</strong>-ыг <span class="math display">\[\liminf_{n \to \infty} a_n := \sup(a_N^-)_{N=m}^\infty\]</span> томьёогоор тодорхойлно[cite: 146, 147].</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.4.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a_1, a_2, a_3, \dots\)</span> нь <span class="math display">\[1.1, \, -1.01, \, 1.001, \, -1.0001, \, 1.00001, \dots\]</span> дарааллыг тэмдэглэж байг[cite: 147]. Тэгвэл <span class="math inline">\(a_1^+, a_2^+, a_3^+, \dots\)</span> нь <span class="math display">\[1.1, \, 1.001, \, 1.001, \, 1.00001, \, 1.00001, \dots\]</span> дараалал болох ба (яагаад?) түүний инфимум нь <span class="math inline">\(1\)</span> байна[cite: 147]. Иймд энэ дарааллын дээд хязгаар нь <span class="math inline">\(1\)</span> болно[cite: 147]. Үүнтэй адилаар <span class="math inline">\(a_1^-, a_2^-, a_3^-, \dots\)</span> нь <span class="math display">\[-1.01, \, -1.01, \, -1.0001, \, -1.0001, \, -1.000001, \dots\]</span> дараалал болох ба (яагаад?) түүний супремум нь <span class="math inline">\(-1\)</span> байна[cite: 147]. Иймд энэ дарааллын доод хязгаар нь <span class="math inline">\(-1\)</span> болно[cite: 147]. Үүнийг харгалзан <span class="math inline">\(1.1\)</span> ба <span class="math inline">\(-1.01\)</span> болох дарааллын супремум болон инфимумтай харьцуулах хэрэгтэй[cite: 147].</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.4.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a_1, a_2, a_3, \dots\)</span> нь <span class="math display">\[1, \, -2, \, 3, \, -4, \, 5, \, -6, \, 7, \, -8, \dots\]</span> дарааллыг тэмдэглэж байг[cite: 147]. Тэгвэл <span class="math inline">\(a_1^+, a_2^+, \dots\)</span> нь <span class="math display">\[+\infty, \, +\infty, \, +\infty, \, +\infty, \dots\]</span> дараалал болох тул (яагаад?) дээд хязгаар нь <span class="math inline">\(+\infty\)</span> байна[cite: 147]. Үүнтэй адилаар <span class="math inline">\(a_1^-, a_2^-, \dots\)</span> нь <span class="math display">\[-\infty, \, -\infty, \, -\infty, \, -\infty, \dots\]</span> дараалал болох тул доод хязгаар нь <span class="math inline">\(-\infty\)</span> байна[cite: 147].</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.4.9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a_1, a_2, a_3, \dots\)</span> нь <span class="math display">\[1, \, -1/2, \, 1/3, \, -1/4, \, 1/5, \, -1/6, \dots\]</span> дарааллыг тэмдэглэж байг[cite: 147]. Тэгвэл <span class="math inline">\(a_1^+, a_2^+, \dots\)</span> нь <span class="math display">\[1, \, 1/3, \, 1/3, \, 1/5, \, 1/5, \, 1/7, \dots\]</span> дараалал болох ба энэ нь <span class="math inline">\(0\)</span> инфимумтэй тул (яагаад?) дээд хязгаар нь <span class="math inline">\(0\)</span> байна[cite: 147, 148]. Үүнтэй адилаар <span class="math inline">\(a_1^-, a_2^-, \dots\)</span> нь <span class="math display">\[-1/2, \, -1/2, \, -1/4, \, -1/4, \, -1/6, \, -1/6, \dots\]</span> дараалал болох ба энэ нь <span class="math inline">\(0\)</span> супремумтэй[cite: 148]. Иймд доод хязгаар нь мөн <span class="math inline">\(0\)</span> байна[cite: 148].</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.4.10
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a_1, a_2, a_3, \dots\)</span> нь <span class="math display">\[1, \, 2, \, 3, \, 4, \, 5, \, 6, \dots\]</span> дарааллыг тэмдэглэж байг[cite: 148]. Тэгвэл <span class="math inline">\(a_1^+, a_2^+, \dots\)</span> нь <span class="math display">\[+\infty, \, +\infty, \, +\infty, \dots\]</span> дараалал болох тул дээд хязгаар нь <span class="math inline">\(+\infty\)</span> байна[cite: 148]. Үүнтэй адилаар <span class="math inline">\(a_1^-, a_2^-, \dots\)</span> нь <span class="math display">\[1, \, 2, \, 3, \, 4, \, 5, \dots\]</span> дараалал болох ба энэ нь <span class="math inline">\(+\infty\)</span> супремумтэй[cite: 148]. Иймд доод хязгаар нь мөн <span class="math inline">\(+\infty\)</span> байна[cite: 148].</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.4.11.</strong> Зарим зохиогч <span class="math inline">\(\limsup_{n \to \infty} a_n\)</span>-ийн оронд <span class="math inline">\(\overline{\lim}_{n \to \infty} a_n\)</span> тэмдэглэгээг, харин <span class="math inline">\(\liminf_{n \to \infty} a_n\)</span>-ийн оронд <span class="math inline">\(\underline{\lim}_{n \to \infty} a_n\)</span> тэмдэглэгээг ашигладаг[cite: 148]. Дарааллын эхлэх индекс <span class="math inline">\(m\)</span> ач холбогдолгүй болохыг анхаарна уу (Дасгал 6.4.2-ыг үзнэ үү)[cite: 148].</p>
+</blockquote>
+<p>Поршний аналоги руу эргэн орвол, <span class="math inline">\(+\infty\)</span> дээр байгаа поршень <span class="math inline">\(a_1, a_2, \dots\)</span> дараалалд тулж зогсох хүртлээ зүүн тийш хөдөлж байна гэж төсөөл[cite: 148]. Түүний зогсох газар нь <span class="math inline">\(a_1, a_2, a_3, \dots\)</span>-ийн супремум болох ба энэ нь бидний шинэ тэмдэглэгээгээр <span class="math inline">\(a_1^+\)</span> юм[cite: 148]. Одоо бид дарааллаас эхний элемент <span class="math inline">\(a_1\)</span>-ийг авч хаяя; энэ нь манай поршныг зүүн тийш гулсаж <span class="math inline">\(a_2^+\)</span> шинэ цэг дээр очиход хүргэж болно (хэдийгээр олон тохиолдолд поршень хөдлөхгүй бөгөөд <span class="math inline">\(a_2^+\)</span> нь <span class="math inline">\(a_1^+\)</span>-тай зүгээр л ижил байна)[cite: 148]. Дараа нь бид хоёр дахь элемент <span class="math inline">\(a_2\)</span>-ийг авч хаяснаар поршень бага зэрэг илүү гулсана[cite: 148]. Хэрэв бид үүнийг хийсээр байвал поршень гулссаар байх боловч цааш явж чадахгүй нэг цэг байх ба энэ нь дарааллын дээд хязгаар юм[cite: 148]. Үүнтэй төстэй аналоги нь дарааллын доод хязгаарыг дүрсэлж чадна[cite: 148].</p>
+<p>Одоо бид дээд хязгаар болон доод хязгаарын зарим үндсэн шинж чанарыг тайлбарлая[cite: 148].</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 6.4.12
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь бодит тоонуудын дараалал байг, <span class="math inline">\(L^+\)</span> нь энэ дарааллын дээд хязгаар байг, мөн <span class="math inline">\(L^-\)</span> нь энэ дарааллын доод хязгаар байг (иймд <span class="math inline">\(L^+\)</span> ба <span class="math inline">\(L^-\)</span> хоёулаа өргөтгөсөн бодит тоонууд байна)[cite: 148].</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(x &gt; L^+\)</span> байх <span class="math inline">\(x\)</span> бүрийн хувьд бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд <span class="math inline">\(a_n &lt; x\)</span> байх <span class="math inline">\(N \ge m\)</span> оршино[cite: 148]. <em>(Өөрөөр хэлбэл, <span class="math inline">\(x &gt; L^+\)</span> байх <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дарааллын элементүүд эцсийн дүндээ <span class="math inline">\(x\)</span>-ээс бага байна[cite: 148].)</em> Үүнтэй адилаар <span class="math inline">\(y &lt; L^-\)</span> байх <span class="math inline">\(y\)</span> бүрийн хувьд бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд <span class="math inline">\(a_n &gt; y\)</span> байх <span class="math inline">\(N \ge m\)</span> оршино[cite: 148].</li>
+<li><strong>(б)</strong> <span class="math inline">\(x &lt; L^+\)</span> байх <span class="math inline">\(x\)</span> бүр болон <span class="math inline">\(N \ge m\)</span> бүрийн хувьд <span class="math inline">\(a_n &gt; x\)</span> байх <span class="math inline">\(n \ge N\)</span> оршино[cite: 148]. <em>(Өөрөөр хэлбэл, <span class="math inline">\(x &lt; L^+\)</span> байх <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дарааллын элементүүд <span class="math inline">\(x\)</span>-ээс хязгааргүй олон удаа давж гарна[cite: 148].)</em> Үүнтэй адилаар <span class="math inline">\(y &gt; L^-\)</span> байх <span class="math inline">\(y\)</span> бүр болон <span class="math inline">\(N \ge m\)</span> бүрийн хувьд <span class="math inline">\(a_n &lt; y\)</span> байх <span class="math inline">\(n \ge N\)</span> оршино[cite: 148].</li>
+<li><strong>(в)</strong> Бидэнд <span class="math inline">\(\inf(a_n)_{n=m}^\infty \le L^- \le L^+ \le \sup(a_n)_{n=m}^\infty\)</span> байна[cite: 149].</li>
+<li><strong>(г)</strong> Хэрэв <span class="math inline">\(c\)</span> нь <span class="math inline">\((a_n)_{n=m}^\infty\)</span>-ийн дурын хязгаарын цэг бол бидэнд <span class="math inline">\(L^- \le c \le L^+\)</span> байна[cite: 149].</li>
+<li><strong>(д)</strong> Хэрэв <span class="math inline">\(L^+\)</span> нь төгсгөлөг бол тэр нь <span class="math inline">\((a_n)_{n=m}^\infty\)</span>-ийн хязгаарын цэг байна[cite: 149]. Үүнтэй адилаар хэрэв <span class="math inline">\(L^-\)</span> нь төгсгөлөг бол тэр нь хязгаарын цэг байна[cite: 149].</li>
+<li><strong>(е)</strong> <span class="math inline">\(c\)</span> нь бодит тоо байг[cite: 149]. Хэрэв <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь <span class="math inline">\(c\)</span> рүү нийлдэг бол бидэнд заавал <span class="math inline">\(L^+ = L^- = c\)</span> байна[cite: 149]. Эсрэгээрээ, хэрэв <span class="math inline">\(L^+ = L^- = c\)</span> бол <span class="math inline">\((a_n)_{n=m}^\infty\)</span> нь <span class="math inline">\(c\)</span> рүү нийлнэ[cite: 149].</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Бид (а) болон (б)-г баталж, үлдсэн хэсгүүдийг дасгалуудад үлдээе[cite: 149]. Эхлээд <span class="math inline">\(x &gt; L^+\)</span> гэж үзье[cite: 149]. Тэгвэл <span class="math inline">\(L^+\)</span>-ийн тодорхойлолтоор бидэнд <span class="math inline">\(x &gt; \inf(a_N^+)_{N=m}^\infty\)</span> байна[cite: 149]. Өгүүлбэр 6.3.6 ёсоор <span class="math inline">\(x &gt; a_N^+\)</span> байх <span class="math inline">\(N \ge m\)</span> бүхэл тоо заавал орших ёстой[cite: 149]. <span class="math inline">\(a_N^+\)</span>-ийн тодорхойлолтоор энэ нь <span class="math inline">\(x &gt; \sup(a_n)_{n=N}^\infty\)</span> гэсэн үг[cite: 149]. Иймд дахин Өгүүлбэр 6.3.6 ёсоор хүссэн ёсоор бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд <span class="math inline">\(x &gt; a_n\)</span> байна[cite: 149]. Энэ нь (а)-ийн эхний хэсгийг батална; (а)-ийн хоёр дахь хэсэг үүнтэй төстэйгөөр батлагдана[cite: 149].</p>
+<p>Одоо бид (б)-г баталъя[cite: 149]. <span class="math inline">\(x &lt; L^+\)</span> гэж үзье[cite: 149]. Тэгвэл бидэнд <span class="math inline">\(x &lt; \inf(a_N^+)_{N=m}^\infty\)</span> байна[cite: 149]. Хэрэв бид дурын <span class="math inline">\(N \ge m\)</span>-ийг бэхэлбэл Өгүүлбэр 6.3.6 ёсоор бидэнд <span class="math inline">\(x &lt; a_N^+\)</span> байна[cite: 149]. <span class="math inline">\(a_N^+\)</span>-ийн тодорхойлолтоор энэ нь <span class="math inline">\(x &lt; \sup(a_n)_{n=N}^\infty\)</span> гэсэн үг[cite: 149]. Иймд дахин Өгүүлбэр 6.3.6 ёсоор хүссэн ёсоор <span class="math inline">\(a_n &gt; x\)</span> байх <span class="math inline">\(n \ge N\)</span> заавал орших ёстой[cite: 149]. Энэ нь (б)-ийн эхний хэсгийг батална; (б)-ийн хоёр дахь хэсэг үүнтэй төстэйгөөр батлагдана[cite: 149].</p>
+<p>(в), (г), (д), (е)-ийн баталгааг Дасгал 6.4.3-т үлдээв[cite: 149]. <span class="math inline">\(\square\)</span></p>
+<p>Өгүүлбэр 6.4.12-ын (г) ба (д) хэсгүүд нь тухайлбал <span class="math inline">\(L^+\)</span> нь <span class="math inline">\((a_n)_{n=m}^\infty\)</span>-ийн хамгийн их хязгаарын цэг бөгөөд <span class="math inline">\(L^-\)</span> нь хамгийн бага хязгаарын цэг болохыг (хэрэв <span class="math inline">\(L^+\)</span> ба <span class="math inline">\(L^-\)</span> төгсгөлөг бол) хэлж байна[cite: 149]. Дараа нь Өгүүлбэр 6.4.12(е) нь хэрэв <span class="math inline">\(L^+\)</span> ба <span class="math inline">\(L^-\)</span> давхцаж (өөрөөр хэлбэл, зөвхөн ганц хязгаарын цэг байх ба) төгсгөлөг бол уг дараалал үнэндээ нийлдэг гэж өгүүлж байна[cite: 149]. Энэ нь дараалал нийлдэг эсэхийг шалгах аргыг өгдөг: түүний дээд хязгаар болон доод хязгаарыг тооцоолж, тэнцүү эсэхийг харна[cite: 149].</p>
+<p>Одоо бид дээд хязгаар болон доод хязгаарын жиших үндсэн шинж чанарыг өгье[cite: 149].</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 6.4.13 (Жиших зарчим)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=m}^\infty\)</span> ба <span class="math inline">\((b_n)_{n=m}^\infty\)</span> нь бүх <span class="math inline">\(n \ge m\)</span>-ийн хувьд <span class="math inline">\(a_n \le b_n\)</span> байх бодит тоонуудын хоёр дараалал гэж үзье[cite: 149]. Тэгвэл бидэнд дараах тэнцэтгэл бишүүд байна: <span class="math display">\[
+\begin{aligned}
+\sup(a_n)_{n=m}^\infty &amp;\le \sup(b_n)_{n=m}^\infty \\
+\inf(a_n)_{n=m}^\infty &amp;\le \inf(b_n)_{n=m}^\infty \\
+\limsup_{n \to \infty} a_n &amp;\le \limsup_{n \to \infty} b_n \\
+\liminf_{n \to \infty} a_n &amp;\le \liminf_{n \to \infty} b_n
+\end{aligned}
+\]</span>[cite: 149].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.4.4-ийг үзнэ үү[cite: 149]. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 6.4.14 (Хавчигдах шинжүүр)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=m}^\infty\)</span>, <span class="math inline">\((b_n)_{n=m}^\infty\)</span>, ба <span class="math inline">\((c_n)_{n=m}^\infty\)</span> нь бүх <span class="math inline">\(n \ge m\)</span>-ийн хувьд <span class="math display">\[a_n \le b_n \le c_n\]</span> байх бодит тоонуудын дарааллууд байг[cite: 149]. Мөн <span class="math inline">\((a_n)_{n=m}^\infty\)</span> ба <span class="math inline">\((c_n)_{n=m}^\infty\)</span> хоёулаа ижил <span class="math inline">\(L\)</span> хязгаар руу нийлдэг гэж үзье[cite: 149]. Тэгвэл <span class="math inline">\((b_n)_{n=m}^\infty\)</span> нь мөн <span class="math inline">\(L\)</span> рүү нийлнэ[cite: 149].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.4.5-ыг үзнэ үү[cite: 150]. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.4.15
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бид <span class="math inline">\(\lim_{n \to \infty} 1/n = 0\)</span> гэдгийг аль хэдийн мэднэ (Өгүүлбэр 6.1.11-ийг үзнэ үү)[cite: 150]. Хязгаарын хуулиудаар (Теорем 6.1.19) энэ нь мөн <span class="math inline">\(\lim_{n \to \infty} 2/n = 0\)</span> болон <span class="math inline">\(\lim_{n \to \infty} -2/n = 0\)</span> болохыг мөрдлөг болгон гаргана[cite: 150]. Дараа нь хавчигдах шинжүүр нь бүх <span class="math inline">\(n \ge 1\)</span>-ийн хувьд <span class="math display">\[-2/n \le b_n \le 2/n\]</span> биелэх дурын <span class="math inline">\((b_n)_{n=1}^\infty\)</span> дараалал <span class="math inline">\(0\)</span> рүү нийлдэгийг харуулна[cite: 150]. Жишээлбэл, бид үүнийг ашиглан <span class="math inline">\((-1)^n/n + 1/n^2\)</span> дараалал <span class="math inline">\(0\)</span> рүү нийлдэгийг эсвэл <span class="math inline">\(2^{-n}\)</span> нь <span class="math inline">\(0\)</span> рүү нийлдэгийг харуулж чадна[cite: 150]. Бүх <span class="math inline">\(n \ge 1\)</span>-ийн хувьд <span class="math inline">\(0 \le 2^{-n} \le 1/n\)</span> болохыг индукцээр харуулж болдгийг анхаарна уу[cite: 150].</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.4.16.</strong> Хавчигдах шинжүүр нь хязгаарын хуулиуд болон монотон зааглагдсан дарааллууд үргэлж хязгаартай байдаг зарчимтай хосолсноор олон тооны хязгаарыг тооцоолох боломжийг олгодог[cite: 150]. Бид дараагийн бүлэгт зарим жишээ өгөх болно[cite: 150].</p>
+</blockquote>
+<p>Хавчигдах шинжүүрийн түгээмэл хэрэглэгддэг нэг үр дагавар бол:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 6.4.17 (Дарааллын тэгийн шинжүүр)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=M}^\infty\)</span> нь бодит тоонуудын дараалал байг[cite: 150]. Тэгвэл <span class="math inline">\(\lim_{n \to \infty} a_n\)</span> хязгаар оршин байх ба тэгтэй тэнцүү байх нь <span class="math inline">\(\lim_{n \to \infty} |a_n|\)</span> хязгаар оршин байх ба тэгтэй тэнцүү байхтай зайлшгүй бөгөөд хүрэлцээтэй[cite: 150].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.4.7-г үзнэ үү[cite: 150]. <span class="math inline">\(\square\)</span></p>
+<p>Бид энэ хэсгийг Өгүүлбэр 6.1.12-ийн дараах сайжруулалтаар төгсгөе[cite: 150].</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 6.4.18 (Бодит тоонуудын гүйцэд чанар)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бодит тоонуудын <span class="math inline">\((a_n)_{n=1}^\infty\)</span> дараалал Кошийн дараалал байх нь нийлэгч байхтай зайлшгүй бөгөөд хүрэлцээтэй[cite: 150].</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.4.19.</strong> Энэ нь санаа агуулгын хувьд Өгүүлбэр 6.1.15-тай маш төстэй боловч Өгүүлбэр 6.1.15 нь бодит тоонуудын оронд рационал тоонуудын Кошийн дарааллуудад хамаардаг тул энэ нь бага зэрэг илүү ерөнхий юм[cite: 150].</p>
+</blockquote>
+<p><strong>Баталгаа.</strong> Нийлэгч дараалал бүр Кошийнх байдаг гэдгийг Өгүүлбэр 6.1.12 аль хэдийн хэлж байгаа тул Кошийн дараалал бүр нийлэгч байдаг гэдгийг харуулахад л хангалттай[cite: 150].</p>
+<p><span class="math inline">\((a_n)_{n=1}^\infty\)</span> нь Кошийн дараалал байг[cite: 150]. Лемм 5.1.15-аас (эсвэл илүү нарийвчилбал, тэр леммийн бодит тоонууд руу хийсэн өргөтгөлөөс, энэ нь яг ижил аргаар батлагдана) <span class="math inline">\((a_n)_{n=1}^\infty\)</span> дараалал зааглагдсан гэдгийг бид мэднэ; Лемм 6.4.13-аар (эсвэл Өгүүлбэр 6.4.12(в)-ээр) энэ нь дарааллын <span class="math inline">\(L^- := \liminf_{n \to \infty} a_n\)</span> ба <span class="math inline">\(L^+ := \limsup_{n \to \infty} a_n\)</span> хоёулаа төгсгөлөг болохыг мөрдлөг болгон гаргана[cite: 150]. Дараалал нийлдэг гэдгийг харуулахын тулд Өгүүлбэр 6.4.12(е) ёсоор <span class="math inline">\(L^- = L^+\)</span> болохыг харуулахад хангалттай[cite: 150].</p>
+<p>Одоо <span class="math inline">\(\varepsilon &gt; 0\)</span> нь дурын бодит тоо байг[cite: 150]. <span class="math inline">\((a_n)_{n=1}^\infty\)</span> нь Кошийн дараалал тул эцсийн дүндээ <span class="math inline">\(\varepsilon\)</span>-тогтвортой байх ёстой, иймд тухайлбал <span class="math inline">\((a_n)_{n=N}^\infty\)</span> дараалал <span class="math inline">\(\varepsilon\)</span>-тогтвортой байх <span class="math inline">\(N \ge 1\)</span> оршино[cite: 150]. Тухайлбал, бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд бидэнд <span class="math inline">\(a_N - \varepsilon \le a_n \le a_N + \varepsilon\)</span> байна[cite: 150]. Өгүүлбэр 6.3.6-аар (эсвэл Лемм 6.4.13-аар) энэ нь <span class="math display">\[a_N - \varepsilon \le \inf(a_n)_{n=N}^\infty \le \sup(a_n)_{n=N}^\infty \le a_N + \varepsilon\]</span> болохыг мөрдлөг болгох ба улмаар <span class="math inline">\(L^-\)</span> ба <span class="math inline">\(L^+\)</span>-ийн тодорхойлолтоор (мөн дахин Өгүүлбэр 6.3.6-аар) <span class="math display">\[a_N - \varepsilon \le L^- \le L^+ \le a_N + \varepsilon\]</span> болно[cite: 150, 151]. Иймд бидэнд <span class="math display">\[0 \le L^+ - L^- \le 2\varepsilon\]</span> байна[cite: 151].</p>
+<p>Гэвч энэ нь бүх <span class="math inline">\(\varepsilon &gt; 0\)</span>-ийн хувьд үнэн бөгөөд <span class="math inline">\(L^+\)</span> ба <span class="math inline">\(L^-\)</span> нь <span class="math inline">\(\varepsilon\)</span>-оос хамаарахгүй; иймд бидэнд заавал <span class="math inline">\(L^+ = L^-\)</span> байх ёстой[cite: 151]. <em>(Хэрэв <span class="math inline">\(L^+ &gt; L^-\)</span> байсан бол бид <span class="math inline">\(\varepsilon := (L^+ - L^-)/3\)</span> гэж тавиад зөрчилд хүрч чадна[cite: 151].)</em> Ийнхүү Өгүүлбэр 6.4.12(е)-ээр бид уг дараалал нийлдэг болохыг харна[cite: 151]. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.4.20.</strong> Метрик огторгуйн хэлээр (<em>Analysis II</em> номын 1-р бүлгийг үзнэ үү) Теорем 6.4.18 нь бодит тоонуудыг <strong>гүйцэд метрик огторгуй</strong> (complete metric space) үүсгэдэг — өөрөөр хэлбэл рационал тоонуудын адил “нүх” агуулдаггүй болохыг баталдаг[cite: 151]. (Рационал тоонуудад мэдээж өөр рационал тоо руу нийлдэггүй Кошийн дарааллууд олон бий; жишээлбэл иррационал <span class="math inline">\(\sqrt{2}\)</span> руу нийлдэг <span class="math inline">\(1, \, 1.4, \, 1.41, \, 1.414, \, 1.4142, \dots\)</span> дарааллыг авч үзье[cite: 151].) Энэ чанар нь хамгийн бага дээд заагийн чанартай (Теорем 5.5.9) нягт холбоотой бөгөөд хожмын бүлгүүдэд харахчлан анализ хийх (хязгаар авах, уламжлал ба интеграл авах, функцийн тэгүүдийг олох гэх мэт) зорилгын хувьд бодит тоонуудыг рационал тоонуудаас давуу болгодог үндсэн шинж чанаруудын нэг юм[cite: 151].</p>
+</blockquote>
+<section id="дасгалууд-6.4" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-6.4">Дасгалууд — 6.4</h3>
+<ul>
+<li><strong>Дасгал 6.4.1.</strong> Өгүүлбэр 6.4.5-ыг батал[cite: 151].</li>
+<li><strong>Дасгал 6.4.2.</strong> Хязгаарын цэг, дээд хязгаар, болон доод хязгаарын хувьд Дасгал 6.1.3 болон 6.1.4-ийн аналогийг томьёолж батал[cite: 151].</li>
+<li><strong>Дасгал 6.4.3.</strong> Өгүүлбэр 6.4.12-ын (в), (г), (д), (е) хэсгүүдийг батал[cite: 151]. <em>(Зөвлөмж: өгүүлбэрийн эхний хэсгүүдийг ашиглан хожмын хэсгүүдийг баталж болно[cite: 151].)</em></li>
+<li><strong>Дасгал 6.4.4.</strong> Лемм 6.4.13-ыг батал[cite: 151].</li>
+<li><strong>Дасгал 6.4.5.</strong> Мөрдөлгөө 6.4.14-ийг баталж харуулахын тулд Лемм 6.4.13-ыг ашигла[cite: 151].</li>
+<li><strong>Дасгал 6.4.6.</strong> Бүх <span class="math inline">\(n \ge 1\)</span>-ийн хувьд <span class="math inline">\(a_n &lt; b_n\)</span> байх боловч <span class="math inline">\(\sup(a_n)_{n=1}^\infty \neq \sup(b_n)_{n=1}^\infty\)</span> байх хоёр зааглагдсан <span class="math inline">\((a_n)_{n=1}^\infty\)</span> ба <span class="math inline">\((b_n)_{n=1}^\infty\)</span> дарааллын жишээ гарга[cite: 151]. Энэ нь яагаад Лемм 6.4.13-тай зөрчилдөхгүй болохыг тайлбарла[cite: 151].</li>
+<li><strong>Дасгал 6.4.7.</strong> Мөрдөлгөө 6.4.17-г батал[cite: 151]. Хэрэв энэ мөрдөлгөөний өгүүлбэр дэх тэгийг өөр ямар нэгэн тоогоор сольбол мөрдөлгөө хэвээр үнэн байх уу[cite: 151]?</li>
+<li><strong>Дасгал 6.4.8.</strong> Бодит тоонуудын <span class="math inline">\((a_n)_{n=M}^\infty\)</span> дараалалд төгсгөлөг дээд зааг байхгүй бол <span class="math inline">\(+\infty\)</span>-ийг хязгаарын цэг болгон авдаг, харин төгсгөлөг доод зааг байхгүй бол <span class="math inline">\(-\infty\)</span>-ийг хязгаарын цэг болгон авдаг гэж тодорхойлъё[cite: 151]. Энэ тодорхойлолтыг ашиглан <span class="math inline">\(\limsup_{n \to \infty} a_n\)</span> нь <span class="math inline">\((a_n)_{n=M}^\infty\)</span>-ийн хязгаарын цэг болохыг, цаашлаад <span class="math inline">\((a_n)_{n=M}^\infty\)</span>-ийн бусад бүх хязгаарын цэгээс их болохыг харуул; өөрөөр хэлбэл, дээд хязгаар нь дарааллын хамгийн их хязгаарын цэг байна[cite: 151]. Үүнтэй адилаар доод хязгаар нь дарааллын хамгийн бага хязгаарын цэг болохыг харуул[cite: 151]. <em>(Баталгааны явцад Өгүүлбэр 6.4.12-ыг ашиглаж болно[cite: 151].)</em></li>
+<li><strong>Дасгал 6.4.9.</strong> Дасгал 6.4.8 дахь тодорхойлолтыг ашиглан <span class="math inline">\(-\infty\)</span>, <span class="math inline">\(0\)</span>, болон <span class="math inline">\(+\infty\)</span> дээр яг гурван хязгаарын цэгтэй <span class="math inline">\((a_n)_{n=1}^\infty\)</span> дараалал байгуул[cite: 151].</li>
+<li><strong>Дасгал 6.4.10.</strong> <span class="math inline">\((a_n)_{n=N}^\infty\)</span> нь бодит тоонуудын дараалал байг ба <span class="math inline">\((b_m)_{m=M}^\infty\)</span> нь <span class="math inline">\(b_m\)</span> бүр <span class="math inline">\((a_n)_{n=N}^\infty\)</span>-ийн хязгаарын цэг байх бодит тоонуудын өөр нэг дараалал байг[cite: 152]. <span class="math inline">\(c\)</span> нь <span class="math inline">\((b_m)_{m=M}^\infty\)</span>-ийн хязгаарын цэг байг[cite: 152]. <span class="math inline">\(c\)</span> нь мөн <span class="math inline">\((a_n)_{n=N}^\infty\)</span>-ийн хязгаарын цэг болохыг батал[cite: 152]. <em>(Өөрөөр хэлбэл, хязгаарын цэгүүдийн хязгаарын цэгүүд нь анхны дарааллын хязгаарын цэгүүд өөрсдөө байдаг[cite: 152].)</em></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="зарим-стандарт-хязгаарууд" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="зарим-стандарт-хязгаарууд"><span class="header-section-number">6.5</span> Зарим стандарт хязгаарууд</h2>
+<p>Одоо бид хязгаарын хуулиуд болон хавчигдах шинжүүрээр зэвсэглэсэн тул олон тооны хязгаарыг тооцоолж чадна[cite: 152].</p>
+<p><span class="math inline">\(c, c, c, c, \dots\)</span> тогтмол дарааллын хязгаар онцгой энгийн байх ба дурын тогтмол <span class="math inline">\(c\)</span>-ийн хувьд бидэнд <span class="math display">\[\lim_{n \to \infty} c = c\]</span> байна (яагаад?)[cite: 152].</p>
+<p>Мөн бид Өгүүлбэр 6.1.11-д <span class="math inline">\(\lim_{n \to \infty} 1/n = 0\)</span> болохыг баталсан[cite: 152]. Эндээс одоо дараах нь мөрдөн гарна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 6.5.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Эерэг бүхэл тоо <span class="math inline">\(k \ge 1\)</span> бүрийн хувьд бидэнд <span class="math inline">\(\lim_{n \to \infty} 1/n^{1/k} = 0\)</span> байна[cite: 152].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Лемм 5.6.6-аас бид <span class="math inline">\(1/n^{1/k}\)</span> нь доороосоо <span class="math inline">\(0\)</span>-ээр зааглагдсан бөгөөд <span class="math inline">\(n\)</span>-ийн буурах функц болохыг мэднэ[cite: 152]. Иймд Өгүүлбэр 6.3.8 ёсоор (өсөх дарааллын оронд буурах дарааллыг авч үзвэл) энэ дараалал ямар нэгэн <span class="math inline">\(L \ge 0\)</span> хязгаар руу нийлдэг болохыг бид мэднэ: <span class="math display">\[L = \lim_{n \to \infty} 1/n^{1/k}.\]</span> Үүнийг <span class="math inline">\(k\)</span> зэрэгт дэвшүүлж, хязгаарын хуулиудыг (эсвэл илүү нарийвчилбал Теорем 6.1.19(б) болон индукцийг) ашиглавал бид <span class="math display">\[L^k = \lim_{n \to \infty} 1/n\]</span> гарган авна[cite: 152]. Өгүүлбэр 6.1.11 ёсоор иймд бидэнд <span class="math inline">\(L^k = 0\)</span> байна; энэ нь <span class="math inline">\(L\)</span> нь эерэг байж чадахгүй гэсэн үг (эсрэг тохиолдолд <span class="math inline">\(L^k\)</span> эерэг байх байсан), тиймээс <span class="math inline">\(L = 0\)</span> болж бидний баталгаа дуусна[cite: 152]. <span class="math inline">\(\square\)</span></p>
+<p>Бусад зарим үндсэн хязгаарууд:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 6.5.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(x\)</span> нь бодит тоо байг[cite: 152]. Тэгвэл <span class="math inline">\(\lim_{n \to \infty} x^n\)</span> хязгаар нь <span class="math inline">\(|x| &lt; 1\)</span> үед оршин байж тэгтэй тэнцүү, <span class="math inline">\(x = 1\)</span> үед оршин байж <span class="math inline">\(1\)</span>-тэй тэнцүү, харин <span class="math inline">\(x = -1\)</span> эсвэл <span class="math inline">\(|x| &gt; 1\)</span> үед сарнина[cite: 152].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.5.2-ыг үзнэ үү[cite: 152]. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 6.5.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дурын <span class="math inline">\(x &gt; 0\)</span>-ийн хувьд бидэнд <span class="math inline">\(\lim_{n \to \infty} x^{1/n} = 1\)</span> байна[cite: 152].</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.5.3-ыг үзнэ үү[cite: 152]. <span class="math inline">\(\square\)</span></p>
+<p>Бид цуваа болон дарааллын хувьд язгуурын болон харьцааны шинжүүрийг хөгжүүлсний дараа хожим зарим нэг стандарт хязгаарыг нэмж гарган авах болно[cite: 153].</p>
+<section id="дасгалууд-6.5" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-6.5">Дасгалууд — 6.5</h3>
+<ul>
+<li><strong>Дасгал 6.5.1.</strong> Дурын рационал <span class="math inline">\(q &gt; 0\)</span>-ийн хувьд <span class="math inline">\(\lim_{n \to \infty} 1/n^q = 0\)</span> болохыг харуул[cite: 153]. <em>(Зөвлөмж: Мөрдөлгөө 6.5.1 болон Теорем 6.1.19 хязгаарын хуулиудыг ашигла[cite: 153].)</em> <span class="math inline">\(\lim_{n \to \infty} n^q\)</span> хязгаар оршин байдаггүй гэж дүгнэ[cite: 153]. <em>(Зөвлөмж: Теорем 6.1.19(е)-г ашиглан эсрэгээс нь батал[cite: 153].)</em></li>
+<li><strong>Дасгал 6.5.2.</strong> Лемм 6.5.2-ыг батал[cite: 153]. <em>(Зөвлөмж: Өгүүлбэр 6.3.10, Дасгал 6.3.4, болон хавчигдах шинжүүрийг ашигла[cite: 153].)</em></li>
+<li><strong>Дасгал 6.5.3.</strong> Лемм 6.5.3-ыг батал[cite: 153]. <em>(Зөвлөмж: та <span class="math inline">\(x \ge 1\)</span> болон <span class="math inline">\(x &lt; 1\)</span> тохиолдлуудыг тусад нь авч үзэх шаардлага гарч магадгүй[cite: 153]. Эхлээд <span class="math inline">\(\varepsilon &gt; 0\)</span> болон бодит тоо <span class="math inline">\(M &gt; 0\)</span> бүрийн хувьд <span class="math inline">\(M^{1/n} \le 1 + \varepsilon\)</span> байх <span class="math inline">\(n\)</span> оршино гэсэн урьдчилсан үр дүнг батлахын тулд Лемм 6.5.2-ыг ашиглахыг хүсэж магадгүй[cite: 153].)</em></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="дэд-дарааллууд" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="дэд-дарааллууд"><span class="header-section-number">6.6</span> Дэд дарааллууд</h2>
+<p>Энэ бүлэг нь бодит тоонуудын <span class="math inline">\((a_n)_{n=m}^\infty\)</span> дараалал болон тэдгээрийн хязгаарыг судлахад зориулагдсан[cite: 153]. Зарим дараалал ганц хязгаар руу нийлж байхад бусад нь олон хязгаарын цэгтэй байсан[cite: 153]. Жишээлбэл, <span class="math display">\[1.1, \, 0.1, \, 1.01, \, 0.01, \, 1.001, \, 0.001, \, 1.0001, \dots\]</span> дараалал нь <span class="math inline">\(0\)</span> ба <span class="math inline">\(1\)</span> дээр (дашрамд дурдахад эдгээр нь мөн харгалзан <span class="math inline">\(\liminf\)</span> ба <span class="math inline">\(\limsup\)</span> болно) хоёр хязгаарын цэгтэй боловч үнэндээ нийлэгч биш (<span class="math inline">\(\limsup\)</span> ба <span class="math inline">\(\liminf\)</span> тэнцүү биш тул)[cite: 153]. Гэсэн хэдий ч энэ дараалал нийлэгч биш хэдий ч өөртөө нийлэгч бүрэлдэхүүн хэсгүүдийг агуулж буй мэт харагдаж байна; энэ нь нийлэгч хоёр дэд дарааллын холимог мэт харагдаж байна, тухайлбал: <span class="math display">\[1.1, \, 1.01, \, 1.001, \dots\]</span> ба <span class="math display">\[0.1, \, 0.01, \, 0.001, \dots.\]</span></p>
+<p>Энэ ойлголтыг нарийвчлалтай болгохын тулд бидэнд дэд дарааллын ойлголт хэрэгтэй[cite: 153].</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.6.1 (Дэд дарааллууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=0}^\infty\)</span> ба <span class="math inline">\((b_n)_{n=0}^\infty\)</span> нь бодит тоонуудын дарааллууд байг[cite: 153]. Бүх <span class="math inline">\(n \in \mathbf{N}\)</span>-ийн хувьд <span class="math inline">\(b_n = a_{f(n)}\)</span> байх эрс өсөх (өөрөөр хэлбэл, бүх <span class="math inline">\(n \in \mathbf{N}\)</span>-ийн хувьд <span class="math inline">\(f(n+1) &gt; f(n)\)</span> байх) <span class="math inline">\(f : \mathbf{N} \to \mathbf{N}\)</span> функц оршиж байх үед л бид <span class="math inline">\((b_n)_{n=0}^\infty\)</span>-ийг <span class="math inline">\((a_n)_{n=0}^\infty\)</span>-ийн <strong>дэд дараалал</strong> (subsequence) гэнэ[cite: 153].</p>
+<p>Илүү ерөнхий тохиолдолд, <span class="math inline">\(n \ge m'\)</span> байх бүх <span class="math inline">\(n \in \mathbf{N}\)</span>-ийн хувьд <span class="math inline">\(b_n = a_{f(n)}\)</span> байх эрс өсөх <span class="math inline">\(f : \{n \in \mathbf{N} : n \ge m'\} \to \{n \in \mathbf{N} : n \ge m\}\)</span> функц оршиж байвал <span class="math inline">\((b_n)_{n=m'}^\infty\)</span>-ийг <span class="math inline">\((a_n)_{n=m}^\infty\)</span>-ийн дэд дараалал гэнэ[cite: 153].</p>
+</div>
+</div>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><span class="math inline">\(\min, \max\)</span> үйлдлүүдийг Дасгал 5.4.9-д тодорхойлсон[cite: 150].<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./5.html" class="pagination-link" aria-label="Бодит тоонууд">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Бодит тоонууд</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./7.html" class="pagination-link" aria-label="7.html">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">7.html</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

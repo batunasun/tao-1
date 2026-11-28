@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Удиртгал – Анализ I</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./2.html" rel="next">
+<link href="./index.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./1.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Удиртгал</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Анализ I</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Анхны хэвлэлийн өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Удиртгал</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Эхнээс нь эхлэх нь: Натурал тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Олонлогийн онол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Бүхэл ба рационал тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Бодит тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Дарааллын хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">7.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">8.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">9.html</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#анализ-гэж-юу-вэ" id="toc-анализ-гэж-юу-вэ" class="nav-link active" data-scroll-target="#анализ-гэж-юу-вэ"><span class="header-section-number">1.1</span> Анализ гэж юу вэ?</a></li>
+  <li><a href="#яагаад-анализыг-судалдаг-вэ" id="toc-яагаад-анализыг-судалдаг-вэ" class="nav-link" data-scroll-target="#яагаад-анализыг-судалдаг-вэ"><span class="header-section-number">1.2</span> Яагаад анализыг судалдаг вэ?</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Удиртгал</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="анализ-гэж-юу-вэ" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="анализ-гэж-юу-вэ"><span class="header-section-number">1.1</span> Анализ гэж юу вэ?</h2>
+<p>Энэхүү сурах бичиг нь <strong>бодит анализ</strong>-ын (real analysis) бакалаврын гүнзгийрүүлсэн түвшний удиртгал бөгөөд бодит тоонууд, бодит тоон дараалал ба цуваа, мөн бодит утгатай функцүүдийн шинжилгээг авч үзнэ. Энэ нь комплекс тоонууд ба комплекс функцүүдийг судалдаг <strong>комплекс анализ</strong> (complex analysis), синус долгион зэрэг гармоникуудыг (долгион) болон Фурьегийн хувиргалтаар бусад функцүүдийг хэрхэн нийлэгжүүлэхийг судалдаг <strong>гармоник анализ</strong> (harmonic analysis), мөн функцүүд дээр (тэдгээр нь вектор огторгуй зэрэг бүтцийг хэрхэн үүсгэх дээр) илүү гүнзгий төвлөрдөг <strong>функционал анализ</strong> (functional analysis) зэрэг салбаруудтай холбоотой боловч тэдгээрээс ялгаатай. <strong>Анализ</strong> гэдэг нь эдгээр объектын чанарын болон тоон төлөв байдлыг нарийн бөгөөд оновчтой тодорхойлохыг зорьсон хатуу нягт судалгаа юм. Бодит анализ нь функцүүдтэй ажиллахад ашигладаг тооцооллын алгоритмуудын цуглуулга болох <strong>математик анализ</strong>-ын (calculus) үндэс суурь болох онол юм.</p>
+<p>Энэ номд бид нэгдүгээр курсийн математик анализаас танд танил болсон олон объектыг судлах болно: тоо, дараалал, цуваа, хязгаар, функц, тодорхой интеграл, уламжлал гэх мэт. Танд эдгээр объекттой <em>тооцоолол</em> хийх арвин туршлага бий; харин энд бид эдгээр объектын цаад суурь онол дээр илүүтэй төвлөрөх болно. Бид дараахтай адил асуултуудыг авч үзнэ:</p>
+<ol type="1">
+<li>Бодит тоо гэж юу вэ? Хамгийн их бодит тоо гэж бий юу? <span class="math inline">\(0\)</span>-ийн дараагийн “дараачийн” бодит тоо (өөрөөр хэлбэл, хамгийн бага эерэг бодит тоо) гэж юу вэ? Бодит тоог төгсгөлгүй олон удаа хэсэглэн хувааж болох уу? Яагаад <span class="math inline">\(2\)</span> гэх мэт тоо квадрат язгууртай байхад <span class="math inline">\(-2\)</span> гэх мэт тоонд квадрат язгуур байдаггүй вэ? Хэрэв төгсгөлгүй олон бодит тоо болон төгсгөлгүй олон рационал тоо байдаг бол яагаад бодит тоонууд нь рационал тоонуудаас “илүү олон” байдаг вэ?</li>
+<li>Бодит тоон дарааллын хязгаарыг хэрхэн авдаг вэ? Ямар дараалал хязгаартай, ямар нь хязгааргүй байдаг вэ? Хэрэв дарааллыг хязгааргүй рүү тэмүүлэхийг нь зогсоож чадвал тэр заавал тогтворжиж, нийлэх ёстой юу? Төгсгөлгүй олон бодит тоог хооронд нь нэмээд төгсгөлөг бодит тоо гарган авч болох уу? Төгсгөлгүй олон рационал тоог хооронд нь нэмээд рационал биш тоо гарган авч болох уу? Хэрэв төгсгөлгүй нийлбэрийн гишүүдийн байрыг сольвол нийлбэр нь хэвээрээ байх уу?</li>
+<li>Функц гэж юу вэ? Функц тасралтгүй байх, дифференциалчлагдах, интегралчлагдах, зааглагдсан байх гэдэг нь юу гэсэн үг вэ? Төгсгөлгүй олон функцийг хооронд нь нэмж болох уу? Функцүүдийн дарааллын хязгаарыг авах тухайд юу хэлэх вэ? Функцүүдийн төгсгөлгүй цуваанаас уламжлал авч болох уу? Интеграл авч болох уу? Хэрэв <span class="math inline">\(f(x)\)</span> функц <span class="math inline">\(x = 0\)</span> үед <span class="math inline">\(3\)</span>, <span class="math inline">\(x = 1\)</span> үед <span class="math inline">\(5\)</span> утга авдаг бол (өөрөөр хэлбэл, <span class="math inline">\(f(0) = 3\)</span> ба <span class="math inline">\(f(1) = 5\)</span>), <span class="math inline">\(x\)</span> нь <span class="math inline">\(0\)</span>-ээс <span class="math inline">\(1\)</span>-ийн хооронд өөрчлөгдөхөд <span class="math inline">\(f(x)\)</span> нь <span class="math inline">\(3\)</span> ба <span class="math inline">\(5\)</span>-ын хоорондох бүх завсрын утгыг заавал авах уу? Яагаад?</li>
+</ol>
+<p>Та математик анализын хичээлээсээ эдгээр асуултын заримд нь хэрхэн хариулахыг аль хэдийн мэддэг байж болох ч эдгээр асуудал тэрхүү хичээлүүдэд зөвхөн хоёрдугаар зэргийн ач холбогдолтой байсан байх магадлалтай; гол анхаарал нь <span class="math inline">\(x \sin(x^2)\)</span> функцийн <span class="math inline">\(x = 0\)</span>-ээс <span class="math inline">\(x = 1\)</span> хүртэлх интегралыг бодох гэх мэт тооцооллыг танд хийлгэхэд чиглэж байсан. Харин одоо та эдгээр объекттой чөлөөтэй харьцдаг болж, бүх тооцооллыг хэрхэн хийхийг мэддэг болсон тул бид онол руу буцаж очоод, цаана нь чухам юу болж байгааг <em>жинхэнэ утгаар нь</em> ойлгохыг хичээх болно.</p>
+<hr>
+</section>
+<section id="яагаад-анализыг-судалдаг-вэ" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="яагаад-анализыг-судалдаг-вэ"><span class="header-section-number">1.2</span> Яагаад анализыг судалдаг вэ?</h2>
+<p>Анализын тухай ярихад “үүгээр оролдох хэрэг юу байна?” гэж асуух нь зүйн хэрэг. Юмс <em>яагаад</em> ажилладгийг мэдэхэд тодорхой хэмжээний гүн ухааны сэтгэл ханамж байдаг ч практик хүн бодит амьдралын бодлогуудыг шийдэхийн тулд зөвхөн юмс <em>хэрхэн</em> ажилладгийг мэдэхэд л хангалттай гэж маргаж болох юм. Анхан шатны математик анализын хичээлээс авсан бэлтгэл тань физик, хими, биологи, эдийн засаг, компьютерын шинжлэх ухаан, санхүү, инженерчлэл болон таны цаашид хийх бусад олон салбарын бодлогуудыг шийдэж эхлэхэд хангалттай нь гарцаагүй — мөн та давхар функцийн уламжлалын дүрэм (chain rule), Лопиталийн дүрэм, эсвэл хэсэгчлэн интегралчлах аргыг эдгээр дүрэм яагаад ажилладгийг, эсвэл эдгээр дүрэмд ямар нэгэн онцгой тохиолдол байдаг эсэхийг мэдэхгүйгээр ашиглаж чадна. Гэсэн хэдий ч дүрмүүдийг хаанаас гаралтайг болон хэрэглэгдэх хязгаарыг нь мэдэхгүйгээр хэрэглэвэл асуудалд орж болно. Эдгээр танил дүрмийн хэд хэдийг цаад анализын мэдлэггүйгээр сохроор хэрэглэвэл сүйрэлд хүргэж болох зарим жишээг би дурдъя.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 1.2.1 (Тэгд хуваах)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Энэ бол танд маш сайн танил жишээ: <span class="math inline">\(ac = bc \implies a = b\)</span> хураах хууль нь <span class="math inline">\(c = 0\)</span> үед ажиллахгүй. Жишээлбэл, <span class="math inline">\(1 \times 0 = 2 \times 0\)</span> адилтгал үнэн боловч хэрэв <span class="math inline">\(0\)</span>-ийг сохроор хураавал <span class="math inline">\(1 = 2\)</span> гэсэн худал үр дүнд хүрнэ. Энэ тохиолдолд тэгд хувааж байгаа нь илэрхий байсан боловч бусад тохиолдолд илүү далд байж болно.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 1.2.2 (Сарнигч цуваа)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Та дараах төгсгөлгүй нийлбэр зэрэг геометр прогрессын цувааг харсан байх: <span class="math display">\[S = 1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \frac{1}{16} + \cdots.\]</span> Энэ цувааны нийлбэрийг олох дараах аргыг та мөн харсан байх: дээрх нийлбэрийг <span class="math inline">\(S\)</span> гэж нэрлээд хоёр талыг нь <span class="math inline">\(2\)</span>-оор үржүүлбэл <span class="math display">\[2S = 2 + 1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \cdots = 2 + S\]</span> болох бөгөөд эндээс <span class="math inline">\(S = 2\)</span> буюу цувааны нийлбэр <span class="math inline">\(2\)</span> гарна. Гэсэн хэдий ч хэрэв та яг ижил аргыг <span class="math display">\[S = 1 + 2 + 4 + 8 + 16 + \cdots\]</span> цуваанд хэрэглэвэл утгагүй үр дүнд хүрнэ: <span class="math display">\[2S = 2 + 4 + 8 + 16 + \cdots = S - 1 \implies S = -1.\]</span> Ийнхүү <span class="math inline">\(1 + \frac{1}{2} + \frac{1}{4} + \cdots = 2\)</span> гэдгийг харуулдаг яг тэр үндэслэл маань мөн <span class="math inline">\(1 + 2 + 4 + 8 + \cdots = -1\)</span> гэдгийг өгч байна. Яагаад бид эхний тэгшитгэлд итгэдэг атлаа хоёр дахад нь итгэдэггүй вэ? Үүнтэй төстэй жишээ <span class="math display">\[S = 1 - 1 + 1 - 1 + 1 - 1 + \cdots\]</span> цуваан дээр гарна; бид үүнийг <span class="math display">\[S = 1 - (1 - 1 + 1 - 1 + \cdots) = 1 - S\]</span> гэж бичвэл <span class="math inline">\(S = 1/2\)</span> гарна; эсвэл оронд нь <span class="math display">\[S = (1 - 1) + (1 - 1) + (1 - 1) + \cdots = 0 + 0 + \cdots\]</span> гэж бичвэл <span class="math inline">\(S = 0\)</span> гарна; эсвэл оронд нь <span class="math display">\[S = 1 + (-1 + 1) + (-1 + 1) + \cdots = 1 + 0 + 0 + \cdots\]</span> гэж бичвэл <span class="math inline">\(S = 1\)</span> гарна. Аль нь зөв бэ? <em>(Хариултыг Дасгал 7.2.1-ээс үзнэ үү.)</em></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 1.2.3 (Сарнигч дараалал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Өмнөх жишээний бага зэрэг өөрчилсөн хувилбар энд байна. <span class="math inline">\(x\)</span> нь бодит тоо байг ба <span class="math inline">\(L\)</span> нь дараах хязгаар байг: <span class="math display">\[L = \lim_{n \to \infty} x^n.\]</span> <span class="math inline">\(n = m + 1\)</span> гэж хувьсагч соливол бидэнд <span class="math display">\[L = \lim_{m+1 \to \infty} x^{m+1} = \lim_{m+1 \to \infty} x \times x^m = x \lim_{m+1 \to \infty} x^m\]</span> байна. Гэвч хэрэв <span class="math inline">\(m + 1 \to \infty\)</span> бол <span class="math inline">\(m \to \infty\)</span> тул <span class="math display">\[\lim_{m+1 \to \infty} x^m = \lim_{m \to \infty} x^m = \lim_{n \to \infty} x^n = L\]</span> болох ба иймд <span class="math display">\[xL = L.\]</span> Энэ үед бид <span class="math inline">\(L\)</span>-үүдийг хураагаад дурын бодит <span class="math inline">\(x\)</span> тооны хувьд <span class="math inline">\(x = 1\)</span> гэж утгагүй дүгнэлт хийж болох юм. Гэвч бид тэгд хуваах асуудлыг аль хэдийн мэддэг тул арай ухаалаг хандаж, оронд нь <span class="math inline">\(x = 1\)</span> эсвэл <span class="math inline">\(L = 0\)</span> гэж дүгнэж чадна. Тухайлбал, бид <span class="math display">\[\lim_{n \to \infty} x^n = 0 \quad \text{бүх } x \neq 1 \text{ хувьд}\]</span> гэдгийг харуулсан мэт харагдана.</p>
+<p>Гэвч хэрэв бид үүнийг <span class="math inline">\(x\)</span>-ийн тодорхой утгуудад хэрэглэвэл, жишээлбэл <span class="math inline">\(x = 2\)</span> тохиолдолд <span class="math inline">\(1, 2, 4, 8, \dots\)</span> дараалал тэг рүү нийлнэ, харин <span class="math inline">\(x = -1\)</span> тохиолдолд <span class="math inline">\(1, -1, 1, -1, \dots\)</span> дараалал мөн тэг рүү нийлнэ гэж дүгнэхэд хүрнэ. Эдгээр дүгнэлт утгагүй мэт харагдаж байна; дээрх үндэслэлийн алдаа нь юунд байна вэ? <em>(Хариултыг Дасгал 6.3.4-өөс үзнэ үү.)</em></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 1.2.4 (Функцийн хязгаарын утга)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\lim_{x \to \infty} \sin(x)\)</span> илэрхийллээс эхэлж, <span class="math inline">\(x = y + \pi\)</span> хувьсагч солилт хийгээд <span class="math inline">\(\sin(y + \pi) = -\sin(y)\)</span> гэдгийг санавал <span class="math display">\[\lim_{x \to \infty} \sin(x) = \lim_{y+\pi \to \infty} \sin(y + \pi) = \lim_{y \to \infty} (-\sin(y)) = -\lim_{y \to \infty} \sin(y)\]</span> болно. <span class="math inline">\(\lim_{x \to \infty} \sin(x) = \lim_{y \to \infty} \sin(y)\)</span> тул бидэнд <span class="math display">\[\lim_{x \to \infty} \sin(x) = -\lim_{x \to \infty} \sin(x)\]</span> байх ба эндээс <span class="math display">\[\lim_{x \to \infty} \sin(x) = 0.\]</span> Хэрэв бид дараа нь <span class="math inline">\(x = \pi/2 + z\)</span> хувьсагч солилт хийж, <span class="math inline">\(\sin(\pi/2 + z) = \cos(z)\)</span> гэдгийг санавал <span class="math display">\[\lim_{x \to \infty} \cos(x) = 0\]</span> гэж дүгнэнэ. Эдгээр хоёр хязгаарын квадратыг авч нэмбэл бид <span class="math display">\[\lim_{x \to \infty} (\sin^2(x) + \cos^2(x)) = 0^2 + 0^2 = 0\]</span> болохыг харна. Нөгөө талаас, бүх <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(\sin^2(x) + \cos^2(x) = 1\)</span> байдаг. Ийнхүү бид <span class="math inline">\(1 = 0\)</span> болохыг харуулчихлаа! Энд ямар бэрхшээл байна вэ?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 1.2.5 (Нийлбэрүүдийн байрыг солих)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Арифметикийн дараах баримтыг авч үзье. Тоонуудаас тогтох дурын матриц, жишээлбэл <span class="math display">\[\begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \\ 7 &amp; 8 &amp; 9 \end{pmatrix}\]</span> аваад бүх мөрийн нийлбэр болон бүх баганын нийлбэрийг тооцоолж, дараа нь бүх мөрийн нийлбэрүүдийг хооронд нь, бүх баганын нийлбэрүүдийг хооронд нь нэмье. Аль ч тохиолдолд та ижил тоо буюу матриц дахь бүх элементийн нийт нийлбэрийг авна: <span class="math display">\[\begin{matrix}
+\begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \\ 7 &amp; 8 &amp; 9 \end{pmatrix} &amp; \begin{matrix} 6 \\ 15 \\ 24 \end{matrix} \\
+\begin{matrix} 12 &amp; 15 &amp; 18 \end{matrix} &amp; 45
+\end{matrix}\]</span> Өөрөөр хэлбэл, хэрэв та <span class="math inline">\(m \times n\)</span> матриц дахь бүх элементийг хооронд нь нэмэхийг хүсвэл эхлээд мөрүүдийг нэмэх үү, эсвэл эхлээд багануудыг нэмэх үү гэдэг нь хамаагүй, та ижил хариу гаргаж авна. (Компьютер зохион бүтээгдэхээс өмнө нягтлан бодогчид болон данс хөтлөгчид тайлан тэнцлээ тааруулахдаа алдаа гаргахаас сэргийлж энэ баримтыг ашигладаг байв.) Цувааны тэмдэглэгээгээр, хэрэв <span class="math inline">\(a_{ij}\)</span> нь матрицын <span class="math inline">\(i\)</span>-р мөр, <span class="math inline">\(j\)</span>-р баганын элементийг тэмдэглэж байвал энэ баримт нь <span class="math display">\[\sum_{i=1}^m \sum_{j=1}^n a_{ij} = \sum_{j=1}^n \sum_{i=1}^m a_{ij}\]</span> гэж илэрхийлэгдэнэ.</p>
+<p>Одоо энэ дүрэм төгсгөлгүй цуваанууд дээр хялбархан өргөтгөгдөх ёстой гэж бодож болох юм: <span class="math display">\[\sum_{i=1}^\infty \sum_{j=1}^\infty a_{ij} = \sum_{j=1}^\infty \sum_{i=1}^\infty a_{ij}.\]</span> Үнэндээ, хэрэв та ажилдаа төгсгөлгүй цувааг их ашигладаг бол нийлбэрийн тэмдгүүдийн байрыг ийм байдлаар солих шаардлага нэлээд олон удаа тулгарна. Энэ баримтыг өөрөөр хэлбэл, төгсгөлгүй матрицад мөрүүдийн нийлбэрийн нийлбэр нь багануудын нийлбэрийн нийлбэртэй тэнцүү байх ёстой гэсэн үг юм. Гэсэн хэдий ч энэ өгүүлбэр хэдийгээр үндэслэлтэй мэт сонсогдож байгаа ч үнэндээ худал юм! Энд нэгэн эсрэг жишээ байна: <span class="math display">\[\begin{pmatrix}
+1 &amp; 0 &amp; 0 &amp; 0 &amp; \dots \\
+-1 &amp; 1 &amp; 0 &amp; 0 &amp; \dots \\
+0 &amp; -1 &amp; 1 &amp; 0 &amp; \dots \\
+0 &amp; 0 &amp; -1 &amp; 1 &amp; \dots \\
+0 &amp; 0 &amp; 0 &amp; -1 &amp; \dots \\
+\vdots &amp; \vdots &amp; \vdots &amp; \vdots &amp; \ddots
+\end{pmatrix}.\]</span> Хэрэв та бүх мөрийг нэмээд, дараа нь бүх мөрийн нийлбэрүүдийг хооронд нь нэмбэл <span class="math inline">\(1\)</span> гарна; харин хэрэв та бүх баганыг нэмээд, дараа нь бүх баганын нийлбэрүүдийг хооронд нь нэмбэл <span class="math inline">\(0\)</span> гарна! Тэгвэл энэ нь төгсгөлгүй цувааны нийлбэрүүдийн байрыг солих ёсгүй бөгөөд ийм солилт ашигласан аливаа үндэслэлд үл итгэх ёстой гэсэн үг үү? <em>(Хариултыг Теорем 8.2.2-оос үзнэ үү.)</em></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 1.2.6 (Интегралуудын байрыг солих)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Интегралуудын байрыг солих арга нь математикт нийлбэрүүдийн байрыг солихтой яг адил түгээмэл тохиолддог. <span class="math inline">\(z = f(x, y)\)</span> гадаргуугийн доорх эзлэхүүнийг тооцоолохыг хүсэж байна гэе (одоохондоо интегралчлах хязгааруудыг орхиё). Үүнийг <span class="math inline">\(x\)</span>-тэнхлэгтэй параллелиар огтлох замаар хийж болно: бэхлэгдсэн <span class="math inline">\(y\)</span> утга бүрийн хувьд бид <span class="math inline">\(\int f(x, y) \, \mathrm{d}x\)</span> талбайг тооцоолж, дараа нь эзлэхүүнийг олохын тулд талбайг <span class="math inline">\(y\)</span> хувьсагчаар интегралчилна: <span class="math display">\[V = \int \int f(x, y) \, \mathrm{d}x \mathrm{d}y.\]</span> Эсвэл бид бэхлэгдсэн <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\(y\)</span>-тэнхлэгтэй параллелиар огтолж <span class="math inline">\(\int f(x, y) \, \mathrm{d}y\)</span> талбайг тооцоолоод, дараа нь эзлэхүүнийг олохын тулд <span class="math inline">\(x\)</span>-тэнхлэгээр интегралчилж болно: <span class="math display">\[V = \int \int f(x, y) \, \mathrm{d}y \mathrm{d}x.\]</span> Энэ нь интегралын тэмдгүүдийн байрыг үргэлж сольж чаддаг байх ёстойг санал болгож буй мэт харагдана: <span class="math display">\[\int \int f(x, y) \, \mathrm{d}x \mathrm{d}y = \int \int f(x, y) \, \mathrm{d}y \mathrm{d}x.\]</span> Үнэндээ хүмүүс интегралын тэмдгүүдийн байрыг байнга сольдог, учир нь заримдаа нэг хувьсагчаар нь түрүүлж интегралчлах нь нөгөөгөөсөө хялбар байдаг. Гэсэн хэдий ч төгсгөлгүй нийлбэрүүдийн байрыг заримдаа солих боломжгүй байдгийн адил интегралуудын байрыг солих нь мөн заримдаа аюултай байдаг. Үүний нэг жишээ нь <span class="math inline">\(\mathrm{e}^{-xy} - xy\mathrm{e}^{-xy}\)</span> интегралын доорх илэрхийлэл юм. Бид интегралуудын байрыг сольж чадна гэж үзье: <span class="math display">\[\int_0^\infty \int_0^1 (\mathrm{e}^{-xy} - xy\mathrm{e}^{-xy}) \, \mathrm{d}y \, \mathrm{d}x = \int_0^1 \int_0^\infty (\mathrm{e}^{-xy} - xy\mathrm{e}^{-xy}) \, \mathrm{d}x \, \mathrm{d}y. \tag{1.1}\]</span> <span class="math display">\[\int_0^1 (\mathrm{e}^{-xy} - xy\mathrm{e}^{-xy}) \, \mathrm{d}y = y\mathrm{e}^{-xy}\big|_{y=0}^{y=1} = \mathrm{e}^{-x}\]</span> тул (1.1)-ийн зүүн гар тал нь <span class="math inline">\(\int_0^\infty \mathrm{e}^{-x} \, \mathrm{d}x = -\mathrm{e}^{-x}\big|_0^\infty = 1\)</span> болно. Гэвч <span class="math display">\[\int_0^\infty (\mathrm{e}^{-xy} - xy\mathrm{e}^{-xy}) \, \mathrm{d}x = x\mathrm{e}^{-xy}\big|_{x=0}^{x=\infty} = 0\]</span> тул (1.1)-ийн баруун гар тал нь <span class="math inline">\(\int_0^1 0 \, \mathrm{d}x = 0\)</span> болно. <span class="math inline">\(1 \neq 0\)</span> гэдэг нь тодорхой тул хаа нэгтээ алдаа байна; гэхдээ та бидний интегралуудын байрыг сольсон алхмаас өөр хаанаас ч алдаа олохгүй. Тэгвэл бид интегралуудын байрыг солиход хэзээ итгэж болохыг хэрхэн мэдэх вэ? <em>(Хэсэгчилсэн хариултыг Analysis II номын Теорем 8.5.1-ээс үзнэ үү.)</em></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 1.2.7 (Хязгааруудын байрыг солих)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Үнэмшилтэй харагдах дараах өгүүлбэрээс эхэлье: <span class="math display">\[\lim_{x \to 0} \lim_{y \to 0} \frac{x^2}{x^2 + y^2} = \lim_{y \to 0} \lim_{x \to 0} \frac{x^2}{x^2 + y^2}. \tag{1.2}\]</span> Гэвч бидэнд <span class="math display">\[\lim_{y \to 0} \frac{x^2}{x^2 + y^2} = \frac{x^2}{x^2 + 0^2} = 1\]</span> байх тул (1.2)-ын зүүн гар тал нь <span class="math inline">\(1\)</span> болно; нөгөө талаас бидэнд <span class="math display">\[\lim_{x \to 0} \frac{x^2}{x^2 + y^2} = \frac{0^2}{0^2 + y^2} = 0\]</span> байх тул (1.2)-ын баруун гар тал нь <span class="math inline">\(0\)</span> болно. <span class="math inline">\(1\)</span> нь тэгтэй тэнцүү биш гэдэг нь илэрхий тул энэ нь хязгааруудын байрыг солих нь найдваргүй гэдгийг харуулж байна. Гэхдээ хязгааруудын байрыг солих нь хууль ёсны байх өөр нөхцөлүүд бий юу? <em>(Хэсэгчилсэн хариултыг Analysis II номын Дасгал 2.2.9-өөс үзнэ үү.)</em></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 1.2.8 (Дахин хязгааруудын байрыг солих)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Үнэмшилтэй харагдах дараах өгүүлбэрийг авч үзье: <span class="math display">\[\lim_{x \to 1^-} \lim_{n \to \infty} x^n = \lim_{n \to \infty} \lim_{x \to 1^-} x^n\]</span> энд <span class="math inline">\(x \to 1^-\)</span> тэмдэглэгээ нь <span class="math inline">\(x\)</span> нь <span class="math inline">\(1\)</span> рүү зүүн гар талаас ойртож буйг илэрхийлнэ. <span class="math inline">\(x\)</span> нь <span class="math inline">\(1\)</span>-ийн зүүн талд байх үед <span class="math inline">\(\lim_{n \to \infty} x^n = 0\)</span> болох ба иймд зүүн гар тал нь тэг байна. Гэвч бидэнд мөн бүх <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(\lim_{x \to 1^-} x^n = 1\)</span> байх тул баруун гар талын хязгаар нь <span class="math inline">\(1\)</span> болно. Энэ нь ийм төрлийн хязгаарын байр солилт үргэлж найдваргүй гэдгийг харуулж байна уу? <em>(Хариултыг Analysis II номын Өгүүлбэр 3.3.3-аас үзнэ үү.)</em></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 1.2.9 (Хязгаар ба интегралын байрыг солих)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дурын бодит <span class="math inline">\(y\)</span> тооны хувьд бидэнд <span class="math display">\[\int_{-\infty}^\infty \frac{1}{1 + (x - y)^2} \, \mathrm{d}x = \arctan(x - y)\big|_{x=-\infty}^\infty = \frac{\pi}{2} - \left(-\frac{\pi}{2}\right) = \pi\]</span> байна. <span class="math inline">\(y \to \infty\)</span> үед хязгаар авбал бид <span class="math display">\[\int_{-\infty}^\infty \lim_{y \to \infty} \frac{1}{1 + (x - y)^2} \, \mathrm{d}x = \lim_{y \to \infty} \int_{-\infty}^\infty \frac{1}{1 + (x - y)^2} \, \mathrm{d}x = \pi\]</span> гарган авах ёстой. Гэвч <span class="math inline">\(x\)</span> бүрийн хувьд бидэнд <span class="math inline">\(\lim_{y \to \infty} \frac{1}{1 + (x - y)^2} = 0\)</span> байна. Ийнхүү бид <span class="math inline">\(0 = \pi\)</span> гэж дүгнэсэн мэт харагдана. Дээрх үндэслэлд ямар асуудал байсан бэ? Хязгаар ба интегралын байрыг солих (маш их ашиг тустай) аргаас татгалзах ёстой юу? <em>(Хэсэгчилсэн хариултыг Analysis II номын Теорем 3.6.1-ээс үзнэ үү.)</em></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 1.2.10 (Хязгаар ба уламжлалын байрыг солих)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(\varepsilon &gt; 0\)</span> бол <span class="math display">\[\frac{\mathrm{d}}{\mathrm{d}x} \left(\frac{x^3}{\varepsilon^2 + x^2}\right) = \frac{3x^2(\varepsilon^2 + x^2) - 2x^4}{(\varepsilon^2 + x^2)^2}\]</span> болохыг ажиглая, тухайлбал <span class="math display">\[\frac{\mathrm{d}}{\mathrm{d}x} \left(\frac{x^3}{\varepsilon^2 + x^2}\right)\Big|_{x=0} = 0.\]</span> <span class="math inline">\(\varepsilon \to 0\)</span> үед хязгаар авбал бид <span class="math display">\[\frac{\mathrm{d}}{\mathrm{d}x} \left(\frac{x^3}{0 + x^2}\right)\Big|_{x=0} = 0\]</span> гэж хүлээж болох юм. Гэвч баруун гар тал нь <span class="math inline">\(\frac{\mathrm{d}}{\mathrm{d}x} x = 1\)</span> болно. Энэ нь хязгаар ба уламжлалын байрыг солих нь үргэлж хууль бус гэсэн үг үү? <em>(Хариултыг Analysis II номын Теорем 3.7.1-ээс үзнэ үү.)</em></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 1.2.11 (Уламжлалуудын байрыг солих)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f(x, y)\)</span> нь <span class="math inline">\(f(x, y) := \frac{xy^3}{x^2 + y^2}\)</span> функц байг.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Анализад түгээмэл хийгддэг үйлдэл бол хоёр тухайн уламжлалын байрыг солих явдал тул <span class="math display">\[\frac{\partial^2 f}{\partial x \partial y}(0, 0) = \frac{\partial^2 f}{\partial y \partial x}(0, 0)\]</span> гэж хүлээнэ. Гэвч ногдворын уламжлалын дүрмээр бидэнд <span class="math display">\[\frac{\partial f}{\partial y}(x, y) = \frac{3xy^2}{x^2 + y^2} - \frac{2xy^4}{(x^2 + y^2)^2}\]</span> байх ба тухайлбал <span class="math display">\[\frac{\partial f}{\partial y}(x, 0) = \frac{0}{x^2} - \frac{0}{x^4} = 0.\]</span> Иймд <span class="math display">\[\frac{\partial^2 f}{\partial x \partial y}(0, 0) = 0.\]</span> Нөгөө талаас, дахин ногдворын уламжлалын дүрмээр бидэнд <span class="math display">\[\frac{\partial f}{\partial x}(x, y) = \frac{y^3}{x^2 + y^2} - \frac{2x^2y^3}{(x^2 + y^2)^2}\]</span> байх ба эндээс <span class="math display">\[\frac{\partial f}{\partial x}(0, y) = \frac{y^3}{y^2} - \frac{0}{y^4} = y.\]</span> Иймд <span class="math display">\[\frac{\partial^2 f}{\partial y \partial x}(0, 0) = 1.\]</span> <span class="math inline">\(1 \neq 0\)</span> тул бид уламжлалуудын байрыг солих нь найдваргүй болохыг харуулсан мэт харагдана. Гэвч уламжлалуудын байрыг солих нь хууль ёсны байх өөр нөхцөлүүд бий юу? <em>(Зарим хариултыг Analysis II номын Теорем 6.5.4 болон Дасгал 6.5.1-ээс үзнэ үү.)</em></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 1.2.12 (Лопиталийн дүрэм)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бид бүгд гайхалтай энгийн Лопиталийн дүрмийг мэднэ: <span class="math display">\[\lim_{x \to x_0} \frac{f(x)}{g(x)} = \lim_{x \to x_0} \frac{f'(x)}{g'(x)},\]</span> гэвч буруу хэрэглэвэл буруу дүгнэлтэд хүрч болно. Жишээлбэл, <span class="math inline">\(f(x) := x, g(x) := 1 + x\)</span>, ба <span class="math inline">\(x_0 := 0\)</span> дээр хэрэглэвэл бид <span class="math display">\[\lim_{x \to 0} \frac{x}{1 + x} = \lim_{x \to 0} \frac{1}{1} = 1\]</span> гарган авах боловч <span class="math inline">\(\lim_{x \to 0} \frac{x}{1 + x} = \frac{0}{1 + 0} = 0\)</span> тул энэ нь буруу хариу юм. Мэдээж энд болж буй зүйл бол Лопиталийн дүрэм нь зөвхөн <span class="math inline">\(x \to x_0\)</span> үед <span class="math inline">\(f(x)\)</span> ба <span class="math inline">\(g(x)\)</span> хоёулаа тэг рүү тэмүүлэх үед л хэрэглэгддэг бөгөөд дээрх жишээнд энэ нөхцөл зөрчигдсөн. Гэвч <span class="math inline">\(x \to x_0\)</span> үед <span class="math inline">\(f(x)\)</span> ба <span class="math inline">\(g(x)\)</span> хоёулаа тэг рүү тэмүүлсэн ч буруу дүгнэлт гарах боломж байсаар байдаг. Жишээлбэл, дараах хязгаарыг авч үзье: <span class="math display">\[\lim_{x \to 0} \frac{x^2 \sin(x^{-4})}{x}.\]</span> <span class="math inline">\(x \to 0\)</span> үед хүртвэр ба хуваарь хоёулаа тэг рүү тэмүүлэх тул Лопиталийн дүрмийг хэрэглэхэд нэлээд аюулгүй мэт харагдана: <span class="math display">\[
+\begin{aligned}
+\lim_{x \to 0} \frac{x^2 \sin(x^{-4})}{x} &amp;= \lim_{x \to 0} \frac{2x \sin(x^{-4}) - 4x^{-3} \cos(x^{-4})}{1} \\
+&amp;= \lim_{x \to 0} 2x \sin(x^{-4}) - \lim_{x \to 0} 4x^{-3} \cos(x^{-4}).
+\end{aligned}
+\]</span> Эхний хязгаар нь хавчигдах шинжүүрээр (squeeze test) тэг рүү нийлнэ (учир нь <span class="math inline">\(2x \sin(x^{-4})\)</span> функц дээрээсээ <span class="math inline">\(2|x|\)</span>-ээр, доороосоо <span class="math inline">\(-2|x|\)</span>-ээр зааглагдах бөгөөд энэ хоёр нь <span class="math inline">\(0\)</span> дээр тэг рүү тэмүүлнэ). Гэвч хоёр дахь хязгаар сарнина (учир нь <span class="math inline">\(x \to 0\)</span> үед <span class="math inline">\(x^{-3}\)</span> хязгааргүй рүү тэмүүлэх ба <span class="math inline">\(\cos(x^{-4})\)</span> тэг рүү тэмүүлэхгүй). Иймд <span class="math inline">\(\lim_{x \to 0} \frac{2x \sin(x^{-4}) - 4x^{-3} \cos(x^{-4})}{1}\)</span> хязгаар сарнина. Тэгвэл Лопиталийн дүрмийг ашиглан <span class="math inline">\(\lim_{x \to 0} \frac{x^2 \sin(x^{-4})}{x}\)</span> мөн сарнина гэж дүгнэж болох юм; гэсэн хэдий ч бид энэ хязгаарыг <span class="math inline">\(\lim_{x \to 0} x \sin(x^{-4})\)</span> гэж дахин бичиж чадах бөгөөд энэ нь дахин хавчигдах шинжүүрээр <span class="math inline">\(x \to 0\)</span> үед тэг рүү тэмүүлнэ. Энэ нь Лопиталийн дүрмийг найдваргүй гэж харуулж буй хэрэг биш (үнэндээ энэ нь нэлээд хатуу батлагдсан дүрэм; 10.5-р хэсгийг үзнэ үү), харин хэрэглэх үедээ анхаарал болгоомжтой байхыг шаарддаг гэдгийг харуулж байна.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 1.2.13 (Хязгаар ба урт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Интегралчлал болон энэ нь муруйн доорх талбайтай хэрхэн холбогддогийг сурах үед муруйн доорх талбайг олон тэгш өнцөгтөөр ойролцоолж, тэдгээрийн талбайг Риманы нийлбэрээр өгөөд, дараа нь тэр Риманы нийлбэрийг интегралаар солихын тулд “хязгаар авдаг” зургийг танд үзүүлсэн байх; энэ нь муруйн доорх бодит талбайтай таардаг байсан. Магадгүй бага зэрэг хожим нь та муруйн уртыг үүнтэй төстэй аргаар — муруйг олон хэрчмээр ойролцоолж, бүх хэрчмийн уртыг тооцоолоод, дараа нь юу гарахыг харахын тулд дахин хязгаар авах замаар — хэрхэн тооцоолохыг сурсан байх.</p>
+<p>Гэсэн хэдий ч энэ арга барилыг буруу хэрэглэвэл мөн утгагүй үр дүнд хүргэж болно гэдэгт гайхах зүйлгүй. <span class="math inline">\((0, 0)\)</span>, <span class="math inline">\((1, 0)\)</span>, ба <span class="math inline">\((0, 1)\)</span> оройтой тэгш өнцөгт гурвалжныг авч үзээд, энэ гурвалжны гипотенузын уртыг тооцоолохыг хүсэж байна гэе. Пифагорын теорем энэ гипотенуз <span class="math inline">\(\sqrt{2}\)</span> урттай гэж бидэнд хэлдэг боловч бид Пифагорын теоремыг мэддэггүй бөгөөд математик анализын аргаар уртыг нь тооцоолохыг хүссэн гэж үзье. Үүнийг хийх нэг арга бол гипотенузыг хэвтээ болон босоо ирмэгүүдээр ойролцоолох явдал юм. Том <span class="math inline">\(N\)</span> тоог сонгоод, гипотенузыг ижил урттай <span class="math inline">\(N\)</span> ширхэг хэвтээ ирмэг болон ижил урттай <span class="math inline">\(N\)</span> ширхэг босоо ирмэгүүд ээлжилсэн “шатаар” ойролцоолъё. Эдгээр ирмэг бүгд <span class="math inline">\(1/N\)</span> урттай гэдэг нь илэрхий тул шатны нийт урт <span class="math inline">\(2N/N = 2\)</span> болно. Хэрэв <span class="math inline">\(N\)</span> хязгааргүй рүү тэмүүлэх үед хязгаар авбал шат гипотенуз руу ойртох нь тодорхой тул хязгаарт бид гипотенузын уртыг гарган авах ёстой. Гэсэн хэдий ч <span class="math inline">\(N \to \infty\)</span> үед <span class="math inline">\(2N/N\)</span>-ийн хязгаар нь <span class="math inline">\(\sqrt{2}\)</span> бус <span class="math inline">\(2\)</span> байгаа тул бид гипотенузын уртын хувьд буруу утга гаргаж авлаа. Энэ яаж ийм болов?</p>
+</div>
+</div>
+<p>Энэ сурах бичигт үзэх анализ нь танд эдгээр асуултыг шийдвэрлэхэд туслах бөгөөд эдгээр дүрэм (болон бусад дүрэм) хэзээ үндэслэлтэй, хэзээ хууль бус болохыг танд мэдүүлж, улмаар эдгээр дүрмийн ашигтай хэрэглээг утгагүй зүйлсээс ялгаж салгахад тусална. Ийнхүү тэдгээр нь таныг алдаа гаргахаас сэргийлж, эдгээр дүрмийг илүү өргөн хүрээнд байршуулахад тусална. Цаашилбал, та анализыг сурснаар “аналитик сэтгэлгээний арга барил”-ыг хөгжүүлэх бөгөөд энэ нь математикийн аливаа шинэ дүрэмтэй тулгарах үед эсвэл стандарт дүрмүүд бүрэн хамарч чадахгүй нөхцөл байдалтай тулгарах үед танд туслах болно. Жишээлбэл, таны функцүүд бодит утгатай бус харин комплекс утгатай байвал яах вэ? Хэрэв та хавтгай дээр бус харин бөмбөрцөг дээр ажиллаж байвал яах вэ? Хэрэв таны функцүүд тасралтгүй бус, харин тэгш өнцөгт долгион болон дельта функц гэх мэт зүйлс байвал яах вэ? Хэрэв таны функцүүд, эсвэл интегралчлах хязгаарууд, эсвэл нийлбэрийн хязгаарууд заримдаа хязгааргүй байвал яах вэ? Та математикийн дүрэм (жишээлбэл, давхар функцийн уламжлалын дүрэм) <em>яагаад</em> ажилладаг, түүнийг шинэ нөхцөл байдалд хэрхэн тохируулах, ямар хязгаарлалттай болохыг (хэрэв байгаа бол) мэдэрдэг болно; энэ нь танд өмнө нь сурсан математикаа илүү итгэлтэй, зөв хэрэглэх боломжийг олгоно.</p>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Энэ функц <span class="math inline">\((x, y) = (0, 0)\)</span> цэг дээр тодорхойлогдоогүй гэж маргаж болох ч хэрэв бид <span class="math inline">\(f(0, 0) := 0\)</span> гэж тогтоовол энэ функц бүх <span class="math inline">\((x, y)\)</span>-ийн хувьд тасралтгүй бөгөөд дифференциалчлагддаг болох ба үнэндээ <span class="math inline">\(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\)</span> хоёр тухайн уламжлал нь мөн бүх <span class="math inline">\((x, y)\)</span>-ийн хувьд тасралтгүй бөгөөд дифференциалчлагддаг болно!<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="Анхны хэвлэлийн өмнөх үг">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Анхны хэвлэлийн өмнөх үг</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./2.html" class="pagination-link" aria-label="Эхнээс нь эхлэх нь: Натурал тоонууд">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Эхнээс нь эхлэх нь: Натурал тоонууд</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

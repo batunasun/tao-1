@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Эхнээс нь эхлэх нь: Натурал тоонууд – Анализ I</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./3.html" rel="next">
+<link href="./1.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./2.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Эхнээс нь эхлэх нь: Натурал тоонууд</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Анализ I</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Анхны хэвлэлийн өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Удиртгал</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Эхнээс нь эхлэх нь: Натурал тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Олонлогийн онол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Бүхэл ба рационал тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Бодит тоонууд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Дарааллын хязгаар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">7.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">8.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">9.html</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#пеаногийн-аксиомууд" id="toc-пеаногийн-аксиомууд" class="nav-link active" data-scroll-target="#пеаногийн-аксиомууд"><span class="header-section-number">2.1</span> Пеаногийн аксиомууд</a></li>
+  <li><a href="#нэмэх-үйлдэл" id="toc-нэмэх-үйлдэл" class="nav-link" data-scroll-target="#нэмэх-үйлдэл"><span class="header-section-number">2.2</span> Нэмэх үйлдэл</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-2.2" id="toc-дасгалууд-2.2" class="nav-link" data-scroll-target="#дасгалууд-2.2">Дасгалууд — 2.2</a></li>
+  </ul></li>
+  <li><a href="#үржүүлэх-үйлдэл" id="toc-үржүүлэх-үйлдэл" class="nav-link" data-scroll-target="#үржүүлэх-үйлдэл"><span class="header-section-number">2.3</span> Үржүүлэх үйлдэл</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-2.3" id="toc-дасгалууд-2.3" class="nav-link" data-scroll-target="#дасгалууд-2.3">Дасгалууд — 2.3</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Эхнээс нь эхлэх нь: Натурал тоонууд</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Энэхүү сурах бичигт бид ахлах сургууль болон анхан шатны математик анализын хичээлээр таны үзсэн материалыг аль болох хатуу нягт түвшинд эргэн харах болно. Үүний тулд бид хамгийн суурь ойлголт болох <em>тоо</em>-ны тухай ойлголт болон түүний шинж чанарууд руу буцаж орох шаардлагатай. Мэдээж та арав гаруй жилийн турш тоонуудтай харьцаж, тоо агуулсан аливаа илэрхийллийг хялбарчлахын тулд алгебрын дүрмүүдийг хэрхэн ашиглахыг мэддэг болсон боловч одоо бид илүү суурь асуудал руу анхаарлаа хандуулна: <em>яагаад алгебрын дүрмүүд ер нь ажилладаг вэ?</em> Жишээлбэл, дурын гурван тоо <span class="math inline">\(a, b, c\)</span>-ийн хувьд <span class="math inline">\(a(b + c)\)</span> нь <span class="math inline">\(ab + ac\)</span>-тэй тэнцүү байдаг нь яагаад үнэн бэ? Энэ бол дүрмийн дур зоргын сонголт биш; үүнийг тоон системийн илүү энгийн, илүү анхдагч шинж чанаруудаас баталж болно. Энэ нь танд илүү энгийн шинж чанаруудаас төвөгтэй шинж чанаруудыг хэрхэн батлах шинэ ур чадварыг заах болно. Өгүүлбэр нь хэдийгээр “илэрхий” мэт санагдавч түүнийг батлахад тийм ч амар биш байдгийг та олж мэдэх болно; энд буй материал танд үүнийг хийх арвин дадлага олгох бөгөөд энэ явцад илэрхий өгүүлбэр <em>яагаад</em> үнэхээр илэрхий байдгийг эргэцүүлэн бодоход хүргэнэ. Ялангуяа эндээс таны эзэмших нэг чадвар бол математикийн олон салбарт юмсыг батлах үндсэн хэрэгсэл болох <strong>математик индукц</strong> ашиглах явдал юм.</p>
+<p>Тиймээс эхний хэдэн бүлэгт бид таныг бодит анализадашиглагддаг төрөл бүрийн тоон системүүдтэй дахин танилцуулна. Нарийн төвөгтэй байдлын өсөх дарааллаар нь жагсаавал эдгээр нь <strong>натурал тоонууд</strong> <span class="math inline">\(\mathbf{N}\)</span>, <strong>бүхэл тоонууд</strong> <span class="math inline">\(\mathbf{Z}\)</span>, <strong>рационал тоонууд</strong> <span class="math inline">\(\mathbf{Q}\)</span>, болон <strong>бодит тоонууд</strong> <span class="math inline">\(\mathbf{R}\)</span> юм. (<strong>Комплекс тоонууд</strong> <span class="math inline">\(\mathbf{C}\)</span> зэрэг өөр тоон системүүд байдаг ч бид тэдгээрийг 4.6-р хэсэг хүртэл судлахгүй.) Натурал тоонууд <span class="math inline">\(\{0, 1, 2, \dots\}\)</span> нь тоон системүүдийн хамгийн анхдагч нь бөгөөд тэдгээрийг ашиглан бүхэл тоонуудыг байгуулж, улмаар бүхэл тоонуудыг ашиглан рационал тоонуудыг байгуулдаг. Цаашилбал, рационал тоонуудыг ашиглан бодит тоонуудыг байгуулж, бодит тоонуудыг ашиглан комплекс тоонуудыг байгуулдаг. Иймээс хамгийн эхнээс нь эхлэхийн тулд бид натурал тоонуудыг авч үзэх ёстой. Бид дараах асуултыг хэлэлцэнэ: <em>натурал тоонуудыг чухам яаж тодорхойлох вэ?</em> (Энэ нь таны мэдээж маш сайн хийж чаддаг натурал тоонуудыг хэрхэн <em>ашиглах</em> вэ гэдгээс тэс өөр асуулт юм. Энэ нь жишээлбэл компьютерыг хэрхэн ашиглахыг мэдэх болон тэр компьютерыг хэрхэн <em>бүтээхийг</em> мэдэх хоёрын ялгаатай адил юм.)</p>
+<p>Энэ асуултад хариулах нь харагдаж байгаагаасаа хамаагүй хэцүү. Гол бэрхшээл нь та натурал тоонуудыг маш удаан хугацаанд ашиглаж ирсэн тул тэдгээр нь таны математик сэтгэлгээнд гүн гүнзгий шингэж, эдгээр тооны талаар янз бүрийн далд таамаглалуудыг (жишээлбэл, <span class="math inline">\(a + b\)</span> нь үргэлж <span class="math inline">\(b + a\)</span>-тай тэнцүү гэх мэт) өөрөө ч анзааралгүй хийдэгт оршино; үүнээс татгалзаж, энэ тоон системийг анх удаа харж байгаа мэтээр шалгаж үзэхэд хэцүү байдаг. Иймээс цааш үргэлжлүүлэхийн тулд би танаас нэлээд хэцүү даалгавар гүйцэтгэхийг хүсэх хэрэгтэй болж байна: одоохондоо натурал тоонуудын талаар мэддэг бүх зүйлээ хойш тавьж үз; хэрхэн тоолох, нэмэх, үржүүлэх, алгебрын дүрмүүдийг хэрэглэх зэргийг мэддэг гэдгээ март. Бид эдгээр ойлголтыг нэг нэгээр нь оруулж ирэн, явах замдаа бидний таамаглалууд чухам юу болохыг ил тодорхойлохыг хичээх бөгөөд алгебрын дүрмүүд гэх мэт илүү “ахисан” аргуудыг үнэхээр батлахаас нааш ашиглахыг өөрсдөдөө зөвшөөрөхгүй. Энэ нь ялангуяа “илэрхий” өгүүлбэрүүдийг батлахад ихээхэн цаг зарцуулах тул төвөгтэй хязгаарлалт мэт санагдаж болох ч <strong>тойрог үүсгэх</strong> (circularity) буюу илүү энгийн баримтыг батлахын тулд илүү гүнзгий баримтыг ашиглаад, хожим нь тэрхүү энгийн баримтыг ашиглан гүнзгий баримтаа батлахаас зайлсхийхийн тулд мэддэг баримтуудаа ийнхүү түр түдгэлзүүлэх нь зайлшгүй шаардлагатай. Мөн энэ дасгал нь таны математикийн мэдлэгийн суурийг бататгах гайхалтай арга болно. Цаашилбал, энд баталгаа болон хийсвэр сэтгэлгээний дадлага хийх нь хожим бодит тоо, функц, дараалал ба цуваа, дифференциал ба интеграл гэх мэт илүү гүнзгий ойлголтууд руу шилжихэд үнэлж баршгүй тус болно. Товчхондоо, одоохондоо энд гарах үр дүнгүүд энгийн мэт санагдавч хүрэх газраас илүү туулах зам нь хамаагүй чухал юм. (Тоон системүүдийг зөв байгуулсны дараа бид тухай бүрд нь дахин гаргаж авах шаардлагагүйгээр алгебрын хуулиуд зэргийг эргүүлэн ашиглаж болно.)</p>
+<p>Мөн бид тоонуудтай ажиллахад туйлын тохиромжтой арга боловч тоо чухам юу болохын суурь мөн чанар биш болох аравтын тооллын системийг мэддэг гэдгээ мартъя. (Жишээлбэл, аравтын системийн оронд наймтын эсвэл хоёртын систем, тэр ч байтугай Ромын тооллын системийг ашигласан ч яг ижил тоон олонлогийг гарган авч болно.) Үүнээс гадна, хэрэв аравтын тооллын систем гэж юу болохыг бүрэн тайлбарлахыг оролдвол энэ нь таны бодож байгаа шиг тийм ч жам ёсны зүйл биш юм. Яагаад <span class="math inline">\(00423\)</span> нь <span class="math inline">\(423\)</span>-тай ижил тоо байхад <span class="math inline">\(32400\)</span> нь <span class="math inline">\(324\)</span>-тэй ижил тоо биш вэ? Яагаад <span class="math inline">\(123.4444\dots\)</span> бодит тоо байхад <span class="math inline">\(\dots 444.321\)</span> бодит тоо биш вэ? Яагаад нэмэх эсвэл үржүүлэх үед орон шилжүүлж санах ёстой вэ? Яагаад <span class="math inline">\(0.999\dots\)</span> нь <span class="math inline">\(1\)</span>-тэй ижил тоо вэ? Хамгийн бага эерэг бодит тоо гэж юу вэ? Энэ нь зүгээр л <span class="math inline">\(0.00\dots 001\)</span> биш гэж үү? Тиймээс эдгээр асуудлыг хойш тавихын тулд бид аравтын тооллын системийн ямар ч мэдлэгийг урьдчилан таамаглахгүй байхыг хичээх боловч шаардлагагүй хиймэл байдал үүсгэхгүйн тулд тоонуудыг <span class="math inline">\(\text{I}, \text{II}, \text{III}\)</span> эсвэл <span class="math inline">\(0\text{++}, (0\text{++})\text{++}, ((0\text{++})\text{++})\text{++}\)</span> (доороос үзнэ үү) гэх мэт өөр тэмдэглэгээ ашиглахын оронд <span class="math inline">\(1, 2\)</span>, ба <span class="math inline">\(3\)</span> гэх мэт танил нэрээр нь нэрлэсэн хэвээр байх болно. Бүрэн гүйцэд байх үүднээс бид Хавсралт B-д аравтын тооллын системийг эргэн харна.</p>
+<hr>
+<section id="пеаногийн-аксиомууд" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="пеаногийн-аксиомууд"><span class="header-section-number">2.1</span> Пеаногийн аксиомууд</h2>
+<p>Одоо бид анх Жузеппе Пеаногийн (1858–1932) томьёолсон <strong>Пеаногийн аксиомууд</strong>-аар натурал тоонуудыг тодорхойлох нэг стандарт аргыг толилуулъя. Энэ нь натурал тоонуудыг тодорхойлох цорын ганц арга биш юм. Жишээлбэл, өөр нэг арга бол төгсгөлөг олонлогийн чадлын тухай ярих явдал юм; тухайлбал таван элементтэй олонлог аваад тэр олонлог дахь элементийн тоог <span class="math inline">\(5\)</span> гэж тодорхойлж болно. Бид энэхүү өөр аргыг 3.6-р хэсэгт хэлэлцэх болно. Гэсэн хэдий ч одоохондоо бид Пеаногийн аксиоматик аргыг баримтална.</p>
+<p>Бид натурал тоонуудыг хэрхэн тодорхойлох вэ? Албан бусаар бид ингэж хэлж болно:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.1.1 (Албан бус)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Натурал тоо</strong> гэдэг нь <span class="math inline">\(0\)</span>-ээс эхлэн урагш хязгааргүй тоолох замаар үүсэх бүх тооны олонлог болох <span class="math display">\[\mathbf{N} := \{0, 1, 2, 3, 4, \dots\}\]</span> олонлогийн дурын элементийг хэлнэ. Бид <span class="math inline">\(\mathbf{N}\)</span>-ийг <strong>натурал тоон олонлог</strong> гэж нэрлэнэ.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.1.2.</strong> Зарим сурах бичигт натурал тоонуудыг <span class="math inline">\(0\)</span>-ээс бус <span class="math inline">\(1\)</span>-ээс эхлүүлдэг боловч энэ нь юу юунаас илүү тэмдэглэгээний тохиролцооны асуудал юм. Энэ сурах бичигт бид <span class="math inline">\(\{1, 2, 3, \dots\}\)</span> олонлогийг натурал тоонууд бус харин <strong>эерэг бүхэл тоонууд</strong> <span class="math inline">\(\mathbf{Z}^+\)</span> гэж нэрлэнэ. Натурал тоонуудыг заримдаа <strong>бүхэл эерэг ба тэг тоонууд</strong> (whole numbers) гэж мөн нэрлэдэг.</p>
+</blockquote>
+<p>Нэг утгаараа энэ тодорхойлолт нь натурал тоо гэж юу болох асуудлыг шийдэж байна: натурал тоо бол <span class="math inline">\(\mathbf{N}\)</span> олонлогийн дурын элемент юм.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Гэсэн хэдий ч энэ нь тийм ч хангалттай биш, учир нь <span class="math inline">\(\mathbf{N}\)</span> гэж юу вэ гэдэг асуултыг хариултгүй орхиж байна. “<span class="math inline">\(0\)</span>-ээс эхлээд хязгааргүй тоол” гэсэн энэ тодорхойлолт нь <span class="math inline">\(\mathbf{N}\)</span>-ийн зөн совингийн хангалттай тодорхойлолт мэт санагдавч олон асуултыг хариултгүй үлдээдэг тул бүрэн хүлээн зөвшөөрөгдөх боломжгүй. Жишээлбэл: <span class="math inline">\(0\)</span> руу буцаж тойрохгүйгээр хязгааргүй үргэлжлүүлэн тоолж чадна гэдгийг бид яаж мэдэх вэ? Мөн нэмэх, үржүүлэх, зэрэг дэвшүүлэх зэрэг үйлдлүүдийг хэрхэн гүйцэтгэх вэ?</p>
+<p>Бид сүүлийн асуултад эхэлж хариулж чадна: бид төвөгтэй үйлдлүүдийг илүү энгийн үйлдлүүдээр тодорхойлж болно. Зэрэг дэвшүүлэх нь давтан үржүүлэхээс өөр юу ч биш: <span class="math inline">\(5^3\)</span> гэдэг нь гурван тавыг хооронд нь үржүүлснээс өөр юу ч биш. Үржүүлэх нь давтан нэмэхээс өөр юу ч биш; <span class="math inline">\(5 \times 3\)</span> гэдэг нь гурван тавыг хооронд нь нэмснээс өөр юу ч биш. (Хасах ба хуваах үйлдлүүдийг натурал тоонуудад сайн зохицсон үйлдлүүд биш тул энд авч үзэхгүй; тэдгээрийг харгалзан бүхэл болон рационал тоонуудын үед үзэх болно.) Харин нэмэх үйлдэл гэж юу вэ? Энэ нь <em>урагш тоолох</em> буюу <strong>нэгээр нэмэгдүүлэх</strong> (incrementing) давтан үйлдлээс өөр юу ч биш. Хэрэв та тав дээр гурвыг нэмбэл тавыг гурван удаа нэгээр нэмэгдүүлж байна гэсэн үг. Нөгөөтэйгүүр, нэгээр нэмэгдүүлэх нь ямар ч энгийн үйлдэл рүү шилжүүлэх боломжгүй суурь үйлдэл мэт харагдаж байна; үнэндээ энэ нь нэмэх үйлдлийг сурахаасаа ч өмнө тоон дээр сурдаг хамгийн анхны үйлдэл юм.</p>
+<p>Тиймээс натурал тоонуудыг тодорхойлохын тулд бид хоёр суурь ойлголт ашиглана: тэг тоо <span class="math inline">\(0\)</span> болон нэгээр нэмэгдүүлэх үйлдэл (<strong>дараагийн тоог олох үйлдэл</strong> — successor operation гэж мөн нэрлэдэг). Орчин үеийн компьютерын хэлнүүдэд хүндэтгэл үзүүлэх үүднээс бид <span class="math inline">\(n\)</span>-ийн дараагийн тоо буюу нэгээр нэмэгдүүлсэн утгыг тэмдэглэхдээ <span class="math inline">\(n\text{++}\)</span> тэмдэглэгээг ашиглана;<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> тухайлбал <span class="math inline">\(3\text{++} = 4\)</span>, <span class="math inline">\((3\text{++})\text{++} = 5\)</span> гэх мэт. Энэ нь C зэрэг компьютерын хэлнүүдийн хэрэглээнээс бага зэрэг ялгаатай бөгөөд тэнд <span class="math inline">\(n\text{++}\)</span> нь <span class="math inline">\(n\)</span>-ийн утгыг дараагийн тоогоор нь <em>дахин тодорхойлдог</em>; харин математикт бид тухайн нэг орчинд хувьсагчийг нэгээс олон удаа тодорхойлохгүй байхыг хичээдэг, учир нь энэ нь ихэвчлэн төөрөгдөлд хүргэдэг; хувьсагчийн хуучин утгын хувьд үнэн байсан олон өгүүлбэр одоо худал болж, эсрэгээрээ хувирч болзошгүй.</p>
+<p>Тиймээс бид <span class="math inline">\(\mathbf{N}\)</span> нь <span class="math inline">\(0\)</span> болон <span class="math inline">\(0\)</span>-ээс нэгээр нэмэгдүүлэх замаар гарган авч болох бүх зүйлээс бүрдэнэ гэж хэлэхийг хүсэж байна: <span class="math inline">\(\mathbf{N}\)</span> нь <span class="math display">\[0, \, 0\text{++}, \, (0\text{++})\text{++}, \, ((0\text{++})\text{++})\text{++}, \, \text{гэх мэт}\]</span> объектуудаас бүрдэх ёстой. Хэрэв бид энэ нь натурал тоонуудын тухай юу өгүүлж байгааг бичиж эхэлбэл <span class="math inline">\(0\)</span> болон нэгээр нэмэгдүүлэх <span class="math inline">\(\text{++}\)</span> үйлдлийн талаар дараах аксиомуудтай байх ёстойг харна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Аксиом 2.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(0\)</span> нь натурал тоо мөн.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Аксиом 2.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(n\)</span> нь натурал тоо бол <span class="math inline">\(n\text{++}\)</span> нь мөн натурал тоо байна.</p>
+</div>
+</div>
+<p>Ийнхүү жишээлбэл Аксиом 2.1 болон Аксиом 2.2-ыг хоёр удаа хэрэглэснээр бид <span class="math inline">\((0\text{++})\text{++}\)</span> нь натурал тоо болохыг харна. Мэдээж энэ тэмдэглэгээ нь нүсэр болж эхлэх тул бид эдгээр тоог илүү танил тэмдэглэгээгээр бичих тохиролцоог авч хэрэглэе:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.1.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бид<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> <span class="math inline">\(1\)</span>-ийг <span class="math inline">\(0\text{++}\)</span> тоогоор, <span class="math inline">\(2\)</span>-ыг <span class="math inline">\((0\text{++})\text{++}\)</span> тоогоор, <span class="math inline">\(3\)</span>-ыг <span class="math inline">\(((0\text{++})\text{++})\text{++}\)</span> тоогоор гэх мэтээр тодорхойлно. (Өөрөөр хэлбэл, <span class="math inline">\(1 := 0\text{++}\)</span>, <span class="math inline">\(2 := 1\text{++}\)</span>, <span class="math inline">\(3 := 2\text{++}\)</span> гэх мэт. Энэ номд би “<span class="math inline">\(x := y\)</span>” тэмдэглэгээг <span class="math inline">\(x\)</span> нь <span class="math inline">\(y\)</span>-тэй тэнцүү байхаар <em>тодорхойлогдсон</em> гэсэн өгүүлбэрийг тэмдэглэхэд ашиглана.)</p>
+</div>
+</div>
+<p>Ийнхүү жишээлбэл бидэнд дараах өгүүлбэр биелнэ:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.1.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(3\)</span> нь натурал тоо мөн.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Аксиом 2.1 ёсоор <span class="math inline">\(0\)</span> нь натурал тоо мөн. Аксиом 2.2 ёсоор <span class="math inline">\(0\text{++} = 1\)</span> нь натурал тоо мөн. Дахин Аксиом 2.2 ёсоор <span class="math inline">\(1\text{++} = 2\)</span> нь натурал тоо мөн. Дахин Аксиом 2.2 ёсоор <span class="math inline">\(2\text{++} = 3\)</span> нь натурал тоо мөн. <span class="math inline">\(\square\)</span></p>
+<p>Энэ нь натурал тоонуудыг тодорхойлоход хангалттай мэт санагдаж болох юм. Гэсэн хэдий ч бид <span class="math inline">\(\mathbf{N}\)</span>-ийн төлөв байдлыг бүрэн тогтоож хараахан чадаагүй байна:</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 2.1.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(0, 1, 2, 3\)</span> тоонуудаас бүрдэх бөгөөд нэгээр нэмэгдүүлэх үйлдэл нь <span class="math inline">\(3\)</span>-аас буцаад <span class="math inline">\(0\)</span> руу тойрдог тоон системийг авч үзье. Илүү нарийвчилбал, <span class="math inline">\(0\text{++}\)</span> нь <span class="math inline">\(1\)</span>-тэй, <span class="math inline">\(1\text{++}\)</span> нь <span class="math inline">\(2\)</span>-той, <span class="math inline">\(2\text{++}\)</span> нь <span class="math inline">\(3\)</span>-тай тэнцүү боловч <span class="math inline">\(3\text{++}\)</span> нь <span class="math inline">\(0\)</span>-тэй (мөн <span class="math inline">\(4\)</span>-ийн тодорхойлолт ёсоор <span class="math inline">\(4\)</span>-тэй) тэнцүү байна. Иймэрхүү зүйл бодит амьдрал дээр хүн компьютер ашиглан натурал тоо хадгалахыг оролдох үед үнэхээр тохиолддог: хэрэв <span class="math inline">\(0\)</span>-ээс эхлээд нэгээр нэмэгдүүлэх үйлдлийг давтан гүйцэтгэвэл эцсийн дүндээ компьютерын санах ой хальж, тоо буцаад <span class="math inline">\(0\)</span> руу тойрч орно (хэдийгээр үүнд нэлээд олон удаагийн нэгээр нэмэгдүүлэх үйлдэл шаардагдах боловч, жишээлбэл бүхэл тооны стандарт хоёр байтын дүрслэл <span class="math inline">\(65,536\)</span> удаагийн нэмэгдүүлэлтийн дараа л буцаж тойрно). Энэ төрлийн тоон систем нь натурал тоонууд ямар байх ёстой гэсэн бидний зөн совинтой илт зөрчилдөж байгаа хэдий ч Аксиом 2.1 болон Аксиом 2.2-ыг хангадаг болохыг анхаарна уу.</p>
+</div>
+</div>
+<p>Энэ төрлийн “буцаж тойрох асуудал”-аас сэргийлэхийн тулд бид өөр нэг аксиом тавина:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Аксиом 2.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(0\)</span> нь ямар ч натурал тооны дараагийн тоо биш; өөрөөр хэлбэл, натурал тоо <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(n\text{++} \neq 0\)</span> байна.</p>
+</div>
+</div>
+<p>Одоо бид тодорхой төрлийн буцаж тойрох явдал үүсэхгүй гэдгийг харуулж чадна: жишээлбэл, бид Жишээ 2.1.5 дахь төлөв байдлыг дараах өгүүлбэрийг ашиглан үгүйсгэж чадна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.1.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(4\)</span> нь <span class="math inline">\(0\)</span>-тэй тэнцүү биш.</p>
+</div>
+</div>
+<p>Битгий инээгээрэй! Бидний <span class="math inline">\(4\)</span>-ийг тодорхойлсон аргаас болж — энэ нь <span class="math inline">\(0\)</span>-ийн дараагийн тооны дараагийн тооны дараагийн тооны дараагийн тоо — энэ тоо “илэрхий” мэт боловч тэгтэй ижил биш гэдэг нь <em>a priori</em> заавал үнэн байх албагүй. (<em>“A priori”</em> гэдэг нь латинаар “урьдчилан” гэсэн утгатай бөгөөд баталгаа эсвэл үндэслэл эхлэхээс өмнө хүний аль хэдийн мэдэж байгаа эсвэл үнэн гэж үзэж байгаа зүйлийг хэлнэ. Эсрэг утга нь <em>“a posteriori”</em> — баталгаа эсвэл үндэслэл дууссаны дараа үнэн болохыг нь мэдсэн зүйл юм.) Жишээлбэл, Жишээ 2.1.5-д <span class="math inline">\(4\)</span> нь үнэхээр <span class="math inline">\(0\)</span>-тэй тэнцүү байсан бөгөөд натурал тооны стандарт хоёр байтын компьютерын дүрслэлд жишээлбэл <span class="math inline">\(65,536\)</span> нь <span class="math inline">\(0\)</span>-тэй тэнцүү байдгийг (<span class="math inline">\(65,536\)</span>-г <span class="math inline">\(0\)</span>-ийг жаран таван мянга таван зуун гучин зургаан удаа нэгээр нэмэгдүүлсэнтэй тэнцүү гэж тодорхойлсноор) анхаарна уу.</p>
+<p><strong>Баталгаа.</strong> Тодорхойлолт ёсоор <span class="math inline">\(4 = 3\text{++}\)</span>. Аксиом 2.1 ба 2.2 ёсоор <span class="math inline">\(3\)</span> нь натурал тоо мөн. Иймд Аксиом 2.3 ёсоор <span class="math inline">\(3\text{++} \neq 0\)</span>, өөрөөр хэлбэл <span class="math inline">\(4 \neq 0\)</span> болно. <span class="math inline">\(\square\)</span></p>
+<p>Гэсэн хэдий ч бидний шинэ аксиомтой байсан ч манай тоон систем өөр бусад гаж хэлбэрээр аашлах боломжтой хэвээр байна:</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 2.1.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(0, 1, 2, 3, 4\)</span> таван тооноос бүрдэх бөгөөд нэгээр нэмэгдүүлэх үйлдэл нь <span class="math inline">\(4\)</span> дээр “таазанд” тулдаг тоон системийг авч үзье. Илүү нарийвчилбал, <span class="math inline">\(0\text{++} = 1\)</span>, <span class="math inline">\(1\text{++} = 2\)</span>, <span class="math inline">\(2\text{++} = 3\)</span>, <span class="math inline">\(3\text{++} = 4\)</span>, харин <span class="math inline">\(4\text{++} = 4\)</span> (өөрөөр хэлбэл <span class="math inline">\(5 = 4\)</span>, улмаар <span class="math inline">\(6 = 4, 7 = 4\)</span> гэх мэт) гэж үзье. Энэ нь Аксиом 2.1, 2.2 болон 2.3-тай зөрчилдөхгүй. Үүнтэй төстэй асуудалтай өөр нэг тоон систем бол нэгээр нэмэгдүүлэх үйлдэл буцаж тойрдог боловч тэг рүү бус тойрдог систем юм, жишээлбэл <span class="math inline">\(4\text{++} = 1\)</span> (ингэснээр <span class="math inline">\(5 = 1\)</span>, дараа нь <span class="math inline">\(6 = 2\)</span> гэх мэт) гэж үзвэл.</p>
+</div>
+</div>
+<p>Дээрх төрлийн төлөв байдлыг хориглох олон арга бий боловч хамгийн энгийн аргуудын нэг нь дараах аксиомыг авах явдал юм:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Аксиом 2.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ялгаатай натурал тоонууд ялгаатай дараагийн тоотой байх ёстой; өөрөөр хэлбэл, хэрэв <span class="math inline">\(n, m\)</span> нь натурал тоонууд бөгөөд <span class="math inline">\(n \neq m\)</span> бол <span class="math inline">\(n\text{++} \neq m\text{++}\)</span> байна. Эквивалентээр,<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> хэрэв <span class="math inline">\(n\text{++} = m\text{++}\)</span> бол заавал <span class="math inline">\(n = m\)</span> байна.</p>
+</div>
+</div>
+<p>Ийнхүү жишээлбэл бидэнд дараах өгүүлбэр биелнэ:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.1.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(6\)</span> нь <span class="math inline">\(2\)</span>-той тэнцүү биш.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Зөрчилд хүрэхийн тулд <span class="math inline">\(6 = 2\)</span> гэж үзье. Тэгвэл <span class="math inline">\(5\text{++} = 1\text{++}\)</span> болох ба Аксиом 2.4 ёсоор <span class="math inline">\(5 = 1\)</span> буюу <span class="math inline">\(4\text{++} = 0\text{++}\)</span> болно. Дахин Аксиом 2.4 ёсоор бид <span class="math inline">\(4 = 0\)</span> гэж гарган авах бөгөөд энэ нь бидний өмнөх өгүүлбэртэй зөрчилдөнө. <span class="math inline">\(\square\)</span></p>
+<p>Энэ өгүүлбэрээс харахад одоо бид бүх натурал тоог хооронд нь ялгаатай байлгаж чадахаар харагдаж байна. Гэсэн хэдий ч дахиад нэг асуудал үлдсэн: аксиомууд (ялангуяа Аксиом 2.3 ба 2.4) нь <span class="math inline">\(0, 1, 2, 3, \dots\)</span> тоонуудыг <span class="math inline">\(\mathbf{N}\)</span>-ийн ялгаатай элементүүд гэдгийг батлах боломжийг бидэнд олгож байгаа боловч манай тоон системд ийм хэлбэрийн бус өөр “тэнэмэл” элементүүд орж ирэх асуудал байсаар байна:</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 2.1.9 (Албан бус)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Манай <span class="math inline">\(\mathbf{N}\)</span> тоон систем нь бүхэл болон хагас бүхэл тоонуудын дараах цуглуулгаас бүрдсэн гэж үзье: <span class="math display">\[\mathbf{N} := \{0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, \dots\}.\]</span> (Бид хараахан ашиглах ёсгүй бодит тоонуудыг ашиглаж байгаа тул энэ жишээг “албан бус” гэж тэмдэглэв.) Энэ олонлогийн хувьд Аксиом 2.1–2.4 биелсэн хэвээр байгааг шалгаж болно.</p>
+</div>
+</div>
+<p><span class="math inline">\(0.5\)</span> гэх мэт элементүүдийг хасахын тулд <span class="math inline">\(\mathbf{N}\)</span> дэх цорын ганц тоонууд бол <span class="math inline">\(0\)</span> болон нэгээр нэмэгдүүлэх үйлдлээс гарган авч болох тоонууд юм гэж өгүүлдэг ямар нэгэн аксиом бидэнд хэрэгтэй байна. Гэвч бидний тодорхойлох гэж оролдож буй натурал тоонуудыг аль хэдийн ашиглахгүйгээр “-аас гарган авч болно” гэдгээр чухам юуг илэрхийлж байгааг тодорхойлоход хэцүү юм. Аз болоход энэ баримтыг тусгах ухаалаг шийдэл байдаг:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Аксиом 2.5 (Математик индукцийн зарчим)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(P(n)\)</span> нь натурал тоо <span class="math inline">\(n\)</span>-д хамаарах аливаа чанар байг. <span class="math inline">\(P(0)\)</span> үнэн бөгөөд <span class="math inline">\(P(n)\)</span> үнэн байх бүрд <span class="math inline">\(P(n\text{++})\)</span> мөн үнэн байдаг гэж үзье. Тэгвэл <span class="math inline">\(P(n)\)</span> нь натурал тоо <span class="math inline">\(n\)</span> бүрийн хувьд үнэн байна.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.1.10.</strong> Энэ үед “чанар” гэдгээр юуг хэлж байгаа нь бага зэрэг бүрхэг байгаа ч <span class="math inline">\(P(n)\)</span>-ийн боломжит зарим жишээнд “<span class="math inline">\(n\)</span> нь тэгш”; “<span class="math inline">\(n\)</span> нь <span class="math inline">\(3\)</span>-тай тэнцүү”; “<span class="math inline">\(n\)</span> нь <span class="math inline">\((n + 1)^2 = n^2 + 2n + 1\)</span> тэгшитгэлийг хангана” гэх мэт орж болно. Мэдээж бид эдгээр ойлголтын олонхыг хараахан тодорхойлоогүй байгаа ч тодорхойлсон үед Аксиом 2.5 эдгээр чанар дээр үйлчилнэ. (Логик тэмдэглэл: Энэ аксиом нь зөвхөн <em>хувьсагчдад</em> төдийгүй <em>чанаруудад</em> хамаардаг тул нөгөө дөрвөн аксиомоосоо өөр шинж чанартай; үнэндээ Аксиом 2.5-ыг техникийн хувьд дан ганц аксиом гэхээсээ илүү <em>аксиомын схем</em> буюу (төгсгөлгүй) олон аксиом үйлдвэрлэх загвар гэж нэрлэх ёстой. Гэхдээ энэ ялгааг цааш хэлэлцэх нь энэ номын хүрээнээс хэтэрсэн бөгөөд математик логикийн салбарт хамаарна.)</p>
+</blockquote>
+<p>Энэхүү аксиомын цаад албан бус зөн совин нь дараах байдалтай байна. <span class="math inline">\(P(n)\)</span> нь <span class="math inline">\(P(0)\)</span> үнэн бөгөөд <span class="math inline">\(P(n)\)</span> үнэн байх бүрд <span class="math inline">\(P(n\text{++})\)</span> үнэн байдаг чанар гэж үзье. Тэгвэл <span class="math inline">\(P(0)\)</span> үнэн тул <span class="math inline">\(P(0\text{++}) = P(1)\)</span> үнэн байна. <span class="math inline">\(P(1)\)</span> үнэн тул <span class="math inline">\(P(1\text{++}) = P(2)\)</span> үнэн байна. Үүнийг хязгааргүй давтвал <span class="math inline">\(P(0), P(1), P(2), P(3), \dots\)</span> бүгд үнэн болохыг бид харна — харин энэ үндэслэл нь жишээлбэл <span class="math inline">\(P(0.5)\)</span>-ийг үнэн гэж дүгнэхэд биднийг хэзээ ч хүргэхгүй. Иймд <span class="math inline">\(0.5\)</span> гэх мэт “шаардлагагүй” элементүүдийг агуулсан тоон системүүдийн хувьд Аксиом 2.5 биелэх ёсгүй. (Үнэндээ энэ баримтын “баталгаа”-г дараах байдлаар өгч болно. <span class="math inline">\(P(n) := n\)</span> “нь хагас бүхэл тоо биш”, өөрөөр хэлбэл бүхэл тоо дээр <span class="math inline">\(0.5\)</span>-ыг нэмсэн тоо биш гэсэн чанар дээр Аксиом 2.5-ыг хэрэглэе. Тэгвэл <span class="math inline">\(P(0)\)</span> үнэн бөгөөд хэрэв <span class="math inline">\(P(n)\)</span> үнэн бол <span class="math inline">\(P(n\text{++})\)</span> мөн үнэн байна. Ийнхүү Аксиом 2.5 нь бүх натурал тоо <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(P(n)\)</span> үнэн буюу ямар ч натурал тоо хагас бүхэл тоо байж чадахгүй гэдгийг батална. Тухайлбал, <span class="math inline">\(0.5\)</span> нь натурал тоо байж чадахгүй. Бид “бүхэл тоо”, “хагас бүхэл тоо”, болон “<span class="math inline">\(0.5\)</span>” гэх мэт ойлголтуудыг хараахан тодорхойлоогүй байгаа тул энэ “баталгаа” тийм ч жинхэнэ биш боловч индукцийн зарчим нь “жинхэнэ” натурал тоонуудаас өөр ямар ч тоог <span class="math inline">\(\mathbf{N}\)</span> дотор гарч ирэхийг хэрхэн хориглодог тухай танд тодорхой ойлголт өгөх ёстой.)</p>
+<p>Индукцийн зарчим нь натурал тоо <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(P(n)\)</span> чанар үнэн болохыг батлах аргыг бидэнд олгодог. Иймд энэ номын үлдсэн хэсэгт бид дараахтай төстэй хэлбэртэй олон баталгааг харах болно:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Өгүүлбэрийн загвар 2.1.11
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Натурал тоо <span class="math inline">\(n\)</span> бүрийн хувьд тодорхой нэг <span class="math inline">\(P(n)\)</span> чанар үнэн байна.</p>
+</div>
+</div>
+<p><strong>Баталгааны загвар.</strong> Бид индукц ашиглана. Эхлээд бид <span class="math inline">\(n = 0\)</span> суурь тохиолдлыг шалгана, өөрөөр хэлбэл <span class="math inline">\(P(0)\)</span>-ийг батална. <em>(<span class="math inline">\(P(0)\)</span>-ийн баталгааг энд оруулна.)</em> Одоо <span class="math inline">\(n\)</span> нь натурал тоо бөгөөд <span class="math inline">\(P(n)\)</span> нь аль хэдийн батлагдсан гэж индукцээр таамаглая. Одоо бид <span class="math inline">\(P(n\text{++})\)</span>-ийг батална. <em>(<span class="math inline">\(P(n)\)</span>-ийг үнэн гэж үзээд <span class="math inline">\(P(n\text{++})\)</span>-ийн баталгааг энд оруулна.)</em> Энэ нь индукцийг дуусгах бөгөөд ийнхүү <span class="math inline">\(P(n)\)</span> нь бүх <span class="math inline">\(n\)</span> тооны хувьд үнэн болно. <span class="math inline">\(\square\)</span></p>
+<p>Мэдээж бид дээрх төрлийн баталгаанд яг ижил загвар, үг хэллэг, эсвэл дарааллыг заавал ашиглахгүй боловч индукц ашигласан баталгаанууд ерөнхийдөө дээрх хэлбэртэй төстэй байх болно. Мөн хожим бид ухрах индукц (Дасгал 2.2.6), гүйцэд индукц (Өгүүлбэр 2.2.14), болон трансфинит индукц (Лемм 8.5.15) зэрэг индукцийн өөр зарим хувилбартай таарах болно.</p>
+<p>Аксиом 2.1–2.5-ыг натурал тоонуудын <strong>Пеаногийн аксиомууд</strong> гэж нэрлэдэг. Тэдгээр нь бүгд маш үнэмшилтэй тул бид дараах таамаглалыг хийнэ:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Таамаглал 2.6 (Албан бус)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бидний <strong>натурал тоонууд</strong> гэж нэрлэх элементүүдтэй, Аксиом 2.1–2.5 нь үнэн байдаг <span class="math inline">\(\mathbf{N}\)</span> тоон систем оршино.</p>
+</div>
+</div>
+<p>Дараагийн бүлэгт бид олонлог ба функцүүдийн тэмдэглэгээгээ тогтоосны дараа энэ таамаглалыг арай илүү нарийвчлалтай болгох болно.</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.1.12.</strong> Бид энэ тоон систем <span class="math inline">\(\mathbf{N}\)</span>-ийг <em>натурал тоон систем</em> гэж нэрлэнэ. Мэдээж нэгээс олон натурал тоон систем орших боломжийг авч үзэж болох юм, жишээлбэл бидэнд Энэтхэг-Араб тоон систем <span class="math inline">\(\{0, 1, 2, 3, \dots\}\)</span> болон Ромын тоон систем <span class="math inline">\(\{O, I, II, III, IV, V, VI, \dots\}\)</span> (тэг тэмдэгт <span class="math inline">\(O\)</span>-ийг нэмж өргөтгөсөн) байж болох бөгөөд хэрэв бид үнэхээр төвөг удахыг хүсвэл эдгээр тоон системийг ялгаатай гэж үзэж болох юм. Гэвч эдгээр тоон систем нь илт эквивалент (техникийн нэр томьёо нь <strong>изоморф</strong>), учир нь Энэтхэг-Араб системийн тэгийг Ромын системийн тэгтэй харгалзуулж, нэгээр нэмэгдүүлэх үйлдлийг хадгалдаг (жишээлбэл, хэрэв <span class="math inline">\(2\)</span> нь <span class="math inline">\(II\)</span>-тэй харгалзаж байвал <span class="math inline">\(2\text{++}\)</span> нь <span class="math inline">\(II\text{++}\)</span>-тай харгалзана) <span class="math inline">\(0 \leftrightarrow O, \, 1 \leftrightarrow I, \, 2 \leftrightarrow II\)</span> гэх мэт харилцан нэг утгатай харгалзааг байгуулж чадна. Энэ төрлийн эквивалент чанарын илүү нарийн өгүүлбэрийг Дасгал 3.5.13-аас үзнэ үү. Натурал тоон системийн бүх хувилбар эквивалент тул ялгаатай натурал тоон системүүдтэй байх ямар ч шаардлагагүй бөгөөд бид математик хийхдээ зөвхөн ганц натурал тоон системийг ашиглах болно.</p>
+</blockquote>
+<p>Бид Таамаглал 2.6-г батлахгүй (хэдийгээр эцэст нь үүнийг олонлогийн онолын аксиомууддаа оруулах боловч; Аксиом 3.8-ыг үзнэ үү), мөн энэ нь бидний тоонуудын талаар хийх цорын ганц таамаглал байх болно. Орчин үеийн анализын нэг гайхамшигтай ололт бол ердөө эдгээр таван туйлын энгийн аксиом болон олонлогийн онолын зарим нэмэлт аксиомуудаас эхэлснээр бид бусад бүх тоон системийг байгуулж, функцүүдийг бүтээж, бидний дассан бүх алгебр болон математик анализыг хийж чаддаг явдал юм.</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.1.13 (Албан бус).</strong> Натурал тоонуудын нэг сонирхолтой шинж чанар бол натурал тоо тус бүр нь төгсгөлөг байхад натурал тоонуудын <em>олонлог</em> нь төгсгөлгүй байдаг; өөрөөр хэлбэл, <span class="math inline">\(\mathbf{N}\)</span> нь төгсгөлгүй боловч тус тусдаа төгсгөлөг элементүүдээс бүрдэнэ. (Бүхэл нь аль ч хэсгээсээ их байдаг.) Төгсгөлгүй натурал тоо гэж байдаггүй; төгсгөлөг ба төгсгөлгүй гэсэн ойлголтуудад дассан л бол үүнийг Аксиом 2.5-ыг ашиглан баталж ч болно. (Мэдээж <span class="math inline">\(0\)</span> нь төгсгөлөг. Мөн хэрэв <span class="math inline">\(n\)</span> төгсгөлөг бол <span class="math inline">\(n\text{++}\)</span> нь мөн төгсгөлөг байх нь тодорхой. Иймд Аксиом 2.5 ёсоор бүх натурал тоо төгсгөлөг байна.) Тиймээс натурал тоонууд хязгааргүй рүү <em>ойртож</em> чадах боловч түүнд хэзээ ч хүрч чадахгүй; хязгааргүй нь натурал тоонуудын нэг биш юм. (Кардинал, ординал болон <span class="math inline">\(p\)</span>-адик тоонууд гэх мэт “төгсгөлгүй” тоонуудыг зөвшөөрдөг өөр тоон системүүд байдаг ч тэдгээр нь индукцийн зарчмыг хангадаггүй бөгөөд ямар ч тохиолдолд энэ номын хүрээнээс хэтэрнэ.)</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.1.14.</strong> Натурал тоонуудын бидний тодорхойлолт нь конструктив гэхээсээ илүү <strong>аксиоматик</strong> шинжтэй болохыг анхаарна уу. Бид танд натурал тоонууд <em>юу болохыг</em> хэлээгүй (тиймээс тоонууд юунаас бүтдэг вэ, тэдгээр нь физик биет мөн үү, юуг хэмждэг вэ гэх мэт асуултуудыг бид хөндөөгүй) — бид зөвхөн тэдгээртэй хийж болох зарим зүйлсийг (үнэндээ бидний одоогоор тэдгээрийн хувьд тодорхойлсон цорын ганц үйлдэл бол нэгээр нэмэгдүүлэх үйлдэл юм) болон тэдгээрийн зарим шинж чанарыг л жагсаасан. Математик чухам ингэж ажилладаг — тэрээр объектуудаа <em>хийсвэрээр</em> авч үздэг бөгөөд объектууд <em>юу болох</em> эсвэл <em>ямар утгатай болохыг</em> бус харин тэдгээр объектууд <em>ямар шинж чанартай болохыг</em> л анхаардаг. Хэрэв хүн математик хийхийг хүсвэл натурал тоо гэдэг нь сампингийн эрхиний тодорхой байрлал уу, компьютерын санах ой дахь битүүдийн тодорхой зохион байгуулалт уу, эсвэл ямар ч биет бус илүү хийсвэр ойлголт уу гэдэг нь огт хамаагүй; тэдгээрийг нэгээр нэмэгдүүлж чаддаг, хоёр нь тэнцүү эсэхийг харж чаддаг, хожим нь нэмэх, үржүүлэх зэрэг бусад арифметик үйлдлүүдийг хийж чаддаг л бол (шаардлагатай аксиомуудыг хангаж байгаа нөхцөлд) тэдгээр нь математикийн хувьд тоо болох болзлыг хангана. Бусад математик объектуудаас — жишээлбэл олонлогоос — натурал тоонуудыг байгуулах боломжтой боловч натурал тоонуудын ажиллах загварыг байгуулах олон арга зам байдаг тул аль загвар нь “жинхэнэ” нь вэ гэж маргах нь ядаж математикчийн байр сууринаас утгагүй хэрэг юм; бүх аксиомыг хангаж, бүх зүйлийг зөв хийж л байвал тэр нь математик хийхэд хангалттай сайн.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.1.15.</strong> Түүхийн үүднээс авч үзвэл тоонуудыг аксиоматик аргаар авч үзэж болно гэдгийг ухаарсан явдал нь маш саяхны буюу зуу гаруйхан жилийн өмнөх үйл явдал юм. Түүнээс өмнө тоонуудыг ерөнхийдөө олонлогийн чадлыг тоолох, хэрчмийн уртыг хэмжих, эсвэл биет зүйлийн массыг хэмжих гэх мэт гадны ямар нэгэн ойлголттой салшгүй холбоотой гэж ойлгодог байв. Нэг тоон системээс нөгөө рүү шилжих шаардлага гартал энэ нь нэлээд сайн ажиллаж байсан; жишээлбэл, тоонуудыг тоолох эрхээр ойлгох нь <span class="math inline">\(3\)</span> ба <span class="math inline">\(5\)</span> тоонуудыг төсөөлөхөд гайхалтай боловч <span class="math inline">\(-3\)</span> эсвэл <span class="math inline">\(1/3\)</span> эсвэл <span class="math inline">\(\sqrt{2}\)</span> эсвэл <span class="math inline">\(3 + 4i\)</span>-ийн хувьд тийм ч сайн ажилладаггүй; иймд тооны онолын ахиц дэвшил бүр — сөрөг тоонууд, иррационал тоонууд, комплекс тоонууд, тэр байтугай тэг тоо хүртэл — шаардлагагүй олон гүн ухааны шаналалд хүргэдэг байв. Арван есдүгээр зууны сүүл үеийн агуу нээлт бол тодорхой загвар заавал шаардахгүйгээр аксиомуудаар дамжуулан тоонуудыг хийсвэрээр ойлгож болно гэдгийг нээсэн явдал байв; мэдээж математикч хүн өөрийн зөн совин, ойлголтод туслах зорилгоор эдгээр загварын аль нэгийг тохиромжтой үед нь ашиглаж болох ч саад болж эхэлмэгц нь мөн адил хялбархан орхиж чадна.</p>
+</blockquote>
+<p>Аксиомуудын нэг мөрдөлгөө бол одоо бид дарааллуудыг <strong>рекурсивээр</strong> (recursively) тодорхойлж чадна. Эхлээд <span class="math inline">\(a_0\)</span>-ийг ямар нэгэн суурь утгаар, жишээлбэл ямар нэгэн <span class="math inline">\(c\)</span> тооны хувьд <span class="math inline">\(a_0 := c\)</span> гэж тодорхойлоод, дараа нь <span class="math inline">\(a_1\)</span>-ийг <span class="math inline">\(a_0\)</span>-ийн ямар нэгэн функцээр <span class="math inline">\(a_1 := f_0(a_0)\)</span>, <span class="math inline">\(a_2\)</span>-ыг <span class="math inline">\(a_1\)</span>-ийн ямар нэгэн функцээр <span class="math inline">\(a_2 := f_1(a_1)\)</span> гэх мэтээр тоон дараалал <span class="math inline">\(a_0, a_1, a_2, \dots\)</span>-ыг байгуулахыг хүсэж байна гэе. Ерөнхий тохиолдолд, <span class="math inline">\(\mathbf{N}\)</span>-ээс <span class="math inline">\(\mathbf{N}\)</span> рүү буулгах ямар нэгэн <span class="math inline">\(f_n\)</span> функцийн хувьд бид <span class="math inline">\(a_{n\text{++}} := f_n(a_n)\)</span> гэж авна. Бүх аксиомыг хамтад нь ашигласнаар бид энэ процедур нь натурал тоо <span class="math inline">\(n\)</span> бүрийн хувьд дарааллын <span class="math inline">\(a_n\)</span> элементэд цор ганц утга онооно гэж дүгнэж чадна. Илүү нарийвчилбал:<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.1.16 (Рекурсив тодорхойлолт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Натурал тоо <span class="math inline">\(n\)</span> бүрийн хувьд натурал тооноос натурал тоо руу буулгах ямар нэгэн <span class="math inline">\(f_n : \mathbf{N} \to \mathbf{N}\)</span> функц өгөгдсөн байг. <span class="math inline">\(c\)</span> нь натурал тоо байг. Тэгвэл бид натурал тоо <span class="math inline">\(n\)</span> бүрд <span class="math inline">\(a_0 = c\)</span> бөгөөд натурал тоо <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(a_{n\text{++}} = f_n(a_n)\)</span> байхаар цор ганц натурал тоо <span class="math inline">\(a_n\)</span>-ийг оноож чадна.</p>
+</div>
+</div>
+<p><strong>Баталгаа (Албан бус).</strong> Бид индукц ашиглана. Эхлээд энэ процедур нь <span class="math inline">\(a_0\)</span>-д цор ганц утга буюу <span class="math inline">\(c\)</span>-г оноож байгааг ажиглая. (Аксиом 2.3 ёсоор <span class="math inline">\(a_{n\text{++}} := f_n(a_n)\)</span> бусад тодорхойлолтын аль нь ч <span class="math inline">\(a_0\)</span>-ийн утгыг дахин тодорхойлохгүй.) Одоо энэ процедур нь <span class="math inline">\(a_n\)</span>-д цор ганц утга оноодог гэж индукцээр таамаглая. Тэгвэл энэ нь <span class="math inline">\(a_{n\text{++}}\)</span>-д цор ганц утга буюу <span class="math inline">\(a_{n\text{++}} := f_n(a_n)\)</span>-ийг онооно. (Аксиом 2.4 ёсоор бусад тодорхойлолт <span class="math inline">\(a_{m\text{++}} := f_m(a_m)\)</span>-ийн аль нь ч <span class="math inline">\(a_{n\text{++}}\)</span>-ийн утгыг дахин тодорхойлохгүй.) Энэ нь индукцийг дуусгах бөгөөд ийнхүү <span class="math inline">\(a_n\)</span> нь натурал тоо <span class="math inline">\(n\)</span> бүрийн хувьд тодорхойлогдож, <span class="math inline">\(a_n\)</span> бүрд цор ганц утга оноогдоно. <span class="math inline">\(\square\)</span></p>
+<p>Энд бүх аксиомыг хэрхэн ашиглах шаардлагатай болсныг анхаарна уу. Ямар нэгэн буцаж тойрох шинж чанартай системд дарааллын зарим элемент байнга дахин тодорхойлогдох тул рекурсив тодорхойлолт ажиллахгүй. Жишээлбэл, <span class="math inline">\(3\text{++} = 0\)</span> байдаг Жишээ 2.1.5-д <span class="math inline">\(a_0\)</span>-ийн хувьд <span class="math inline">\(c\)</span> эсвэл <span class="math inline">\(f_3(a_3)\)</span> гэсэн (хамгийн багадаа) хоёр зөрчилтэй тодорхойлолт гарч ирнэ. <span class="math inline">\(0.5\)</span> гэх мэт илүүдэл элементүүдтэй системд <span class="math inline">\(a_{0.5}\)</span> элемент хэзээ ч тодорхойлогдохгүй.</p>
+<p>Рекурсив тодорхойлолтууд маш хүчирхэг; жишээлбэл, бид тэдгээрийг ашиглан нэмэх болон үржүүлэх үйлдлийг тодорхойлж чадах бөгөөд одоо тэдгээр рүү шилжье.</p>
+<hr>
+</section>
+<section id="нэмэх-үйлдэл" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="нэмэх-үйлдэл"><span class="header-section-number">2.2</span> Нэмэх үйлдэл</h2>
+<p>Натурал тоон систем одоогоор маш энгийн төлөвт байна: бидэнд зөвхөн нэг л үйлдэл — нэгээр нэмэгдүүлэх — болон цөөн хэдэн аксиом бий. Гэвч одоо бид нэмэх үйлдэл гэх мэт илүү төвөгтэй үйлдлүүдийг байгуулж чадна.</p>
+<p>Энэ нь дараах байдлаар ажиллана. Тав дээр гурвыг нэмэх нь тавыг гурван удаа нэгээр нэмэгдүүлсэнтэй ижил байх ёстой — энэ нь тав дээр хоёрыг нэмснээс нэгээр их, тэр нь тав дээр нэгийг нэмснээс нэгээр их, тэр нь тав дээр тэгийг нэмснээс нэгээр их бөгөөд тав дээр тэгийг нэмэх нь зүгээр л тавыг өгөх ёстой. Иймд бид нэмэх үйлдлийн рекурсив тодорхойлолтыг дараах байдлаар өгнө.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.2.1 (Натурал тоонуудыг нэмэх)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(m\)</span> нь натурал тоо байг. <span class="math inline">\(m\)</span> дээр тэгийг нэмэхийн тулд бид <span class="math inline">\(0 + m := m\)</span> гэж тодорхойлно. Одоо бид <span class="math inline">\(m\)</span> дээр <span class="math inline">\(n\)</span>-ийг хэрхэн нэмэхийг тодорхойлсон гэж индукцээр таамаглая. Тэгвэл бид <span class="math inline">\(m\)</span> дээр <span class="math inline">\(n\text{++}\)</span>-ийг нэмэхийг <span class="math inline">\((n\text{++}) + m := (n + m)\text{++}\)</span> гэж тодорхойлно.</p>
+</div>
+</div>
+<p>Ийнхүү <span class="math inline">\(0 + m\)</span> нь <span class="math inline">\(m\)</span>, <span class="math inline">\(1 + m = (0\text{++}) + m\)</span> нь <span class="math inline">\(m\text{++}\)</span>; <span class="math inline">\(2 + m = (1\text{++}) + m = (m\text{++})\text{++}\)</span> гэх мэт болно; жишээлбэл бидэнд <span class="math inline">\(2 + 3 = (3\text{++})\text{++} = 4\text{++} = 5\)</span> байна. Өмнөх хэсэгт рекурсийг хэлэлцсэнээс харахад бид натурал тоо <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(n + m\)</span>-ийг тодорхойлсон болохыг харна. Энд бид өмнөх ерөнхий хэлэлцүүлгийг <span class="math inline">\(a_n = n + m\)</span> ба <span class="math inline">\(f_n(a_n) = a_n\text{++}\)</span> байх тохиолдолд тусгайлан авч үзэж байна. Энэ тодорхойлолт тэгш хэмгүй (асимметрик) болохыг анхаарна уу: <span class="math inline">\(3 + 5\)</span> гэдэг нь <span class="math inline">\(5\)</span>-ыг гурван удаа нэгээр нэмэгдүүлэхийг хэлж байгаа бол <span class="math inline">\(5 + 3\)</span> гэдэг нь <span class="math inline">\(3\)</span>-ыг таван удаа нэгээр нэмэгдүүлэхийг хэлж байна. Мэдээж тэд хоёулаа ижил <span class="math inline">\(8\)</span> гэсэн утгыг өгнө. Илүү ерөнхий тохиолдолд, тодорхойлолтоос шууд харагдахгүй боловч бүх натурал тоо <span class="math inline">\(a, b\)</span>-ийн хувьд <span class="math inline">\(a + b = b + a\)</span> байдаг нь үнэн баримт юм (бид үүнийг удахгүй батална).</p>
+<p>Бид Аксиом 2.1, 2.2 болон индукц (Аксиом 2.5)-ийг ашиглан хоёр натурал тооны нийлбэр дахин натурал тоо байдгийг хялбархан баталж чадна гэдгийг ажиглаарай (яагаад?).</p>
+<p>Одоохондоо бидэнд нэмэх үйлдлийн талаар ердөө хоёрхон баримт байна: <span class="math inline">\(0 + m = m\)</span> болон <span class="math inline">\((n\text{++}) + m = (n + m)\text{++}\)</span>. Гайхалтай нь, нэмэх үйлдлийн талаар бидний мэдэх бусад бүх зүйлийг гарган авахад энэ нь хангалттай болж таардаг. Бид зарим үндсэн леммүүдээс эхэлье.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 2.2.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Аливаа натурал тоо <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(n + 0 = n\)</span> байна.</p>
+</div>
+</div>
+<p>Бид нэмэх үйлдлийн байр солих чанар <span class="math inline">\(a + b = b + a\)</span>-г хараахан тогтоогоогүй байгаа тул үүнийг <span class="math inline">\(0 + m = m\)</span>-ээс шууд гаргаж чадахгүй гэдгийг анхаарна уу.</p>
+<p><strong>Баталгаа.</strong> Бид индукц ашиглана. Аливаа натурал тоо <span class="math inline">\(m\)</span>-ийн хувьд <span class="math inline">\(0 + m = m\)</span> бөгөөд <span class="math inline">\(0\)</span> нь натурал тоо тул <span class="math inline">\(0 + 0 = 0\)</span> суурь тохиолдол биелнэ. Одоо <span class="math inline">\(n + 0 = n\)</span> гэж индукцээр таамаглая. Бид <span class="math inline">\((n\text{++}) + 0 = n\text{++}\)</span> болохыг харуулахыг хүсэж байна. Нэмэх үйлдлийн тодорхойлолт ёсоор <span class="math inline">\((n\text{++}) + 0\)</span> нь <span class="math inline">\((n + 0)\text{++}\)</span>-тэй тэнцүү бөгөөд <span class="math inline">\(n + 0 = n\)</span> тул энэ нь <span class="math inline">\(n\text{++}\)</span>-тэй тэнцүү болно. Энэ нь индукцийг дуусгана. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 2.2.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дурын натурал тоо <span class="math inline">\(n\)</span> ба <span class="math inline">\(m\)</span>-ийн хувьд <span class="math inline">\(n + (m\text{++}) = (n + m)\text{++}\)</span> байна.</p>
+</div>
+</div>
+<p>Бид <span class="math inline">\(a + b = b + a\)</span> гэдгийг хараахан мэдэхгүй байгаа тул үүнийг <span class="math inline">\((n\text{++}) + m = (n + m)\text{++}\)</span>-ээс шууд гаргаж чадахгүй гэдгийг дахин анхаарна уу.</p>
+<p><strong>Баталгаа.</strong> Бид <span class="math inline">\(n\)</span> дээр индукц хийнэ (<span class="math inline">\(m\)</span>-ийг бэхлэгдсэн гэж үзнэ). Эхлээд бид <span class="math inline">\(n = 0\)</span> суурь тохиолдлыг авч үзье. Энэ тохиолдолд бид <span class="math inline">\(0 + (m\text{++}) = (0 + m)\text{++}\)</span> гэдгийг батлах ёстой. Гэвч нэмэх үйлдлийн тодорхойлолт ёсоор <span class="math inline">\(0 + (m\text{++}) = m\text{++}\)</span> ба <span class="math inline">\(0 + m = m\)</span> тул хоёр тал хоёулаа <span class="math inline">\(m\text{++}\)</span>-тэй тэнцүү болж, улмаар хоорондоо тэнцүү байна. Одоо <span class="math inline">\(n + (m\text{++}) = (n + m)\text{++}\)</span> гэж индукцээр таамаглая; одоо бид <span class="math inline">\((n\text{++}) + (m\text{++}) = ((n\text{++}) + m)\text{++}\)</span> болохыг харуулах ёстой. Зүүн гар тал нь нэмэх үйлдлийн тодорхойлолт ёсоор <span class="math inline">\((n + (m\text{++}))\text{++}\)</span> болох ба энэ нь индукцийн таамаглалаар <span class="math inline">\(((n + m)\text{++})\text{++}\)</span>-тэй тэнцүү. Үүнтэй адилаар нэмэх үйлдлийн тодорхойлолт ёсоор <span class="math inline">\((n\text{++}) + m = (n + m)\text{++}\)</span> тул баруун гар тал нь мөн <span class="math inline">\(((n + m)\text{++})\text{++}\)</span>-тэй тэнцүү болно. Ийнхүү хоёр тал хоорондоо тэнцүү болж, бид индукцийг дуусгалаа. <span class="math inline">\(\square\)</span></p>
+<p>Лемм 2.2.2 болон Лемм 2.2.3-ын тусгай мөрдөлгөө болгон бид <span class="math inline">\(n\text{++} = n + 1\)</span> болохыг харна (яагаад?).</p>
+<p>Өмнө нь амласанчлан одоо бид <span class="math inline">\(a + b = b + a\)</span> болохыг баталж чадна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.2.4 (Нэмэх үйлдэл байр солих чанартай)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дурын натурал тоо <span class="math inline">\(n\)</span> ба <span class="math inline">\(m\)</span>-ийн хувьд <span class="math inline">\(n + m = m + n\)</span> байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Бид <span class="math inline">\(n\)</span> дээр индукц ашиглана (<span class="math inline">\(m\)</span>-ийг бэхлэгдсэн гэж үзнэ). Эхлээд бид <span class="math inline">\(n = 0\)</span> суурь тохиолдлыг хийе, өөрөөр хэлбэл <span class="math inline">\(0 + m = m + 0\)</span> болохыг харуулъя. Нэмэх үйлдлийн тодорхойлолт ёсоор <span class="math inline">\(0 + m = m\)</span> бол Лемм 2.2.2 ёсоор <span class="math inline">\(m + 0 = m\)</span> байна. Ийнхүү суурь тохиолдол батлагдлаа. Одоо <span class="math inline">\(n + m = m + n\)</span> гэж индукцээр таамаглаад, индукцийг дуусгахын тулд <span class="math inline">\((n\text{++}) + m = m + (n\text{++})\)</span> болохыг батлах ёстой. Нэмэх үйлдлийн тодорхойлолт ёсоор <span class="math inline">\((n\text{++}) + m = (n + m)\text{++}\)</span> байна. Лемм 2.2.3 ёсоор <span class="math inline">\(m + (n\text{++}) = (m + n)\text{++}\)</span> боловч энэ нь <span class="math inline">\(n + m = m + n\)</span> индукцийн таамаглалаар <span class="math inline">\((n + m)\text{++}\)</span>-тэй тэнцүү. Ийнхүү <span class="math inline">\((n\text{++}) + m = m + (n\text{++})\)</span> болж, бид индукцийг дуусгалаа. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.2.5 (Нэмэх үйлдэл бүлэглэх чанартай)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дурын натурал тоо <span class="math inline">\(a, b, c\)</span>-ийн хувьд <span class="math inline">\((a + b) + c = a + (b + c)\)</span> байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.2.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Энэхүү бүлэглэх чанарын ачаар бид тоонуудыг ямар дарааллаар хооронд нь нэмж байгаад санаа зовохгүйгээр <span class="math inline">\(a + b + c\)</span> гэх мэт нийлбэрийг бичиж чадна.</p>
+<p>Одоо бид хураах хуулийг гаргаж авъя.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.2.6 (Хураах хууль)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a, b, c\)</span> нь <span class="math inline">\(a + b = a + c\)</span> байх натурал тоонууд байг. Тэгвэл <span class="math inline">\(b = c\)</span> байна.</p>
+</div>
+</div>
+<p>Бид хасах үйлдэл болон сөрөг тооны ойлголтыг хараахан хөгжүүлээгүй байгаа тул энэ өгүүлбэрийг батлахад тэдгээрийг ашиглах боломжгүй гэдгийг анхаарна уу. Үнэндээ хасах үйлдлийг албан ёсоор тодорхойлохоос ч өмнө нэг төрлийн “виртуал хасах үйлдэл” хийх боломжийг олгодог учраас энэхүү хураах хууль нь энэ номын хожмын хэсэгт хасах үйлдлийг (болон бүхэл тоонуудыг) тодорхойлоход шийдвэрлэх үүрэг гүйцэтгэнэ.</p>
+<p><strong>Баталгаа.</strong> Бид үүнийг <span class="math inline">\(a\)</span> дээр индукцээр батална. Эхлээд <span class="math inline">\(a = 0\)</span> суурь тохиолдлыг авч үзье. Тэгвэл бидэнд <span class="math inline">\(0 + b = 0 + c\)</span> байх ба нэмэх үйлдлийн тодорхойлолт ёсоор хүссэн ёсоор <span class="math inline">\(b = c\)</span> гарна. Одоо <span class="math inline">\(a\)</span>-ийн хувьд хураах хууль биелнэ (<span class="math inline">\(a + b = a + c\)</span> бол <span class="math inline">\(b = c\)</span> мөрдөн гарна) гэж индукцээр таамаглая; одоо бид <span class="math inline">\(a\text{++}\)</span>-ийн хувьд хураах хуулийг батлах ёстой. Өөрөөр хэлбэл, <span class="math inline">\((a\text{++}) + b = (a\text{++}) + c\)</span> гэж үзээд <span class="math inline">\(b = c\)</span> болохыг харуулах шаардлагатай. Нэмэх үйлдлийн тодорхойлолт ёсоор <span class="math inline">\((a\text{++}) + b = (a + b)\text{++}\)</span> ба <span class="math inline">\((a\text{++}) + c = (a + c)\text{++}\)</span> тул бидэнд <span class="math inline">\((a + b)\text{++} = (a + c)\text{++}\)</span> байна. Аксиом 2.4 ёсоор <span class="math inline">\(a + b = a + c\)</span> болно. Бидэнд <span class="math inline">\(a\)</span>-ийн хувьд хураах хууль аль хэдийн биелж байгаа тул хүссэн ёсоор <span class="math inline">\(b = c\)</span> гарна. Энэ нь индукцийг дуусгана. <span class="math inline">\(\square\)</span></p>
+<p>Одоо бид нэмэх үйлдэл эерэг чанартай хэрхэн харилцан үйлчлэхийг авч үзье.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.2.7 (Эерэг натурал тоонууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Натурал тоо <span class="math inline">\(n\)</span> нь <span class="math inline">\(0\)</span>-тэй тэнцүү биш байх үед л түүнийг <strong>эерэг</strong> (positive) гэнэ. (“зөвхөн тэр үед л” буюу “зайлшгүй бөгөөд хүрэлцээтэй” гэдгийг товчоор “з.б.х.” гэж тэмдэглэе; А.1-р хэсгийг үзнэ үү.)</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.2.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(a\)</span> нь эерэг натурал тоо, харин <span class="math inline">\(b\)</span> нь натурал тоо бол <span class="math inline">\(a + b\)</span> нь эерэг байна (улмаар Өгүүлбэр 2.2.4 ёсоор <span class="math inline">\(b + a\)</span> нь мөн эерэг байна).</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Бид <span class="math inline">\(b\)</span> дээр индукц ашиглана. Хэрэв <span class="math inline">\(b = 0\)</span> бол <span class="math inline">\(a + b = a + 0 = a\)</span> болох ба энэ нь эерэг тул суурь тохиолдол батлагдана. Одоо <span class="math inline">\(a + b\)</span> нь эерэг гэж индукцээр таамаглая. Тэгвэл <span class="math inline">\(a + (b\text{++}) = (a + b)\text{++}\)</span> болох ба энэ нь Аксиом 2.3 ёсоор тэг байж чадахгүй тул эерэг байна. Энэ нь индукцийг дуусгана. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 2.2.9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(a\)</span> ба <span class="math inline">\(b\)</span> нь <span class="math inline">\(a + b = 0\)</span> байх натурал тоонууд бол <span class="math inline">\(a = 0\)</span> ба <span class="math inline">\(b = 0\)</span> байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Зөрчилд хүрэхийн тулд <span class="math inline">\(a \neq 0\)</span> эсвэл <span class="math inline">\(b \neq 0\)</span> гэж үзье. Хэрэв <span class="math inline">\(a \neq 0\)</span> бол <span class="math inline">\(a\)</span> нь эерэг болох ба улмаар Өгүүлбэр 2.2.8 ёсоор <span class="math inline">\(a + b = 0\)</span> нь эерэг болж зөрчил үүснэ. Үүнтэй адилаар хэрэв <span class="math inline">\(b \neq 0\)</span> бол <span class="math inline">\(b\)</span> нь эерэг болох ба дахин Өгүүлбэр 2.2.8 ёсоор <span class="math inline">\(a + b = 0\)</span> нь эерэг болж зөрчил үүснэ. Иймд <span class="math inline">\(a\)</span> ба <span class="math inline">\(b\)</span> хоёулаа тэг байх ёстой. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 2.2.10
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a\)</span> нь эерэг тоо байг. Тэгвэл <span class="math inline">\(b\text{++} = a\)</span> байх яг нэг натурал тоо <span class="math inline">\(b\)</span> оршино.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.2.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Нэмэх үйлдлийн ойлголттой болсны дараа бид эрэмбийн ойлголтыг тодорхойлж эхэлж чадна.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.2.11 (Натурал тоонуудын эрэмбэ)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n\)</span> ба <span class="math inline">\(m\)</span> нь натурал тоонууд байг. Ямар нэгэн натурал тоо <span class="math inline">\(a\)</span>-ийн хувьд <span class="math inline">\(n = m + a\)</span> биелж байвал бид <span class="math inline">\(n\)</span>-ийг <span class="math inline">\(m\)</span>-ээс <strong>их буюу тэнцүү</strong> гэж нэрлээд <span class="math inline">\(n \ge m\)</span> эсвэл <span class="math inline">\(m \le n\)</span> гэж бичнэ. <span class="math inline">\(n \ge m\)</span> бөгөөд <span class="math inline">\(n \neq m\)</span> байвал бид <span class="math inline">\(n\)</span>-ийг <span class="math inline">\(m\)</span>-ээс <strong>эрс их</strong> гэж нэрлээд <span class="math inline">\(n &gt; m\)</span> эсвэл <span class="math inline">\(m &lt; n\)</span> гэж бичнэ.</p>
+</div>
+</div>
+<p>Ийнхүү жишээлбэл <span class="math inline">\(8 = 5 + 3\)</span> ба <span class="math inline">\(8 \neq 5\)</span> тул <span class="math inline">\(8 &gt; 5\)</span> байна. Мөн дурын <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(n\text{++} &gt; n\)</span> болохыг ажиглая; тиймээс хамгийн их натурал тоо <span class="math inline">\(n\)</span> гэж байхгүй, учир нь дараагийн тоо <span class="math inline">\(n\text{++}\)</span> нь түүнээс үргэлж их байна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.2.12 (Натурал тоонуудын эрэмбийн үндсэн шинж чанарууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a, b, c\)</span> нь натурал тоонууд байг. Тэгвэл:</p>
+<p><strong>(а)</strong> <em>(Эрэмбэ рефлексив чанартай)</em> <span class="math inline">\(a \ge a\)</span>. <strong>(б)</strong> <em>(Эрэмбэ транзитив чанартай)</em> Хэрэв <span class="math inline">\(a \ge b\)</span> ба <span class="math inline">\(b \ge c\)</span> бол <span class="math inline">\(a \ge c\)</span>. <strong>(в)</strong> <em>(Эрэмбэ антисимметрик чанартай)</em> Хэрэв <span class="math inline">\(a \ge b\)</span> ба <span class="math inline">\(b \ge a\)</span> бол <span class="math inline">\(a = b\)</span>. <strong>(г)</strong> <em>(Нэмэх үйлдэл эрэмбийг хадгална)</em> <span class="math inline">\(a \ge b\)</span> байх нь <span class="math inline">\(a + c \ge b + c\)</span> байхтай зайлшгүй бөгөөд хүрэлцээтэй. <strong>(д)</strong> <span class="math inline">\(a &lt; b\)</span> байх нь <span class="math inline">\(a\text{++} \le b\)</span> байхтай зайлшгүй бөгөөд хүрэлцээтэй. <strong>(е)</strong> <span class="math inline">\(a &lt; b\)</span> байх нь ямар нэгэн эерэг тоо <span class="math inline">\(d\)</span>-ийн хувьд <span class="math inline">\(b = a + d\)</span> байхтай зайлшгүй бөгөөд хүрэлцээтэй.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.2.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.2.13 (Натурал тоонуудын эрэмбийн трихотоми)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a\)</span> ба <span class="math inline">\(b\)</span> нь натурал тоонууд байг. Тэгвэл <span class="math inline">\(a &lt; b\)</span>, <span class="math inline">\(a = b\)</span>, эсвэл <span class="math inline">\(a &gt; b\)</span> гэсэн гурван өгүүлбэрийн яг нэг нь үнэн байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Энэ нь зөвхөн баталгааны тойм бөгөөд орхигдсон хэсгүүдийг Дасгал 2.2.4-т нөхөж гүйцээнэ. Эхлээд бид <span class="math inline">\(a &lt; b\)</span>, <span class="math inline">\(a = b\)</span>, <span class="math inline">\(a &gt; b\)</span> өгүүлбэрүүдийн нэгээс олон нь нэгэн зэрэг үнэн байх боломжгүйг харуулъя. Хэрэв <span class="math inline">\(a &lt; b\)</span> бол тодорхойлолт ёсоор <span class="math inline">\(a \neq b\)</span>, харин хэрэв <span class="math inline">\(a &gt; b\)</span> бол тодорхойлолт ёсоор <span class="math inline">\(a \neq b\)</span> байна. Хэрэв <span class="math inline">\(a &gt; b\)</span> ба <span class="math inline">\(a &lt; b\)</span> бол Өгүүлбэр 2.2.12 ёсоор <span class="math inline">\(a = b\)</span> болж зөрчил үүснэ. Ийнхүү өгүүлбэрүүдийн нэгээс олон нь үнэн байх боломжгүй.</p>
+<p>Одоо бид өгүүлбэрүүдийн хамгийн багадаа нэг нь үнэн болохыг харуулъя. Бид <span class="math inline">\(b\)</span>-г бэхлэгдсэн гэж аваад <span class="math inline">\(a\)</span> дээр индукц хийнэ. <span class="math inline">\(a = 0\)</span> үед бүх <span class="math inline">\(b\)</span>-ийн хувьд <span class="math inline">\(0 \le b\)</span> байх тул (яагаад?) бидэнд <span class="math inline">\(0 = b\)</span> эсвэл <span class="math inline">\(0 &lt; b\)</span> гэсэн хоёр тохиолдлын аль нэг нь биелж, суурь тохиолдол батлагдана. Одоо бид өгүүлбэрийг <span class="math inline">\(a\)</span>-ийн хувьд баталсан гэж үзээд <span class="math inline">\(a\text{++}\)</span>-ийн хувьд баталъя. <span class="math inline">\(a\)</span>-ийн хувьд трихотоми биелдэг тул <span class="math inline">\(a &lt; b\)</span>, <span class="math inline">\(a = b\)</span>, ба <span class="math inline">\(a &gt; b\)</span> гэсэн гурван тохиолдол байна. Хэрэв <span class="math inline">\(a &gt; b\)</span> бол <span class="math inline">\(a\text{++} &gt; b\)</span> байна (яагаад?). Хэрэв <span class="math inline">\(a = b\)</span> бол <span class="math inline">\(a\text{++} &gt; b\)</span> байна (яагаад?). Одоо <span class="math inline">\(a &lt; b\)</span> гэж үзье. Тэгвэл Өгүүлбэр 2.2.12 ёсоор бидэнд <span class="math inline">\(a\text{++} \le b\)</span> байна. Ийнхүү <span class="math inline">\(a\text{++} = b\)</span> эсвэл <span class="math inline">\(a\text{++} &lt; b\)</span> аль нэг нь биелэх ба аль ч тохиолдолд баталгаа дуусна. Энэ нь индукцийг хаана. <span class="math inline">\(\square\)</span></p>
+<p>Эрэмбийн шинж чанарууд нь индукцийн зарчмын илүү хүчтэй хувилбарыг гарган авах боломжийг олгодог:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.2.14 (Гүйцэд индукцийн зарчим)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(m_0\)</span> нь натурал тоо байг ба <span class="math inline">\(P(m)\)</span> нь дурын натурал тоо <span class="math inline">\(m\)</span>-д хамаарах чанар байг. <span class="math inline">\(m \ge m_0\)</span> бүрийн хувьд дараах импликац биелдэг гэж үзье: хэрэв <span class="math inline">\(m_0 \le m' &lt; m\)</span> байх бүх натурал тоо <span class="math inline">\(m'\)</span>-ийн хувьд <span class="math inline">\(P(m')\)</span> үнэн бол <span class="math inline">\(P(m)\)</span> мөн үнэн байна. <em>(Тухайлбал, энэ тохиолдолд таамаглал нь хоосон олонлог дээр биелж байгаа тул <span class="math inline">\(P(m_0)\)</span> үнэн байна гэсэн үг.)</em> Тэгвэл бид <span class="math inline">\(m \ge m_0\)</span> байх бүх натурал тоо <span class="math inline">\(m\)</span>-ийн хувьд <span class="math inline">\(P(m)\)</span> үнэн гэж дүгнэж чадна.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.2.15.</strong> Хэрэглээнд бид энэ зарчмыг ихэвчлэн <span class="math inline">\(m_0 = 0\)</span> эсвэл <span class="math inline">\(m_0 = 1\)</span> үед ашигладаг.</p>
+</blockquote>
+<p><strong>Баталгаа.</strong> Дасгал 2.2.5-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-2.2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-2.2">Дасгалууд — 2.2</h3>
+<ul>
+<li><strong>Дасгал 2.2.1.</strong> Өгүүлбэр 2.2.5-ыг батал. <em>(Зөвлөмж: хоёр хувьсагчийг бэхлээд гурав дахь дээр нь индукц хий.)</em></li>
+<li><strong>Дасгал 2.2.2.</strong> Лемм 2.2.10-ыг батал. <em>(Зөвлөмж: индукц ашигла. Эндэх индукц нь индукцийн таамаглалыг бодитоор ашигладаггүй боловч энэ нь үндэслэлийг хүчинтэй хэвээр үлдэхэд саад болохгүй; Хавсралт А.2 дахь импликац болон шалтгаан үр дагаврын хэлэлцүүлэгтэй харьцуулна уу.)</em></li>
+<li><strong>Дасгал 2.2.3.</strong> Өгүүлбэр 2.2.12-ыг батал. <em>(Зөвлөмж: танд өмнөх олон өгүүлбэр, мөрдөлгөө болон леммүүд хэрэг болно.)</em></li>
+<li><strong>Дасгал 2.2.4.</strong> Өгүүлбэр 2.2.13-ын баталгаанд <em>(яагаад?)</em> гэж тэмдэглэсэн гурван өгүүлбэрийг үндэслэ.</li>
+<li><strong>Дасгал 2.2.5.</strong> Өгүүлбэр 2.2.14-ийг батал. <em>(Зөвлөмж: <span class="math inline">\(Q(n)\)</span>-ийг “<span class="math inline">\(m_0 \le m &lt; n\)</span> байх бүх <span class="math inline">\(m\)</span>-ийн хувьд <span class="math inline">\(P(m)\)</span> үнэн” гэсэн чанараар тодорхойл; <span class="math inline">\(n \le m_0\)</span> үед <span class="math inline">\(Q(n)\)</span> хоосон олонлог дээр үнэн болохыг анхаарна уу.)</em></li>
+<li><strong>Дасгал 2.2.6.</strong> <span class="math inline">\(n\)</span> нь натурал тоо байг ба <span class="math inline">\(P(m)\)</span> нь <span class="math inline">\(P(m\text{++})\)</span> үнэн байх бүрд <span class="math inline">\(P(m)\)</span> үнэн байдаг натурал тоонуудад хамаарах чанар байг. <span class="math inline">\(P(n)\)</span> мөн үнэн гэж үзье. <span class="math inline">\(m \le n\)</span> байх бүх натурал тоо <span class="math inline">\(m\)</span>-ийн хувьд <span class="math inline">\(P(m)\)</span> үнэн болохыг батал; үүнийг <strong>ухрах индукцийн зарчим</strong> (principle of backwards induction) гэж нэрлэдэг. <em>(Зөвлөмж: <span class="math inline">\(n\)</span> хувьсагч дээр индукц хэрэглэ.)</em></li>
+<li><strong>Дасгал 2.2.7.</strong> <span class="math inline">\(n\)</span> нь натурал тоо байг ба <span class="math inline">\(P(m)\)</span> нь <span class="math inline">\(P(m)\)</span> үнэн байх бүрд <span class="math inline">\(P(m\text{++})\)</span> үнэн байдаг натурал тоонуудад хамаарах чанар байг. Хэрэв <span class="math inline">\(P(n)\)</span> үнэн бол бүх <span class="math inline">\(m \ge n\)</span> хувьд <span class="math inline">\(P(m)\)</span> үнэн болохыг харуул. <em>(Энэ зарчмыг заримдаа <span class="math inline">\(n\)</span> суурь тохиолдлоос эхэлсэн индукцийн зарчим гэж нэрлэдэг.)</em></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="үржүүлэх-үйлдэл" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="үржүүлэх-үйлдэл"><span class="header-section-number">2.3</span> Үржүүлэх үйлдэл</h2>
+<p>Өмнөх хэсэгт бид нэмэх болон эрэмбийн талаар үнэн гэдгийг мэддэг бүх үндсэн баримтуудыг баталсан. Орон зай хэмнэх болон илэрхий зүйлсийг нуршихаас зайлсхийхийн тулд одооноос бид нэмэх болон эрэмбийн талаарх бидэнд танил алгебрын бүх дүрмийг нэмэлт тайлбаргүйгээр ашиглахыг өөрсдөдөө зөвшөөрнө. Ийнхүү жишээлбэл бид нэмэлт үндэслэл гаргахгүйгээр <span class="math inline">\(a + b + c = c + b + a\)</span> гэх мэт зүйлсийг бичиж болно. Одоо бид үржүүлэх үйлдлийг оруулж ирье. Нэмэх үйлдэл нь нэгээр нэмэгдүүлэх үйлдлийн давталт байдагтай адил үржүүлэх үйлдэл нь нэмэх үйлдлийн давталт юм:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.3.1 (Натурал тоонуудыг үржүүлэх)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(m\)</span> нь натурал тоо байг. <span class="math inline">\(m\)</span>-ийг тэгээр үржүүлэхийн тулд бид <span class="math inline">\(0 \times m := 0\)</span> гэж тодорхойлно. Одоо бид <span class="math inline">\(m\)</span>-ийг <span class="math inline">\(n\)</span>-ээр хэрхэн үржүүлэхийг тодорхойлсон гэж индукцээр таамаглая. Тэгвэл бид <span class="math inline">\(m\)</span>-ийг <span class="math inline">\(n\text{++}\)</span>-аар үржүүлэхийг <span class="math inline">\((n\text{++}) \times m := (n \times m) + m\)</span> гэж тодорхойлно.</p>
+</div>
+</div>
+<p>Ийнхүү жишээлбэл <span class="math inline">\(0 \times m = 0\)</span>, <span class="math inline">\(1 \times m = 0 + m\)</span>, <span class="math inline">\(2 \times m = 0 + m + m\)</span> гэх мэт болно. Индукцээр хоёр натурал тооны үржвэр мөн натурал тоо байдгийг хялбархан шалгаж болно.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 2.3.2 (Үржүүлэх үйлдэл байр солих чанартай)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n, m\)</span> нь натурал тоонууд байг. Тэгвэл <span class="math inline">\(n \times m = m \times n\)</span> байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.3.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Одооноос бид <span class="math inline">\(n \times m\)</span>-ийг товчоор <span class="math inline">\(nm\)</span> гэж бичих ба үржүүлэх үйлдэл нэмэх үйлдлээс эрэмбэ дарааллын хувьд түрүүлж хийгддэг ердийн тохиролцоог ашиглана; тиймээс жишээлбэл <span class="math inline">\(ab + c\)</span> гэдэг нь <span class="math inline">\(a \times (b + c)\)</span> бус харин <span class="math inline">\((a \times b) + c\)</span> гэсэн утгатай. (Хожим бусад арифметик үйлдлүүдийг тодорхойлох үед хаалтыг байнга ашиглахаас зайлсхийх үүднээс үйлдлийн дарааллын ердийн тохиролцоонуудыг мөн ашиглана.)</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 2.3.3 (Эерэг натурал тоонуудад тэгийн хуваагч байхгүй)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n, m\)</span> нь натурал тоонууд байг. Тэгвэл <span class="math inline">\(n \times m = 0\)</span> байх нь <span class="math inline">\(n, m\)</span> хоёрын хамгийн багадаа нэг нь тэгтэй тэнцүү байхтай зайлшгүй бөгөөд хүрэлцээтэй. Тухайлбал, хэрэв <span class="math inline">\(n\)</span> ба <span class="math inline">\(m\)</span> хоёулаа эерэг бол <span class="math inline">\(nm\)</span> нь мөн эерэг байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.3.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.3.4 (Гишүүнчлэн үржүүлэх хууль)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дурын натурал тоо <span class="math inline">\(a, b, c\)</span>-ийн хувьд бидэнд <span class="math inline">\(a(b + c) = ab + ac\)</span> ба <span class="math inline">\((b + c)a = ba + ca\)</span> байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Үржүүлэх үйлдэл байр солих чанартай тул бид зөвхөн эхний адилтгал <span class="math inline">\(a(b + c) = ab + ac\)</span>-ийг харуулахад хангалттай. Бид <span class="math inline">\(a\)</span> ба <span class="math inline">\(b\)</span>-г бэхлэгдсэн гэж аваад <span class="math inline">\(c\)</span> дээр индукц ашиглана. Эхлээд <span class="math inline">\(c = 0\)</span> суурь тохиолдол буюу <span class="math inline">\(a(b + 0) = ab + a0\)</span>-ийг баталъя. Зүүн гар тал нь <span class="math inline">\(ab\)</span> болох ба баруун гар тал нь <span class="math inline">\(ab + 0 = ab\)</span> тул суурь тохиолдол батлагдлаа. Одоо <span class="math inline">\(a(b + c) = ab + ac\)</span> гэж индукцээр таамаглаад, <span class="math inline">\(a(b + (c\text{++})) = ab + a(c\text{++})\)</span> болохыг баталъя. Зүүн гар тал нь <span class="math inline">\(a((b + c)\text{++}) = a(b + c) + a\)</span> болох бол баруун гар тал нь индукцийн таамаглалаар <span class="math inline">\(ab + ac + a = a(b + c) + a\)</span> болох тул бид индукцийг дуусгаж чадна. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.3.5 (Үржүүлэх үйлдэл бүлэглэх чанартай)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дурын натурал тоо <span class="math inline">\(a, b, c\)</span>-ийн хувьд <span class="math inline">\((a \times b) \times c = a \times (b \times c)\)</span> байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.3.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.3.6 (Үржүүлэх үйлдэл эрэмбийг хадгална)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(a, b\)</span> нь <span class="math inline">\(a &lt; b\)</span> байх натурал тоонууд бөгөөд <span class="math inline">\(c\)</span> нь эерэг бол <span class="math inline">\(ac &lt; bc\)</span> байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(a &lt; b\)</span> тул ямар нэгэн эерэг <span class="math inline">\(d\)</span>-ийн хувьд <span class="math inline">\(b = a + d\)</span> байна. Хоёр талыг <span class="math inline">\(c\)</span>-ээр үржүүлж, гишүүнчлэн үржүүлэх хуулийг ашиглавал <span class="math inline">\(bc = ac + dc\)</span> болно. <span class="math inline">\(d\)</span> нь эерэг бөгөөд <span class="math inline">\(c\)</span> нь эерэг тул <span class="math inline">\(dc\)</span> нь эерэг болох ба иймд хүссэн ёсоор <span class="math inline">\(ac &lt; bc\)</span> болно. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 2.3.7 (Хураах хууль)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a, b, c\)</span> нь <span class="math inline">\(ac = bc\)</span> бөгөөд <span class="math inline">\(c\)</span> нь тэг биш байх натурал тоонууд байг. Тэгвэл <span class="math inline">\(a = b\)</span> байна.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.3.8.</strong> Өгүүлбэр 2.2.6 нь эцсийн дүндээ жинхэнэ хасах үйлдлийг тодорхойлох боломжийг бидэнд олгох “виртуал хасах үйлдэл”-ийг зөвшөөрдөгтэй адил энэ мөрдөлгөө нь хожим жинхэнэ хуваах үйлдлийг тодорхойлоход шаардагдах “виртуал хуваах үйлдэл”-ийг олгодог.</p>
+</blockquote>
+<p><strong>Баталгаа.</strong> Эрэмбийн трихотоми (Өгүүлбэр 2.2.13) ёсоор бидэнд <span class="math inline">\(a &lt; b\)</span>, <span class="math inline">\(a = b\)</span>, <span class="math inline">\(a &gt; b\)</span> гэсэн гурван тохиолдол байна. Эхлээд <span class="math inline">\(a &lt; b\)</span> гэж үзвэл Өгүүлбэр 2.3.6 ёсоор <span class="math inline">\(ac &lt; bc\)</span> болж зөрчил үүснэ. <span class="math inline">\(a &gt; b\)</span> үед бид ижил зөрчилд хүрч чадна. Иймд цорын ганц боломж нь хүссэн ёсоор <span class="math inline">\(a = b\)</span> байна. <span class="math inline">\(\square\)</span></p>
+<p>Эдгээр өгүүлбэрээр нэмэх болон үржүүлэх үйлдлийг оролцуулсан алгебрын бүх танил дүрмийг гаргаж авахад хялбар, жишээлбэл Дасгал 2.3.4-ийг үзнэ үү.</p>
+<p>Одоо бид нэмэх болон үржүүлэх танил үйлдлүүдтэй болсон тул нэгээр нэмэгдүүлэх хэмээх илүү анхдагч ойлголт маань аажмаар хэрэглээнээс гарч, одооноос хойш бид түүнийг ховорхон харах болно. Ямар ч тохиолдолд <span class="math inline">\(n\text{++} = n + 1\)</span> тул бид нэгээр нэмэгдүүлэх үйлдлийг нэмэх үйлдлээр үргэлж илэрхийлж чадна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.3.9 (Евклидийн хуваах лемм)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n\)</span> нь натурал тоо, харин <span class="math inline">\(q\)</span> нь эерэг тоо байг. Тэгвэл <span class="math inline">\(0 \le r &lt; q\)</span> бөгөөд <span class="math inline">\(n = mq + r\)</span> байх натурал тоонууд <span class="math inline">\(m, r\)</span> оршино.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.3.10.</strong> Өөрөөр хэлбэл, бид <span class="math inline">\(n\)</span> натурал тоог <span class="math inline">\(q\)</span> эерэг тоонд хувааж <span class="math inline">\(m\)</span> ногдвор (мөн натурал тоо) болон <span class="math inline">\(r\)</span> үлдэгдэл гарган авч чадна. Энэ алгоритм нь маш сайхан бөгөөд чухал салбар боловч энэ сурах бичгийн хүрээнээс хэтэрсэн <strong>тооны онолын</strong> (number theory) эхлэлийг тавьдаг.</p>
+</blockquote>
+<p><strong>Баталгаа.</strong> Дасгал 2.3.5-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Нэгээр нэмэгдүүлэх үйлдлийг ашиглан нэмэх үйлдлийг рекурсивээр тодорхойлж, нэмэх үйлдлийг ашиглан үржүүлэх үйлдлийг рекурсивээр тодорхойлдогтой яг адилаар бид үржүүлэх үйлдлийг ашиглан <strong>зэрэг дэвшүүлэх</strong> (exponentiation) үйлдлийг рекурсивээр тодорхойлж болно:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.3.11 (Натурал тоонуудыг зэрэг дэвшүүлэх)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(m\)</span> нь натурал тоо байг. <span class="math inline">\(m\)</span>-ийг <span class="math inline">\(0\)</span> зэрэгт дэвшүүлэхийн тулд бид <span class="math inline">\(m^0 := 1\)</span> гэж тодорхойлно; тухайлбал <span class="math inline">\(0^0 := 1\)</span> гэж тодорхойлно. Одоо ямар нэгэн натурал тоо <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(m^n\)</span> тодорхойлогдсон гэж рекурсивээр таамаглая, тэгвэл бид <span class="math inline">\(m^{n\text{++}} := m^n \times m\)</span> гэж тодорхойлно.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 2.3.12
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ийнхүү жишээлбэл <span class="math inline">\(x^1 = x^0 \times x = 1 \times x = x\)</span>; <span class="math inline">\(x^2 = x^1 \times x = x \times x\)</span>; <span class="math inline">\(x^3 = x^2 \times x = x \times x \times x\)</span> гэх мэт болно. Индукцээр энэхүү рекурсив тодорхойлолт нь бүх натурал тоо <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(x^n\)</span>-ийг тодорхойлж байгааг бид харна.</p>
+</div>
+</div>
+<p>Бид энд зэрэг дэвшүүлэх онолыг хэт гүнзгий хөгжүүлэхгүй, харин бүхэл болон рационал тоонуудыг тодорхойлсны дараа үзэхээр хүлээзнэнэ; тухайлбал Өгүүлбэр 4.3.10-ыг үзнэ үү.</p>
+<section id="дасгалууд-2.3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-2.3">Дасгалууд — 2.3</h3>
+<ul>
+<li><strong>Дасгал 2.3.1.</strong> Лемм 2.3.2-ыг батал. <em>(Зөвлөмж: Лемм 2.2.2, 2.2.3 болон Өгүүлбэр 2.2.4-ийн баталгааг өөрчилж ашигла.)</em></li>
+<li><strong>Дасгал 2.3.2.</strong> Лемм 2.3.3-ыг батал. <em>(Зөвлөмж: эхлээд хоёр дахь өгүүлбэрийг батал.)</em></li>
+<li><strong>Дасгал 2.3.3.</strong> Өгүүлбэр 2.3.5-ыг батал. <em>(Зөвлөмж: Өгүүлбэр 2.2.5-ын баталгааг өөрчилж, гишүүнчлэн үржүүлэх хуулийг ашигла.)</em></li>
+<li><strong>Дасгал 2.3.4.</strong> Бүх натурал тоо <span class="math inline">\(a, b\)</span>-ийн хувьд <span class="math inline">\((a + b)^2 = a^2 + 2ab + b^2\)</span> адилтгалыг батал.</li>
+<li><strong>Дасгал 2.3.5.</strong> Өгүүлбэр 2.3.9-ийг батал. <em>(Зөвлөмж: <span class="math inline">\(q\)</span>-г бэхлээд <span class="math inline">\(n\)</span> дээр индукц хий.)</em></li>
+</ul>
+
+
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Нарийн ярьвал, энэхүү албан бус тодорхойлолтод өөр нэг асуудал бий: бид “олонлог” гэж юу болох эсвэл “-ийн элемент” гэж юу болохыг хараахан тодорхойлоогүй байна. Иймд энэ бүлгийн үлдсэн хэсэгт бид албан бус хэлэлцүүлгээс бусад тохиолдолд олонлог болон түүний элементүүдийг дурдахаас аль болох зайлсхийх болно.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Уран зохиолд <span class="math inline">\(n\)</span>-ийн дараагийн тоо <span class="math inline">\(n\text{++}\)</span>-ийг тэмдэглэхдээ <span class="math inline">\(Sn\)</span> эсвэл <span class="math inline">\(S(n)\)</span> тэмдэглэгээг мөн их ашигладаг. <span class="math inline">\(n\)</span>-ийн дараагийн тоог тэмдэглэхийн тулд <span class="math inline">\(n\text{++}\)</span>-ийн оронд илүү танил <span class="math inline">\(n + 1\)</span> тэмдэглэгээг ашиглах хүсэл төрж болох ч нэмэх үйлдлийн ойлголт нь дараагийн тоог олох үйлдлээр тодорхойлогдох тул энэ нь бидний суурь ойлголтод тойрог үүсгэх болно.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Энэ тохиролцоо нь үнэндээ хэт хялбаршуулсан хэрэг юм. Тоонуудын ердийн аравтын тэмдэглэгээг Пеаногийн аксиомуудаар өгөгдсөн натурал тоонуудтай хэрхэн зөв нэгтгэх талаар Хавсралт B-ээс үзнэ үү.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Энэ нь импликацийг түүний эсрэг-урвуу өгүүлбэрээр (contrapositive) дахин томьёолсон жишээ юм; дэлгэрэнгүйг А.2-р хэсгээс үзнэ үү. Урвуу чиглэлд, хэрэв <span class="math inline">\(n = m\)</span> бол <span class="math inline">\(n\text{++} = m\text{++}\)</span> байна; энэ нь <span class="math inline">\(\text{++}\)</span> үйлдэлд хэрэглэсэн орлуулах аксиом (А.7-р хэсгийг үзнэ үү) юм.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Нарийн ярьвал, энэ өгүүлбэр нь эхлээд <em>функц</em>-ийн тухай ойлголтыг тодорхойлохыг шаарддаг бөгөөд бид үүнийг дараагийн бүлэгт хийх болно. Гэсэн хэдий ч функцийн ойлголт нь Пеаногийн аксиомуудыг шаарддаггүй тул энэ нь тойрог үүсгэхгүй. Өгүүлбэр 2.1.16-г олонлогийн онолын хэлээр илүү хатуу формалжуулж болно; Дасгал 3.5.12-ыг үзнэ үү.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Логикийн үүднээс авч үзвэл лемм (lemma), өгүүлбэр (proposition), теорем (theorem), эсвэл мөрдөлгөө (corollary) хоёрын хооронд ямар ч ялгаа байхгүй — тэдгээр нь бүгд батлахыг хүлээж буй батламжууд юм. Гэсэн хэдий ч бид эдгээр нэр томьёог ач холбогдол болон хүндрэлийн ялгаатай түвшнийг илэрхийлэхэд ашигладаг. <strong>Лемм</strong> гэдэг нь бусад өгүүлбэр, теоремуудыг батлахад тустай боловч дангаараа тийм ч их сонирхол татдаггүй, хялбархан батлагддаг батламж юм. <strong>Өгүүлбэр</strong> гэдэг нь дангаараа сонирхол татахуйц батламж бол <strong>теорем</strong> нь тухайн сэдвээр тодорхой шийдвэрлэх зүйлийг өгүүлдэг өгүүлбэрээс илүү чухал батламж бөгөөд батлахад өгүүлбэр эсвэл леммээс илүү их хүчин чармайлт шаарддаг. <strong>Мөрдөлгөө</strong> гэдэг нь саяхан батлагдсан өгүүлбэр эсвэл теоремоос шууд урган гарах хурдан үр дагавар юм.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./1.html" class="pagination-link" aria-label="Удиртгал">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Удиртгал</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./3.html" class="pagination-link" aria-label="Олонлогийн онол">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Олонлогийн онол</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
