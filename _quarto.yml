@@ -22,6 +22,8 @@ book:
     - 7.qmd
     - 8.qmd
     - 9.qmd
+    - 10.qmd
+    - 11.qmd
     #- appendix.qmd
 
 format:
